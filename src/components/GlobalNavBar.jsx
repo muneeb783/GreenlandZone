@@ -1,153 +1,195 @@
-import { Navbar, Nav, Container } from 'react-bootstrap';
-import { Link, useLocation } from 'react-router-dom';
-import { useState, useEffect } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { Link, NavLink, useLocation } from 'react-router-dom';
+import { ChevronDown, Download, Leaf, Menu, Wrench, X } from 'lucide-react';
 import logo from '../assets/logo.png';
-import '../styles/navbar.css';
+import cataloguePdf from '../assets/catalogue.pdf';
+import { CowIcon } from './glz/icons';
 
+const PRODUCT_LINKS = [
+  {
+    to: '/products/mechanization',
+    title: 'Mechanization',
+    description: 'Complete range of dairy farming equipment, milking systems, and forage solutions',
+    icon: Wrench,
+  },
+  {
+    to: '/products/feed',
+    title: 'Feed Additives',
+    description: 'High-quality feed supplements for optimal nutrition',
+    icon: Leaf,
+  },
+  {
+    to: '/products/cowcomfort',
+    title: 'Cow Comfort & Udder Health',
+    description: 'Complete solutions for dairy parts, hygiene, teat health, and cow monitoring',
+    icon: CowIcon,
+  },
+];
+
+const LINKS = [
+  { to: '/', label: 'Home', end: true },
+  { to: '/about', label: 'About Us' },
+  { to: '/team', label: 'Our Team' },
+  { to: '/products', label: 'Products', dropdown: true },
+  { to: '/contact', label: 'Contact Us' },
+];
+
+function downloadCatalogue() {
+  const link = document.createElement('a');
+  link.href = cataloguePdf;
+  link.download = 'Greenland-Zone-Product-Catalogue.pdf';
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+}
+
+/* Sticky header. Transparent (white links) while it sits over a section
+   marked data-navbar-theme="dark" at the top of the page; solid white with a
+   shadow once scrolled, over light sections, or while the mobile menu is open. */
 export default function GlobalNavBar() {
-  const [scrolled, setScrolled] = useState(false);
-  const [expanded, setExpanded] = useState(false);
   const location = useLocation();
+  const [scrolled, setScrolled] = useState(false);
+  const [topIsDark, setTopIsDark] = useState(true);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [dropdownOpen, setDropdownOpen] = useState(false);
+  const closeTimer = useRef(null);
 
   useEffect(() => {
-    const handleScroll = () => {
+    const check = () => {
       setScrolled(window.scrollY > 50);
+      const first = document.querySelector('[data-navbar-theme]');
+      setTopIsDark(!first || first.dataset.navbarTheme === 'dark');
     };
-
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
-  // Close navbar when route changes
-  useEffect(() => {
-    setExpanded(false);
+    check();
+    // The new page renders after the route changes, so check again next frame.
+    const raf = requestAnimationFrame(check);
+    window.addEventListener('scroll', check, { passive: true });
+    window.addEventListener('resize', check);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener('scroll', check);
+      window.removeEventListener('resize', check);
+    };
   }, [location.pathname]);
 
-  // Navbar theme state - default to light (dark text)
-  const [isLightBg, setIsLightBg] = useState(true);
-
   useEffect(() => {
-    const checkTheme = () => {
-      const sections = document.querySelectorAll('[data-navbar-theme]');
-      const isMobile = window.matchMedia("(max-width: 991px)").matches;
+    setMenuOpen(false);
+    setDropdownOpen(false);
+  }, [location.pathname]);
 
-      let currentTheme = 'light'; // Default theme
-      let coveringSection = null;
-      let approachingSection = null;
-      let closestApproachDistance = Infinity;
+  const solid = scrolled || !topIsDark || menuOpen;
+  const productsActive = location.pathname.startsWith('/products');
 
-      for (let section of sections) {
-        const rect = section.getBoundingClientRect();
-
-        // Priority 1: section whose bounds currently cover the navbar
-        if (rect.top <= 0 && rect.bottom > 0) {
-          // When multiple sections cover the navbar, prefer the one whose
-          // top is closest to 0 (i.e. the one we most recently scrolled into)
-          if (coveringSection === null ||
-              Math.abs(rect.top) < Math.abs(coveringSection.getBoundingClientRect().top)) {
-            coveringSection = section;
-          }
-        } else if (rect.top > 0 && rect.top < 200) {
-          // Priority 2: section approaching from below — only used when
-          // nothing is currently covering the navbar
-          if (rect.top < closestApproachDistance) {
-            closestApproachDistance = rect.top;
-            approachingSection = section;
-          }
-        }
-      }
-
-      const activeSection = coveringSection || approachingSection;
-      if (activeSection) {
-        currentTheme = activeSection.dataset.navbarTheme;
-      }
-
-      if (isMobile) {
-        setIsLightBg(currentTheme === 'light');
-        document.querySelector('.navbar')?.classList.add('mobile-theme');
-      } else {
-        setIsLightBg(currentTheme === 'light');
-        document.querySelector('.navbar')?.classList.remove('mobile-theme');
-      }
-    };
-
-    const scrollHandler = () => {
-      checkTheme();
-    };
-
-    window.addEventListener('scroll', scrollHandler, true);
-    document.addEventListener('scroll', scrollHandler, true);
-    window.addEventListener('resize', checkTheme);
-    checkTheme();
-
-    return () => {
-      window.removeEventListener('scroll', scrollHandler, true);
-      document.removeEventListener('scroll', scrollHandler, true);
-      window.removeEventListener('resize', checkTheme);
-    };
-  }, []);
+  const openDropdown = () => {
+    clearTimeout(closeTimer.current);
+    setDropdownOpen(true);
+  };
+  const scheduleClose = () => {
+    clearTimeout(closeTimer.current);
+    closeTimer.current = setTimeout(() => setDropdownOpen(false), 150);
+  };
 
   return (
-    <Navbar
-      className={`navbar ${scrolled ? 'scrolled' : ''} ${isLightBg ? 'light-bg' : 'dark-bg'}`}
-      bg="transparent"
-      expand="lg"
-      fixed="top"
-      expanded={expanded}
-      onToggle={(expanded) => setExpanded(expanded)}
-    >
-      <Container fluid>
-        <Navbar.Brand as={Link} to="/">
-          <img
-            src={logo}
-            alt="Greenland Zone"
-          />
-        </Navbar.Brand>
-        <Navbar.Toggle aria-controls="main-nav">
-          <span className="navbar-toggler-icon">
-            <span></span>
-          </span>
-        </Navbar.Toggle>
-        <Navbar.Collapse id="main-nav">
-          <Nav className="ms-auto">
-            <Nav.Link 
-              as={Link} 
-              to="/" 
-              className={location.pathname === '/' ? 'active' : ''}
-            >
-              Home
-            </Nav.Link>
-            <Nav.Link
-              as={Link}
-              to="/about"
-              className={location.pathname === '/about' ? 'active' : ''}
-            >
-              About Us
-            </Nav.Link>
-            <Nav.Link
-              as={Link}
-              to="/team"
-              className={location.pathname === '/team' ? 'active' : ''}
-            >
-              Our Team
-            </Nav.Link>
-            <Nav.Link
-              as={Link}
-              to="/products"
-              className={location.pathname.startsWith('/products') ? 'active' : ''}
-            >
-              Products
-            </Nav.Link>
-            <Nav.Link
-              as={Link}
-              to="/contact"
-              className={location.pathname === '/contact' ? 'active' : ''}
-            >
-              Contact Us
-            </Nav.Link>
-          </Nav>
-        </Navbar.Collapse>
-      </Container>
-    </Navbar>
+    <nav className={`glz-nav${solid ? ' glz-nav--solid' : ''}`} aria-label="Main">
+      <div className="glz-container glz-nav__bar">
+        <Link to="/" className="glz-nav__logo">
+          <img src={logo} alt="Greenland Zone" />
+        </Link>
+
+        <div className="glz-nav__right">
+          <ul className="glz-nav__links">
+            {LINKS.map((link) =>
+              link.dropdown ? (
+                <li
+                  key={link.to}
+                  className={`glz-nav__item${dropdownOpen ? ' is-open' : ''}`}
+                  onMouseEnter={openDropdown}
+                  onMouseLeave={scheduleClose}
+                  onKeyDown={(e) => e.key === 'Escape' && setDropdownOpen(false)}
+                >
+                  <NavLink to={link.to} className={`glz-nav__link${productsActive ? ' is-active' : ''}`}>
+                    {link.label}
+                  </NavLink>
+                  <button
+                    type="button"
+                    className="glz-nav__link glz-nav__chev"
+                    aria-label="Show product ranges"
+                    aria-expanded={dropdownOpen}
+                    onClick={() => setDropdownOpen((v) => !v)}
+                  >
+                    <ChevronDown size={16} />
+                  </button>
+                  <div className="glz-dropdown">
+                    {PRODUCT_LINKS.map((item) => {
+                      const IconComponent = item.icon;
+                      const { to, title, description } = item;
+                      return (
+                      <Link key={to} to={to} className="glz-dropdown__item">
+                        <span className="glz-icon-tile glz-icon-tile--sm">
+                          <IconComponent size={20} />
+                        </span>
+                        <span>
+                          <span className="glz-dropdown__title">{title}</span>
+                          <span className="glz-dropdown__desc">{description}</span>
+                        </span>
+                      </Link>
+                      );
+                    })}
+                    <div className="glz-dropdown__divider" />
+                    <button type="button" className="glz-dropdown__cta" onClick={downloadCatalogue}>
+                      <Download size={18} />
+                      Download Product Catalogue
+                    </button>
+                  </div>
+                </li>
+              ) : (
+                <li key={link.to} className="glz-nav__item">
+                  <NavLink
+                    to={link.to}
+                    end={link.end}
+                    className={({ isActive }) => `glz-nav__link${isActive ? ' is-active' : ''}`}
+                  >
+                    {link.label}
+                  </NavLink>
+                </li>
+              )
+            )}
+          </ul>
+          <Link to="/contact" className="glz-btn glz-btn--primary glz-nav__cta">
+            Get a Quote
+          </Link>
+          <button
+            type="button"
+            className="glz-nav__burger"
+            aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={menuOpen}
+            onClick={() => setMenuOpen((v) => !v)}
+          >
+            {menuOpen ? <X size={22} /> : <Menu size={22} />}
+          </button>
+        </div>
+      </div>
+
+      {menuOpen && (
+        <div className="glz-mobile-menu">
+          {LINKS.map((link) => (
+            <div key={link.to}>
+              <NavLink to={link.to} end={link.end} className={({ isActive }) => (isActive ? 'is-active' : '')}>
+                {link.label}
+              </NavLink>
+              {link.dropdown &&
+                PRODUCT_LINKS.map(({ to, title }) => (
+                  <NavLink key={to} to={to} className={({ isActive }) => `glz-mobile-sub${isActive ? ' is-active' : ''}`}>
+                    {title}
+                  </NavLink>
+                ))}
+            </div>
+          ))}
+          <Link to="/contact" className="glz-btn glz-btn--primary glz-btn--block">
+            Get a Quote
+          </Link>
+        </div>
+      )}
+    </nav>
   );
 }

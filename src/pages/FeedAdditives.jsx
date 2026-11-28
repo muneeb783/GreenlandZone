@@ -1,8 +1,7 @@
-import { useState } from 'react';
-import { ChevronRight, Award, Users, TrendingUp, Sparkles, Download } from 'lucide-react';
+import { Award, Users, TrendingUp, Sparkles } from 'lucide-react';
 import { SEO, siteUrl } from '../components/SEO';
-import '../styles/common-styles.css';
-import '../styles/feedadditives.css';
+import ProductRangePage from '../components/glz/ProductRange';
+import heroImg from '../assets/pic4.png';
 import methionine from "../assets/methionine.jpeg";
 import lysine from "../assets/lysine.jpeg";
 import choline from "../assets/choline_chloride.jpeg";
@@ -38,7 +37,6 @@ import vitaminCPDF from "../assets/Vitamin C -2025.pdf";
 import zToxPDF from "../assets/Z Tox -2025.pdf";
 
 const FeedAdditivesPage = () => {
-  const [selectedProduct, setSelectedProduct] = useState(null);
 
   // Enhanced product data with comprehensive feed additive information
   const products = [
@@ -394,156 +392,29 @@ const FeedAdditivesPage = () => {
   ];
 
   return (
-    <div className="feedadd-container">
+    <>
       <SEO
         title="Feed Additives - Premium Nutritional Supplements"
         description="High-quality feed additives including DL-Methionine, L-Lysine, Choline Chloride, Niacin, Global MPG, and Z-Tox. Enhance herd health and productivity with our nutritional supplements."
         keywords="feed additives, methionine, lysine, choline chloride, niacin, dairy nutrition, cattle feed supplements, animal nutrition"
         url={siteUrl + '/products/feed'}
       />
-      {/* Hero Section */}
-      <header className="feedadd-hero-section" data-navbar-theme="dark">
-        <div className="feedadd-hero-overlay"></div>
-        <div className="feedadd-hero-content">
-          <div className="feedadd-hero-badge">PREMIUM FEED ADDITIVES</div>
-          <h1 className="feedadd-hero-title">
-            Feed Additive
-            <span className="feedadd-hero-accent">Solutions</span>
-          </h1>
-          <p className="feedadd-hero-description">
-            Advanced nutrition supplements for optimal animal health, productivity and profitability
-          </p>
-
-          {/* Stats Grid */}
-          <div className="feedadd-hero-stats">
-            {stats.map((stat, index) => (
-              <div key={index} className="feedadd-stat-item">
-                <div className="feedadd-stat-number">{stat.value}</div>
-                <div className="feedadd-stat-label">{stat.label}</div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </header>
-
-      {/* Features Section */}
-      <section className="feedadd-features-section" data-navbar-theme="light">
-        <div className="feedadd-features-container">
-          <h2 className="feedadd-features-title">Why Choose Our Feed Additives?</h2>
-          <div className="feedadd-features-grid">
-            {features.map((feature, index) => {
-              const IconComponent = feature.icon;
-              return (
-                <div key={index} className="feedadd-feature-card">
-                  <div className="feedadd-feature-icon-wrapper">
-                    <IconComponent className="feedadd-feature-icon-svg" size={48} strokeWidth={1.5} />
-                  </div>
-                  <h3>{feature.title}</h3>
-                  <p>{feature.description}</p>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* Product Grid - Modern Card Design */}
-      <section className="feedadd-products-section" data-navbar-theme="light">
-        <div className="feedadd-products-container">
-          <h2 className="feedadd-section-title">Our Product Range</h2>
-          <p className="feedadd-section-subtitle">
-            Comprehensive feed additive solutions for every nutritional requirement and production stage
-          </p>
-
-          <div className="feedadd-products-grid">
-            {products.map(product => (
-              <div
-                key={product.id}
-                className="feedadd-product-card"
-                onClick={() => setSelectedProduct(product)}
-              >
-                <div className="feedadd-product-image-container">
-                  <img
-                    src={product.image}
-                    alt={product.name}
-                    className="feedadd-product-image"
-                  />
-                  <div className="feedadd-product-category">{product.tag}</div>
-                  <div className="feedadd-product-overlay">
-                    <button className="feedadd-view-details-btn">
-                      View Details
-                      <ChevronRight className="btn-icon" size={16} />
-                    </button>
-                  </div>
-                </div>
-                <div className="feedadd-product-content">
-                  <div className="feedadd-product-category-text">{product.category}</div>
-                  <h3 className="feedadd-product-title">{product.name}</h3>
-                  <p className="feedadd-product-description">{product.shortDesc}</p>
-                  <ul className="feedadd-product-features">
-                    {product.features.slice(0, 3).map((feature, index) => (
-                      <li key={index} className="feedadd-feature-item">
-                        <ChevronRight className="feedadd-feature-bullet-icon" size={16} />
-                        <span>{feature}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Product Detail Modal - Enhanced Design */}
-      {selectedProduct && (
-        <div className="feedadd-modal-overlay" onClick={() => setSelectedProduct(null)}>
-          <div className="feedadd-modal-content" onClick={(e) => e.stopPropagation()}>
-            <div className="feedadd-modal-grid">
-              <div className="feedadd-modal-image">
-                <img src={selectedProduct.image} alt={selectedProduct.name} />
-              </div>
-              <div className="feedadd-modal-info">
-                <div className="feedadd-modal-header">
-                  <div className="feedadd-modal-category">{selectedProduct.category}</div>
-                  <span className="feedadd-modal-tag">{selectedProduct.tag}</span>
-                </div>
-                <h2 className="feedadd-modal-title">{selectedProduct.name}</h2>
-                <p className="feedadd-modal-description">{selectedProduct.fullDesc}</p>
-
-                <div className="feedadd-modal-features-section">
-                  <h3 className="feedadd-modal-features-title">Key Features</h3>
-                  <ul className="feedadd-modal-features">
-                    {selectedProduct.features.map((feature, index) => (
-                      <li key={index}>
-                        <ChevronRight className="feedadd-feature-icon" size={18} />
-                        <span>{feature}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                {/* Download Brochure Button */}
-                {selectedProduct.brochure && (
-                  <a
-                    href={selectedProduct.brochure}
-                    download
-                    className="feedadd-brochure-button"
-                    onClick={(e) => e.stopPropagation()}
-                  >
-                    <Download size={20} />
-                    <span>Download Product Brochure</span>
-                  </a>
-                )}
-              </div>
-            </div>
-            <div className="feedadd-close-bar" onClick={() => setSelectedProduct(null)}>
-              Close
-            </div>
-          </div>
-        </div>
-      )}
-    </div>
+      <ProductRangePage
+        hero={{
+          image: heroImg,
+          eyebrow: 'PREMIUM FEED ADDITIVES',
+          title: 'Feed Additive',
+          accent: 'Solutions',
+          description: 'Advanced nutrition supplements for optimal animal health, productivity and profitability',
+        }}
+        stats={stats}
+        whyTitle='Why Choose Our Feed Additives?'
+        features={features}
+        rangeTitle="Our Product Range"
+        rangeSubtitle='Comprehensive feed additive solutions for every nutritional requirement and production stage'
+        products={products}
+      />
+    </>
   );
 };
 

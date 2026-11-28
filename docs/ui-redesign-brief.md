@@ -113,3 +113,30 @@ Off-palette colors to remove: blue/orange gradient orbs (Home "Our Approach"), t
 - Dealer and location counts as trust signals: https://www.lely.com/about-lely/contact/
 
 **Next.** Owner review in Figma, then implement in React. Node IDs are in `docs/figma/build-notes.md`.
+
+## Implementation (branch `claude/ui-redesign-implementation`)
+
+The Figma designs are coded on this branch, which has not been deployed. The owner verifies locally first with `npm install && npm run dev`.
+
+**New files:**
+- `src/styles/glz.css`: design tokens and every component, all classes prefixed `glz-`.
+- `src/components/glz/`: shared React components (`ui.jsx`, `ProductRange.jsx`, `icons.jsx`, `useDialog.js`).
+- `src/config/site.js`: the WhatsApp number and tel-link helper.
+
+**Rewritten:**
+- Nav and Footer.
+- Home, About, Our Team, Contact, Products, Footprint.
+- Mechanization, Cow Comfort and Feed Additives now render through one shared `ProductRangePage`. Their data arrays are unchanged, apart from the cSense™/eSense™ fix.
+
+**Removed:** 10 stylesheets that are no longer imported. The legacy `/products/dairy|parts|forage|milking|hygiene|teat|monitoring` routes keep their own CSS.
+
+**New since the Figma review:**
+- 1920px JPEG copies of the 3–8 MB hero PNGs, in `src/assets/web/`.
+- Google Fonts are now loaded in `index.html`. Before this, nothing loaded Cormorant Garamond or DM Sans except a CSS `@import` in `home.css`.
+- The contact form pre-fills Subject from `?subject=` when a visitor clicks "Enquire about this product".
+
+**Still open:**
+- Confirm the WhatsApp number. It defaults to the hotline 0303 8847336.
+- Re-export `gc1`/`gc2` as JPEG. Until then, the tiles show an icon placeholder.
+- The EmailJS template ID in `ContactUs.jsx` is still `YOUR_TEMPLATE_ID`, so Contact form sends will fail until it is set. This is pre-existing and unchanged.
+- The Home "Let's Connect" form only logs to the console. This is also pre-existing and unchanged.
