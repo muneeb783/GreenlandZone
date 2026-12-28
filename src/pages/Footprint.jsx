@@ -2,7 +2,6 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, MapPin, Wrench, Leaf, Droplet, Sparkles } from 'lucide-react';
 import { SEO, siteUrl } from '../components/SEO';
 import { PageHero, SectionHeader } from '../components/glz/ui';
-import map1 from '../assets/mech-map.jpeg';
 import heroImage from '../assets/web/hero5.jpg';
 
 const Footprint = () => {
@@ -19,8 +18,7 @@ const Footprint = () => {
         "Gujranwala", "Sialkot", "Gujrat", "Sargodha", "Jhang"
       ],
       coverage: "150+",
-      stats: { farms: "120+", districts: "25+" },
-      mapImage: map1
+      stats: { farms: "120+", districts: "25+" }
     },
     {
       id: 2,
@@ -34,8 +32,7 @@ const Footprint = () => {
         "Shikarpur", "Khairpur", "Tando Allahyar", "Matiari", "Dadu"
       ],
       coverage: "200+",
-      stats: { farms: "180+", districts: "35+" },
-      mapImage: map1
+      stats: { farms: "180+", districts: "35+" }
     },
     {
       id: 3,
@@ -49,8 +46,7 @@ const Footprint = () => {
         "Dera Ismail Khan", "Swat", "Malakand", "Dir", "Chitral"
       ],
       coverage: "100+",
-      stats: { farms: "85+", districts: "20+" },
-      mapImage: map1
+      stats: { farms: "85+", districts: "20+" }
     },
     {
       id: 4,
@@ -64,8 +60,7 @@ const Footprint = () => {
         "Rajanpur", "Muzaffargarh", "Lodhran", "Khanewal", "Bahawalnagar"
       ],
       coverage: "75+",
-      stats: { farms: "60+", districts: "18+" },
-      mapImage: map1
+      stats: { farms: "60+", districts: "18+" }
     }
   ];
 
@@ -97,19 +92,20 @@ const Footprint = () => {
             title="Our Service Presence"
             subtitle="Comprehensive coverage across Pakistan in four key service categories"
           />
+          <img className="glz-coverage-map" src={heroImage} alt="Map of Pakistan with pins marking Greenland Zone locations" loading="lazy" />
           <div className="glz-regions">
             {serviceCategories.map((category) => {
               const IconComponent = category.icon;
               return (
                 <article key={category.id} className="glz-card glz-region">
-                  <div className="glz-region__band" style={{ backgroundImage: `url(${category.mapImage})` }}>
-                    <span className="glz-icon-tile glz-icon-tile--white">
-                      <IconComponent size={26} strokeWidth={2} />
-                    </span>
-                    <span className="glz-region__badge">{category.coverage} Locations</span>
-                  </div>
                   <div className="glz-region__body">
-                    <h3 className="glz-h3">{category.title}</h3>
+                    <div className="glz-region__head">
+                      <span className="glz-icon-tile">
+                        <IconComponent size={26} strokeWidth={2} />
+                      </span>
+                      <h3 className="glz-h3">{category.title}</h3>
+                      <span className="glz-region__badge">{category.coverage} Locations</span>
+                    </div>
                     <p className="glz-body">{category.description}</p>
                     <div className="glz-region__stats">
                       <span className="glz-region__stat"><strong>{category.stats.farms}</strong>Farms</span>

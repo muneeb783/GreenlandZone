@@ -137,6 +137,24 @@ The Figma designs are coded on this branch, which has not been deployed. The own
 
 **Still open:**
 - Confirm the WhatsApp number. It defaults to the hotline 0303 8847336.
-- Re-export `gc1`/`gc2` as JPEG. Until then, the tiles show an icon placeholder.
-- The EmailJS template ID in `ContactUs.jsx` is still `YOUR_TEMPLATE_ID`, so Contact form sends will fail until it is set. This is pre-existing and unchanged.
-- The Home "Let's Connect" form only logs to the console. This is also pre-existing and unchanged.
+- See "Needs the owner" below; the other items from this list were closed in the audit round.
+
+## Click-through audit round
+
+Every control was clicked at 1440, 1024, 768 and 390 px. Website wording was not changed.
+
+**Fixed**
+- The page itself now scrolls (not `body`), so the header turns solid on scroll and page changes open at the top at once.
+- Product pop-ups, gallery and mobile menu share `useDialog`: Escape, focus kept inside and returned, no sideways jump.
+- The open product is in the address (`?product=4`), so Back works and a product can be shared.
+- Home and Contact share one form (`EnquiryForm`) and one EmailJS config (`src/config/email.js`).
+- Web-sized images in `src/assets/web`; the originals are kept.
+- Old product addresses redirect to the three ranges; unknown addresses show a 404 page.
+
+**Look**
+- Squarer corners, no pill buttons, one 4:3 photo area on every product card, tighter spacing, stronger text contrast, self-hosted fonts.
+
+**Needs the owner**
+- EmailJS template ID and the Analytics ID are still placeholders.
+- Conflicting facts: 20 years / 9 years / founded 2016; 25+ / 98+ districts.
+- Own photos for Digital Milk Meter, Peracetic Acid and Bucket Milking System.

@@ -1,8 +1,8 @@
 import { SEO, siteUrl } from '../components/SEO';
 import { PageHero } from '../components/glz/ui';
-import muneeb from "../assets/muneeb.jpg";
-import asif from "../assets/asif.png.png";
-import heroImage from "../assets/pic8.png";
+import muneeb from "../assets/web/muneeb.webp";
+import asif from "../assets/web/asif.webp";
+import heroImage from "../assets/web/hero-about.webp";
 
 // Splits on blank lines and collapses template-literal indentation, so the
 // copy renders exactly as written (including the paragraph break).

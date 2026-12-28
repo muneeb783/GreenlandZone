@@ -3,19 +3,22 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, Award, Check, Leaf, Lightbulb, Package, TrendingUp, Users, Wrench } from 'lucide-react';
 import { SEO, siteUrl } from '../components/SEO';
 import { SectionHeader } from '../components/glz/ui';
+import EnquiryForm from '../components/glz/EnquiryForm';
 import { CowIcon } from '../components/glz/icons';
-import hero_1 from "../assets/hero1.jpeg";
+import hero_1 from "../assets/web/hero1.webp";
 import hero_3 from "../assets/web/hero3.jpg";
 import hero_4 from "../assets/web/hero4.jpg";
 import hero_5 from "../assets/web/hero5.jpg";
-import balerImage from '../assets/baler.png';
-import feedImage from '../assets/globalmpg.jpeg';
-import cowComfortImage from '../assets/s2.jpeg';
+import balerImage from '../assets/web/baler.webp';
+import feedImage from '../assets/web/globalmpg.webp';
+import cowComfortImage from '../assets/web/hero-feed.webp';
 
 export default function Home() {
   const [activeSlide, setActiveSlide] = useState(0);
   const [paused, setPaused] = useState(false);
-  const [formData, setFormData] = useState({ name: '', email: '', subject: '', message: '' });
+  const [held, setHeld] = useState(false); // pointer or keyboard focus is on the slide controls
+  const [reducedMotion] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const stopped = paused || held || reducedMotion;
   const autoScrollRef = useRef(null);
   const resumeRef = useRef(null);
   const roadmapRef = useRef(null);
@@ -45,6 +48,7 @@ export default function Home() {
       description: 'Advanced equipment and machinery solutions for modern farming operations',
       icon: Wrench,
       image: balerImage,
+      imageStyle: 'cutout',
       path: '/products/mechanization',
       features: ['Automated Harvesting & Feeding', 'Automated Milking',  'Spare Parts']
     },
@@ -53,6 +57,7 @@ export default function Home() {
       description: 'Premium nutritional supplements to enhance herd health and productivity',
       icon: Leaf,
       image: feedImage,
+      imageStyle: 'cutout',
       path: '/products/feed',
       features: ['Metabolic Support', 'Nutritional Supplements', 'Rumen Bypass Nutrients']
     },
@@ -61,6 +66,7 @@ export default function Home() {
       description: 'Comprehensive solutions for animal welfare and udder health management',
       icon: CowIcon,
       image: cowComfortImage,
+      imageStyle: 'left',
       path: '/products/cowcomfort',
       features: ['Animal Comfort', 'Smart Monitoring', 'Hygiene Chemicals']
     }
@@ -83,12 +89,12 @@ export default function Home() {
 
   // Auto-scroll: change slide every 5 seconds
   useEffect(() => {
-    if (paused) return undefined;
+    if (stopped) return undefined;
     autoScrollRef.current = setInterval(() => {
       setActiveSlide((prev) => (prev + 1) % heroImages.length);
     }, 5000);
     return () => clearInterval(autoScrollRef.current);
-  }, [heroImages.length, paused]);
+  }, [heroImages.length, stopped]);
 
   useEffect(() => () => clearTimeout(resumeRef.current), []);
 
@@ -100,22 +106,12 @@ export default function Home() {
     resumeRef.current = setTimeout(() => setPaused(false), 10000);
   };
 
-  const handleFormChange = (e) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
-  };
-
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    console.log('Form submitted:', formData);
-    // Add your form submission logic here
-  };
-
   const scrollToRoadmap = () => {
-    roadmapRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    roadmapRef.current?.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'start' });
   };
 
   const scrollToContact = () => {
-    contactRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    contactRef.current?.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'start' });
   };
 
   const renderCta = (index) => {
@@ -159,21 +155,37 @@ export default function Home() {
           />
         ))}
         <div className="glz-container glz-home-hero__wrap">
-          <div className="glz-home-hero__content" key={activeSlide}>
+          <div className="glz-home-hero__content">
             <h1 className="glz-display glz-hero__title">
               {heroContent[activeSlide].title}
               <span className="glz-hero__accent">{heroContent[activeSlide].subtitle}</span>
             </h1>
-            <div className="glz-hero__actions">{renderCta(activeSlide)}</div>
+            <div className="glz-hero__actions">
+              <span
+                onMouseEnter={() => setHeld(true)}
+                onMouseLeave={() => setHeld(false)}
+                onFocus={() => setHeld(true)}
+                onBlur={() => setHeld(false)}
+              >
+                {renderCta(activeSlide)}
+              </span>
+            </div>
           </div>
-          <div className="glz-rail" role="tablist" aria-label="Hero slides">
+          <div
+            className="glz-rail"
+            role="group"
+            aria-label="Hero slides"
+            onMouseEnter={() => setHeld(true)}
+            onMouseLeave={() => setHeld(false)}
+            onFocus={() => setHeld(true)}
+            onBlur={() => setHeld(false)}
+          >
             {heroContent.map((slide, index) => (
               <button
                 key={slide.title}
                 type="button"
-                role="tab"
-                aria-selected={index === activeSlide}
-                className={`glz-rail__item${index === activeSlide ? ' is-active' : ''}${paused && index === activeSlide ? ' is-paused' : ''}`}
+                aria-current={index === activeSlide}
+                className={`glz-rail__item${index === activeSlide ? ' is-active' : ''}${stopped && index === activeSlide ? ' is-paused' : ''}`}
                 onClick={() => handleSlideClick(index)}
               >
                 <span className="glz-rail__num">0{index + 1}</span>
@@ -213,7 +225,7 @@ export default function Home() {
 
           <div className="glz-vm">
             <div className="glz-vm__card">
-              <span className="glz-icon-tile glz-icon-tile--white" style={{ width: 52, height: 52 }}>
+              <span className="glz-icon-tile glz-icon-tile--white">
                 <Award size={24} />
               </span>
               <h3 className="glz-h3">Our Vision</h3>
@@ -223,7 +235,7 @@ export default function Home() {
               </p>
             </div>
             <div className="glz-vm__card">
-              <span className="glz-icon-tile glz-icon-tile--white" style={{ width: 52, height: 52 }}>
+              <span className="glz-icon-tile glz-icon-tile--white">
                 <TrendingUp size={24} />
               </span>
               <h3 className="glz-h3">Our Mission</h3>
@@ -244,20 +256,22 @@ export default function Home() {
           <div className="glz-solutions">
             {products.map((product) => {
               const IconComponent = product.icon;
-              const { title, description, image, path, features } = product;
+              const { title, description, image, imageStyle, path, features } = product;
               return (
               <Link key={title} to={path} className="glz-card glz-solution">
-                <img className="glz-solution__img" src={image} alt={title} loading="lazy" />
+                <img className={`glz-solution__img glz-solution__img--${imageStyle}`} src={image} alt={title} loading="lazy" />
                 <div className="glz-solution__body">
-                  <span className="glz-icon-tile" style={{ width: 52, height: 52 }}>
-                    <IconComponent size={24} />
-                  </span>
-                  <h3 className="glz-h4">{title}</h3>
+                  <div className="glz-solution__head">
+                    <span className="glz-icon-tile">
+                      <IconComponent size={24} />
+                    </span>
+                    <h3 className="glz-h4">{title}</h3>
+                  </div>
                   <p className="glz-body">{description}</p>
-                  <ul className="glz-check-list" style={{ paddingTop: 6 }}>
+                  <ul className="glz-check-list">
                     {features.map((feature) => (
                       <li key={feature} className="glz-check">
-                        <span className="glz-check__dot" aria-hidden="true"><Check size={13} strokeWidth={3} /></span>
+                        <Check className="glz-check__icon" size={16} strokeWidth={2.5} aria-hidden="true" />
                         <span>{feature}</span>
                       </li>
                     ))}
@@ -274,6 +288,7 @@ export default function Home() {
       <section ref={roadmapRef} className="glz-section glz-section--cream" data-navbar-theme="light">
         <div className="glz-container">
           <SectionHeader
+            align="center"
             eyebrow="Our Journey"
             title="From Grass to Glass: Our Story"
             subtitle="Two decades of dedication to transforming Pakistani agriculture through innovation, expertise, and sustainable solutions"
@@ -317,7 +332,7 @@ export default function Home() {
                 const { title, description } = pillar;
                 return (
                 <div key={title} className="glz-pillar">
-                  <span className="glz-icon-tile glz-icon-tile--solid" style={{ width: 48, height: 48, borderRadius: 12 }}>
+                  <span className="glz-icon-tile glz-icon-tile--solid">
                     <IconComponent size={22} />
                   </span>
                   <div>
@@ -349,17 +364,11 @@ export default function Home() {
             <div className="glz-accent-bar" />
           </div>
           <div className="glz-card glz-form-card">
-            <form className="glz-form" onSubmit={handleSubmit}>
-              <div className="glz-form__row">
-                <input className="glz-input" type="text" placeholder="Your name" aria-label="Your name" name="name" value={formData.name} onChange={handleFormChange} required />
-                <input className="glz-input" type="email" placeholder="Your e-mail" aria-label="Your e-mail" name="email" value={formData.email} onChange={handleFormChange} required />
-              </div>
-              <input className="glz-input" type="text" placeholder="Subject" aria-label="Subject" name="subject" value={formData.subject} onChange={handleFormChange} required />
-              <textarea className="glz-input" rows={4} placeholder="Tell us about your needs..." aria-label="Message" name="message" value={formData.message} onChange={handleFormChange} required />
-              <div>
-                <button type="submit" className="glz-btn glz-btn--primary">Send Message</button>
-              </div>
-            </form>
+            <EnquiryForm
+              idPrefix="home"
+              twoColumn
+              labels={{ name: 'Your name', email: 'Your e-mail', subject: 'Subject', message: 'Tell us about your needs...' }}
+            />
           </div>
         </div>
       </section>

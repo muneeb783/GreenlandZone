@@ -1,24 +1,24 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { X, MapPin, Calendar, Plus, ArrowLeft, ArrowRight, ImageOff } from 'lucide-react';
 import { SEO, siteUrl } from '../components/SEO';
 import { PageHero, SectionHeader } from '../components/glz/ui';
 import { useDialog } from '../components/glz/useDialog';
-import pic1 from "../assets/pic1.png";
-import pic2 from "../assets/pic2.png";
-import pic3 from "../assets/pic3.png";
-import pic4 from "../assets/pic4.png";
-import pic5 from "../assets/pic5.png";
-import pic6 from "../assets/pic6.png";
-import pic7 from "../assets/pic7.png";
-import pic8 from "../assets/pic8.png";
-import pic9 from "../assets/pic9.png";
-import pic10 from "../assets/gc2.png";
-import pic11 from "../assets/gc1.png";
-import dairyExpo1 from "../assets/dairy-expo-2026-team-celebration.jpeg";
-import dairyExpo2 from "../assets/dairy-expo-2026-glz-booth.jpeg";
-import dairyExpo3 from "../assets/dairy-expo-2026-industry-leaders.jpeg";
-import dairyExpo4 from "../assets/dairy-expo-2026-grand-entrance.jpeg";
+import pic1 from "../assets/web/pic1.webp";
+import pic2 from "../assets/web/pic2.webp";
+import pic3 from "../assets/web/pic3.webp";
+import pic4 from "../assets/web/pic4.webp";
+import pic5 from "../assets/web/pic5.webp";
+import pic6 from "../assets/web/pic6.webp";
+import pic7 from "../assets/web/pic7.webp";
+import pic8 from "../assets/web/pic8.webp";
+import pic9 from "../assets/web/pic9.webp";
+import pic10 from "../assets/web/gc2.webp";
+import pic11 from "../assets/web/gc1.webp";
+import dairyExpo1 from "../assets/web/dairy-expo-2026-team-celebration.webp";
+import dairyExpo2 from "../assets/web/dairy-expo-2026-glz-booth.webp";
+import dairyExpo3 from "../assets/web/dairy-expo-2026-industry-leaders.webp";
+import dairyExpo4 from "../assets/web/dairy-expo-2026-grand-entrance.webp";
 
 const OurTeam = () => {
   const [selectedIndex, setSelectedIndex] = useState(null);
@@ -147,20 +147,17 @@ const OurTeam = () => {
     }
   ];
 
-  const close = useCallback(() => setSelectedIndex(null), []);
-  const step = useCallback(
-    (dir) => setSelectedIndex((i) => (i === null ? i : (i + dir + galleryItems.length) % galleryItems.length)),
-    [galleryItems.length]
-  );
-  const onKey = useCallback((e) => {
-    if (e.key === 'ArrowRight') step(1);
-    if (e.key === 'ArrowLeft') step(-1);
-  }, [step]);
-  useDialog(selectedIndex !== null, close, onKey);
-  const closeRef = useRef(null);
-  useEffect(() => {
-    if (selectedIndex !== null) closeRef.current?.focus();
-  }, [selectedIndex]);
+  const dialogRef = useRef(null);
+  const close = () => setSelectedIndex(null);
+  const step = (dir) =>
+    setSelectedIndex((i) => (i === null ? i : (i + dir + galleryItems.length) % galleryItems.length));
+  useDialog(selectedIndex !== null, close, {
+    ref: dialogRef,
+    onKey: (e) => {
+      if (e.key === 'ArrowRight') step(1);
+      if (e.key === 'ArrowLeft') step(-1);
+    },
+  });
   const selected = selectedIndex === null ? null : galleryItems[selectedIndex];
 
   return (
@@ -191,7 +188,7 @@ const OurTeam = () => {
             title="Excellence in Every Installation"
             subtitle="Our skilled team of technicians, engineers, and consultants work tirelessly across Pakistan to deliver world-class dairy farming solutions. From the initial consultation to final installation and ongoing support, we ensure every project meets the highest standards of quality and efficiency."
           />
-          <div className="glz-gallery" style={{ marginTop: 48 }}>
+          <div className="glz-gallery">
             {galleryItems.map((item, index) => (
               <button
                 key={item.id}
@@ -218,19 +215,20 @@ const OurTeam = () => {
       {selected && createPortal(
         <div className="glz-modal-root" onClick={close}>
           <div
+            ref={dialogRef}
             className="glz-modal glz-lightbox"
             role="dialog"
             aria-modal="true"
             aria-labelledby="glz-gallery-title"
             onClick={(e) => e.stopPropagation()}
           >
-            <GalleryImage src={selected.image} alt={selected.title} className="glz-lightbox__img" />
+            <GalleryImage key={selected.id} src={selected.image} alt={selected.title} className="glz-lightbox__img" />
             <div className="glz-lightbox__info">
               <div className="glz-lightbox__top">
                 <span className="glz-label" style={{ color: 'var(--glz-ink-500)' }}>
                   {selectedIndex + 1} / {galleryItems.length}
                 </span>
-                <button ref={closeRef} type="button" className="glz-modal__close" onClick={close} aria-label="Close">
+                <button type="button" data-autofocus className="glz-modal__close" onClick={close} aria-label="Close">
                   <X size={20} />
                 </button>
               </div>
@@ -257,8 +255,7 @@ const OurTeam = () => {
   );
 };
 
-// Shows a neutral placeholder if a photo cannot be decoded (gc1/gc2.png are
-// currently HEIC files with a .png extension, which browsers cannot display).
+// Shows a neutral placeholder if a photo fails to load.
 function GalleryImage({ src, alt, className }) {
   const [failed, setFailed] = useState(false);
   if (failed) {

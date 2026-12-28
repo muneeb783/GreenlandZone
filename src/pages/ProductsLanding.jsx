@@ -1,12 +1,12 @@
 import { Link } from 'react-router-dom';
-import { ChevronRight, Wrench, Leaf, Download } from 'lucide-react';
+import { ArrowRight, ChevronRight, Wrench, Leaf, Download } from 'lucide-react';
 import { SEO, siteUrl } from '../components/SEO';
 import { PageHero } from '../components/glz/ui';
 import { CowIcon } from '../components/glz/icons';
 import cataloguePdf from '../assets/catalogue.pdf';
-import balerImage from '../assets/baler.png';
-import feedImage from '../assets/globalmpg.jpeg';
-import cowComfortImage from '../assets/s2.jpeg';
+import balerImage from '../assets/web/baler.webp';
+import feedImage from '../assets/web/globalmpg.webp';
+import cowComfortImage from '../assets/web/hero-feed.webp';
 import heroImage from '../assets/web/hero4.jpg';
 
 const categoryImages = { 1: balerImage, 2: feedImage, 3: cowComfortImage };
@@ -93,28 +93,27 @@ const ProductsLanding = () => {
           {categories.map((category) => {
             const IconComponent = category.icon;
             return (
-              <div key={category.id} className="glz-cat">
-                <div className="glz-cat__head">
-                  <span className="glz-icon-tile">
-                    <IconComponent size={26} strokeWidth={2} />
-                  </span>
-                  <h2 className="glz-h3">{category.title}</h2>
-                  <p className="glz-body">{category.description}</p>
-                </div>
-                {category.products.map((product) => (
-                  <Link key={product.path} to={product.path} className="glz-cat-card">
-                    <img src={categoryImages[category.id]} alt="" loading="lazy" />
-                    <div className="glz-cat-card__content">
-                      <h3 className="glz-h3">{product.name}</h3>
-                      <p className="glz-cat-card__desc">{product.description}</p>
-                      <span className="glz-cat-card__link">
-                        Learn More
-                        <ChevronRight size={18} />
+              // Each category has one range; its name repeats the category title,
+              // so the title is shown once with both descriptions under it.
+              category.products.map((product) => (
+                <Link key={product.path} to={product.path} className="glz-card glz-solution glz-cat">
+                  <img className={`glz-solution__img glz-solution__img--${category.id === 3 ? 'left' : 'cutout'}`} src={categoryImages[category.id]} alt="" loading="lazy" />
+                  <div className="glz-solution__body">
+                    <div className="glz-solution__head">
+                      <span className="glz-icon-tile">
+                        <IconComponent size={26} strokeWidth={2} />
                       </span>
+                      <h2 className="glz-h3">{category.title}</h2>
                     </div>
-                  </Link>
-                ))}
-              </div>
+                    <p className="glz-body">{category.description}</p>
+                    <p className="glz-small">{product.description}</p>
+                    <span className="glz-product__cta">
+                      <span>Learn More</span>
+                      <ArrowRight size={16} />
+                    </span>
+                  </div>
+                </Link>
+              ))
             );
           })}
         </div>

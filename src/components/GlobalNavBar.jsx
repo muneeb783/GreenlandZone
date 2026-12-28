@@ -4,6 +4,7 @@ import { ChevronDown, Download, Leaf, Menu, Wrench, X } from 'lucide-react';
 import logo from '../assets/logo.png';
 import cataloguePdf from '../assets/catalogue.pdf';
 import { CowIcon } from './glz/icons';
+import { useDialog } from './glz/useDialog';
 
 const PRODUCT_LINKS = [
   {
@@ -53,6 +54,8 @@ export default function GlobalNavBar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const closeTimer = useRef(null);
+  const openedByHover = useRef(false);
+  const navRef = useRef(null);
 
   useEffect(() => {
     const check = () => {
@@ -80,9 +83,28 @@ export default function GlobalNavBar() {
   const solid = scrolled || !topIsDark || menuOpen;
   const productsActive = location.pathname.startsWith('/products');
 
+  useDialog(menuOpen, () => setMenuOpen(false), { ref: navRef, returnFocusId: 'glz-burger' });
+
+  useEffect(() => {
+    if (!dropdownOpen) return undefined;
+    const onKeyDown = (e) => e.key === 'Escape' && setDropdownOpen(false);
+    document.addEventListener('keydown', onKeyDown);
+    return () => document.removeEventListener('keydown', onKeyDown);
+  }, [dropdownOpen]);
+
   const openDropdown = () => {
     clearTimeout(closeTimer.current);
+    if (!dropdownOpen) openedByHover.current = true;
     setDropdownOpen(true);
+  };
+  // Hovering already opened it, so the first click keeps it open instead of closing it.
+  const toggleDropdown = () => {
+    if (dropdownOpen && openedByHover.current) {
+      openedByHover.current = false;
+      return;
+    }
+    openedByHover.current = false;
+    setDropdownOpen((v) => !v);
   };
   const scheduleClose = () => {
     clearTimeout(closeTimer.current);
@@ -90,7 +112,7 @@ export default function GlobalNavBar() {
   };
 
   return (
-    <nav className={`glz-nav${solid ? ' glz-nav--solid' : ''}`} aria-label="Main">
+    <nav ref={navRef} className={`glz-nav${solid ? ' glz-nav--solid' : ''}`} aria-label="Main">
       <div className="glz-container glz-nav__bar">
         <Link to="/" className="glz-nav__logo">
           <img src={logo} alt="Greenland Zone" />
@@ -105,7 +127,8 @@ export default function GlobalNavBar() {
                   className={`glz-nav__item${dropdownOpen ? ' is-open' : ''}`}
                   onMouseEnter={openDropdown}
                   onMouseLeave={scheduleClose}
-                  onKeyDown={(e) => e.key === 'Escape' && setDropdownOpen(false)}
+                  onBlur={(e) => !e.currentTarget.contains(e.relatedTarget) && e.relatedTarget && setDropdownOpen(false)}
+                  onClick={(e) => e.target.closest('a') && setDropdownOpen(false)}
                 >
                   <NavLink to={link.to} className={`glz-nav__link${productsActive ? ' is-active' : ''}`}>
                     {link.label}
@@ -115,7 +138,7 @@ export default function GlobalNavBar() {
                     className="glz-nav__link glz-nav__chev"
                     aria-label="Show product ranges"
                     aria-expanded={dropdownOpen}
-                    onClick={() => setDropdownOpen((v) => !v)}
+                    onClick={toggleDropdown}
                   >
                     <ChevronDown size={16} />
                   </button>
@@ -160,6 +183,8 @@ export default function GlobalNavBar() {
           </Link>
           <button
             type="button"
+            id="glz-burger"
+            data-autofocus
             className="glz-nav__burger"
             aria-label={menuOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={menuOpen}
@@ -171,7 +196,9 @@ export default function GlobalNavBar() {
       </div>
 
       {menuOpen && (
-        <div className="glz-mobile-menu">
+        <>
+        <div className="glz-mobile-scrim" onClick={() => setMenuOpen(false)} />
+        <div className="glz-mobile-menu" onClick={(e) => e.target.closest('a') && setMenuOpen(false)}>
           {LINKS.map((link) => (
             <div key={link.to}>
               <NavLink to={link.to} end={link.end} className={({ isActive }) => (isActive ? 'is-active' : '')}>
@@ -185,10 +212,15 @@ export default function GlobalNavBar() {
                 ))}
             </div>
           ))}
+          <button type="button" className="glz-dropdown__cta" onClick={downloadCatalogue}>
+            <Download size={18} />
+            Download Product Catalogue
+          </button>
           <Link to="/contact" className="glz-btn glz-btn--primary glz-btn--block">
             Get a Quote
           </Link>
         </div>
+        </>
       )}
     </nav>
   );

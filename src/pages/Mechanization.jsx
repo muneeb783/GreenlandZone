@@ -1,18 +1,18 @@
 import { Award, Users, TrendingUp, Sparkles } from 'lucide-react';
 import { SEO, siteUrl } from '../components/SEO';
 import ProductRangePage from '../components/glz/ProductRange';
-import heroImg from '../assets/pic6.png';
-import harvester from "../assets/Grass_Harvester.png";
-import drum from "../assets/drum_mover.png";
-import srfh from "../assets/SRFH.png";
-import baler from "../assets/baler.png";
-import dbdc from "../assets/dbdc.JPG";
-import sbsc from "../assets/sbsc.JPG";
-import sbdc from "../assets/sbdc.JPG";
-import milkline from "../assets/milkline.png";
-import hmp from "../assets/hmp.png";
-import femp from "../assets/femp.png";
-import parts from "../assets/parts.png";
+import heroImg from '../assets/web/hero1.webp';
+import harvester from "../assets/web/Grass_Harvester.webp";
+import drum from "../assets/web/drum_mover.webp";
+import srfh from "../assets/web/SRFH.webp";
+import baler from "../assets/web/baler.webp";
+import dbdc from "../assets/web/dbdc.webp";
+import sbsc from "../assets/web/sbsc.webp";
+import sbdc from "../assets/web/sbdc.webp";
+import milkline from "../assets/web/milkline.webp";
+import hmp from "../assets/web/hmp.webp";
+import femp from "../assets/web/femp.webp";
+import parts from "../assets/web/parts.webp";
 
 const Mechanization = () => {
 
@@ -104,6 +104,7 @@ const Mechanization = () => {
         "Durable construction for long service life"
       ],
       image: sbsc,
+      fit: 'backdrop',
       tag: "Efficient"
     },
     {
@@ -121,6 +122,7 @@ const Mechanization = () => {
         "Efficient workflow optimization"
       ],
       image: sbdc,
+      fit: 'cover',
       tag: "Productive"
     },
     {
@@ -138,6 +140,7 @@ const Mechanization = () => {
         "Premium build quality for demanding operations"
       ],
       image: dbdc,
+      fit: 'backdrop',
       tag: "High-Capacity"
     },
     {
@@ -155,6 +158,7 @@ const Mechanization = () => {
         "Easy to clean and maintain"
       ],
       image: milkline, // TODO: replace with a dedicated bucket milking machine image
+      fit: 'cover',
       tag: "Mobile"
     },
     {
@@ -172,6 +176,7 @@ const Mechanization = () => {
         "Easy to clean and maintain"
       ],
       image: milkline,
+      fit: 'cover',
       tag: "Mobile"
     },
     {
@@ -189,6 +194,7 @@ const Mechanization = () => {
         "Professional installation and training included"
       ],
       image: hmp,
+      fit: 'cover',
       tag: "Professional"
     },
     {
@@ -207,6 +213,7 @@ const Mechanization = () => {
         "Automated data logging and reporting"
       ],
       image: femp,
+      fit: 'cover',
       tag: "Advanced"
     },
     {
@@ -226,6 +233,7 @@ const Mechanization = () => {
         "Maintains optimal machine performance and longevity"
       ],
       image: parts,
+      fit: 'cover',
       tag: "Parts"
     }
   ];

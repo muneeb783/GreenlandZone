@@ -46,7 +46,7 @@ export function PageHero({ image, eyebrow, title, accent, description, actions, 
   );
 }
 
-export function SectionHeader({ eyebrow, title, subtitle, align = 'center' }) {
+export function SectionHeader({ eyebrow, title, subtitle, align = 'left' }) {
   return (
     <div className={`glz-sh${align === 'center' ? ' glz-sh--center' : ''}`}>
       {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}

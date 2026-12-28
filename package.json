@@ -11,6 +11,8 @@
   },
   "dependencies": {
     "@emailjs/browser": "^4.4.1",
+    "@fontsource-variable/dm-sans": "^6.0.0",
+    "@fontsource/cormorant-garamond": "^6.0.1",
     "bootstrap": "^5.3.6",
     "framer-motion": "^12.19.1",
     "lucide-react": "^0.544.0",

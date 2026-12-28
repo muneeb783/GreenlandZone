@@ -1,25 +1,17 @@
 import { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import emailjs from '@emailjs/browser';
 import { Factory, MapPin, MessageCircle, Minus, Phone, Plus } from 'lucide-react';
 import { SEO, siteUrl } from '../components/SEO';
 import { Eyebrow, SectionHeader } from '../components/glz/ui';
+import EnquiryForm from '../components/glz/EnquiryForm';
 import { telHref, whatsappLink } from '../config/site';
 
 const greetings = ["Let's talk.", "Get in touch.", "Contact us."];
 
 export default function ContactUs() {
   const [searchParams] = useSearchParams();
-  // "Enquire about this product" links here with ?subject=<product name>
-  const [form, setForm] = useState({ name: '', email: '', subject: searchParams.get('subject') || '', message: '' });
-  const [status, setStatus] = useState('');
-  const [errors, setErrors] = useState({});
   const [openFaq, setOpenFaq] = useState(0);
   const [currentGreeting, setCurrentGreeting] = useState(0);
-
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, []);
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -59,60 +51,6 @@ export default function ContactUs() {
       question: "Can I get a customized solution for my farm?",
       answer: "Absolutely. We specialize in creating tailored solutions that fit the unique needs and scale of your dairy farm. Contact us for a free consultation and quote."
     }
-  ];
-
-  const validateForm = () => {
-    const newErrors = {};
-    if (!form.name.trim()) newErrors.name = 'Name is required';
-    if (!form.email.trim()) {
-      newErrors.email = 'Email is required';
-    } else if (!/\S+@\S+\.\S+/.test(form.email)) {
-      newErrors.email = 'Email is invalid';
-    }
-    if (!form.subject.trim()) newErrors.subject = 'Subject is required';
-    if (!form.message.trim()) newErrors.message = 'Message is required';
-    setErrors(newErrors);
-    return Object.keys(newErrors).length === 0;
-  };
-
-  const handleChange = (e) => {
-    const { name, value } = e.target;
-    setForm(prev => ({ ...prev, [name]: value }));
-    if (errors[name]) setErrors(prev => ({ ...prev, [name]: '' }));
-  };
-
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    if (!validateForm()) return;
-    setStatus('sending');
-    try {
-      await emailjs.send(
-        'service_8h0t8jg',
-        'YOUR_TEMPLATE_ID',
-        {
-          from_name: form.name,
-          from_email: form.email,
-          subject: form.subject,
-          message: form.message,
-          to_email: '783.muneeb@gmail.com',
-        },
-        '4e2b9TEOJsej1d830'
-      );
-      setForm({ name: '', email: '', subject: '', message: '' });
-      setStatus('success');
-      setTimeout(() => setStatus(''), 5000);
-    } catch (error) {
-      console.error('EmailJS Error:', error);
-      setStatus('error');
-      setTimeout(() => setStatus(''), 5000);
-    }
-  };
-
-  const fields = [
-    { name: 'name', label: 'Full Name', type: 'text' },
-    { name: 'email', label: 'Email Address', type: 'email' },
-    { name: 'subject', label: 'Subject', type: 'text' },
-    { name: 'message', label: 'Your Message', type: 'textarea' },
   ];
 
   // Phone lines ("Landline: 042-…") become tap-to-call links; addresses stay text.
@@ -179,48 +117,12 @@ export default function ContactUs() {
             <h2 className="glz-h2">Send a message</h2>
             <p className="glz-body" style={{ color: 'var(--glz-ink-500)', marginTop: 8 }}>We respond within 24 hours on business days.</p>
           </div>
-          <form onSubmit={handleSubmit} noValidate className="glz-form">
-            {fields.map(({ name, label, type }) => {
-              const Field = type === 'textarea' ? 'textarea' : 'input';
-              return (
-                <div key={name} className="glz-field">
-                  <label htmlFor={`cu-${name}`} className="glz-field__label">{label}</label>
-                  <Field
-                    id={`cu-${name}`}
-                    name={name}
-                    type={type === 'textarea' ? undefined : type}
-                    rows={type === 'textarea' ? 5 : undefined}
-                    className={`glz-input${errors[name] ? ' glz-input--error' : ''}`}
-                    value={form[name]}
-                    onChange={handleChange}
-                    aria-invalid={Boolean(errors[name])}
-                    aria-describedby={errors[name] ? `cu-${name}-error` : undefined}
-                  />
-                  {errors[name] && <span id={`cu-${name}-error`} className="glz-field__error">{errors[name]}</span>}
-                </div>
-              );
-            })}
-
-            <button type="submit" className="glz-btn glz-btn--primary glz-btn--block" disabled={status === 'sending'}>
-              {status === 'sending' ? (
-                <>
-                  <span className="glz-spinner" />
-                  Sending…
-                </>
-              ) : 'Send Message'}
-            </button>
-
-            {status === 'success' && (
-              <div className="glz-status glz-status--success" role="status">
-                ✓ Message sent — we'll be in touch soon.
-              </div>
-            )}
-            {status === 'error' && (
-              <div className="glz-status glz-status--error" role="alert">
-                Something went wrong. Please try again.
-              </div>
-            )}
-          </form>
+          {/* "Enquire about this product" links here with ?subject=<product name> */}
+          <EnquiryForm
+            idPrefix="cu"
+            initialSubject={searchParams.get('subject') || ''}
+            labels={{ name: 'Full Name', email: 'Email Address', subject: 'Subject', message: 'Your Message' }}
+          />
         </div>
       </section>
 

@@ -3,28 +3,27 @@ import { SEO, siteUrl } from '../components/SEO';
 import ProductRangePage from '../components/glz/ProductRange';
 import heroImg from '../assets/web/hero3.jpg';
 // Dairy Parts images
-import feeder from '../assets/feeder.JPG';
-import brush from '../assets/cleaning_brush.JPG';
-import collector from '../assets/Collector.JPG';
-import fanImage from '../assets/fan.JPG';
-import ePulsator from '../assets/ePulsator.JPG';
-import nPulsator from '../assets/nPulsator.JPG';
-import tubing from '../assets/tubing.JPG';
-import zTag from '../assets/zTag.JPG';
+import feeder from '../assets/web/feeder.webp';
+import brush from '../assets/web/cleaning_brush.webp';
+import collector from '../assets/web/Collector.webp';
+import fanImage from '../assets/web/fan.webp';
+import ePulsator from '../assets/web/ePulsator.webp';
+import nPulsator from '../assets/web/nPulsator.webp';
+import tubing from '../assets/web/tubing.webp';
+import zTag from '../assets/web/zTag.webp';
 // Milk Hygiene images
-import acid from "../assets/acid.png";
-import alkali from "../assets/alkali.png";
+import acid from "../assets/web/acid.webp";
+import alkali from "../assets/web/alkali.webp";
 // Teat Health images
-import iodip from "../assets/iodip.png";
-import herbafilm from "../assets/herbafilm.png";
-import iofilm from "../assets/iofilm.png";
-import iobar from "../assets/iobar.png";
+import iodip from "../assets/web/iodip.webp";
+import herbafilm from "../assets/web/herbafilm.webp";
+import iofilm from "../assets/web/iofilm.webp";
+import iobar from "../assets/web/iobar.webp";
 // Cow Monitoring images
-import s1 from "../assets/s1.jpeg";
-import s2 from "../assets/s2.jpeg";
-import s3 from "../assets/s3.jpeg";
-import rfid from "../assets/rfid.jpeg";
-import rfid2 from "../assets/rfid2.jpeg";
+import s2 from "../assets/web/s2.webp";
+import s3 from "../assets/web/s3.webp";
+import rfid from "../assets/web/rfid.webp";
+import rfid2 from "../assets/web/rfid2.webp";
 
 const CowComfort = () => {
 
@@ -45,6 +44,7 @@ const CowComfort = () => {
         "Low maintenance design"
       ],
       image: fanImage,
+      fit: 'backdrop',
       tag: "Climate"
     },
     {
@@ -62,6 +62,7 @@ const CowComfort = () => {
         "UV-resistant for outdoor use"
       ],
       image: feeder,
+      fit: 'backdrop',
       tag: "Essential"
     },
     {
@@ -79,6 +80,7 @@ const CowComfort = () => {
         "Easy to sanitize and store"
       ],
       image: brush,
+      fit: 'backdrop',
       tag: "Hygiene"
     },
     {
@@ -96,6 +98,7 @@ const CowComfort = () => {
         "Compatible with standard milking systems"
       ],
       image: collector,
+      fit: 'backdrop',
       tag: "Precision"
     },
     {
@@ -113,6 +116,7 @@ const CowComfort = () => {
         "Energy-efficient operation"
       ],
       image: ePulsator,
+      fit: 'cover',
       tag: "Technology"
     },
     {
@@ -130,6 +134,7 @@ const CowComfort = () => {
         "No electrical components to fail"
       ],
       image: nPulsator,
+      fit: 'cover',
       tag: "Reliable"
     },
     {
@@ -147,6 +152,7 @@ const CowComfort = () => {
         "Smooth interior prevents bacterial buildup"
       ],
       image: tubing,
+      fit: 'cover',
       tag: "Quality"
     },
     {
@@ -164,6 +170,7 @@ const CowComfort = () => {
         "Available in multiple colors for categorization"
       ],
       image: zTag,
+      fit: 'cover',
       tag: "Management"
     },
     {
@@ -320,6 +327,7 @@ const CowComfort = () => {
         "Long battery life with easy replacement"
       ],
       image: s2,
+      fit: 'backdrop',
       tag: "Neck Tag"
     },
     {
