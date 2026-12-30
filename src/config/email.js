@@ -1,9 +1,8 @@
 import emailjs from '@emailjs/browser';
 
-// TODO(owner): replace YOUR_TEMPLATE_ID with the template ID from the EmailJS
-// dashboard. Until then every enquiry form shows its "Something went wrong" message.
+// IDs from the EmailJS dashboard. The template uses the field names sent below.
 const SERVICE_ID = 'service_8h0t8jg';
-const TEMPLATE_ID = 'YOUR_TEMPLATE_ID';
+const TEMPLATE_ID = 'template_r1myxxz';
 const PUBLIC_KEY = '4e2b9TEOJsej1d830';
 const TO_EMAIL = '783.muneeb@gmail.com';
 
