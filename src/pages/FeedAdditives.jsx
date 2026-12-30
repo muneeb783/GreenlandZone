@@ -24,11 +24,16 @@ import demet from "../assets/web/organic_trace_mins.webp";
 // Brochure PDFs
 import biotinPDF from "../assets/Biotin -2025.pdf";
 import bypassFatPDF from "../assets/Bypass Fat -2025.pdf";
+import cholinePDF from "../assets/GLZ-Choline-Chloride-30.pdf";
+import demetPDF from "../assets/DeMet-Chromium.pdf";
 import globafixPDF from "../assets/GlobaFix Plus -2025.pdf";
 import globalMPGPDF from "../assets/Global MPG-2025.pdf";
 import glycostarPDF from "../assets/Glycostar-2025.pdf";
 import greenSuperPlusPDF from "../assets/gspl.pdf";
 import greenSuperPremixPDF from "../assets/gsp.pdf";
+import lysinePDF from "../assets/GLZ-Lysine-70.pdf";
+import methioninePDF from "../assets/GLZ-Methionine-70.pdf";
+import niacinPDF from "../assets/GLZ-Niacin-50.pdf";
 import traceMineralPDF from "../assets/Trace Mineral.pdf";
 import ultraAutolysedYeastPDF from "../assets/Ultra Autolysed Yeast -2025.pdf";
 import ultraLiveYeastPDF from "../assets/Ultra live yeast -2025.pdf";
@@ -54,7 +59,8 @@ const FeedAdditivesPage = () => {
         "Supports optimal metabolic function and health"
       ],
       image: methionine,
-      tag: "Essential"
+      tag: "Essential",
+      brochure: methioninePDF
     },
     {
       id: 2,
@@ -71,7 +77,8 @@ const FeedAdditivesPage = () => {
         "Increases milk protein rate and quality"
       ],
       image: lysine,
-      tag: "Performance"
+      tag: "Performance",
+      brochure: lysinePDF
     },
     {
       id: 3,
@@ -88,7 +95,8 @@ const FeedAdditivesPage = () => {
         "Reduces fatty liver syndrome and extends dairy cow lifespan"
       ],
       image: choline,
-      tag: "Health"
+      tag: "Health",
+      brochure: cholinePDF
     },
     {
       id: 4,
@@ -105,7 +113,8 @@ const FeedAdditivesPage = () => {
         "Improves reproductive performance and fertility"
       ],
       image: niacin,
-      tag: "Metabolic"
+      tag: "Metabolic",
+      brochure: niacinPDF
     },
     {
       id: 5,
@@ -303,7 +312,7 @@ const FeedAdditivesPage = () => {
       ],
       image: demet,
       tag: "Stress Relief",
-      brochure: traceMineralPDF
+      brochure: demetPDF
     },
     {
       id: 16,
