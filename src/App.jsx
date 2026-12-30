@@ -16,6 +16,7 @@ import ProductsLanding from './pages/ProductsLanding'
 import Mechanization from './pages/Mechanization'
 import CowComfort from './pages/CowComfort'
 import Feed from "./pages/FeedAdditives"
+import PoultryProducts from './pages/PoultryProducts'
 import OurTeam from './pages/OurTeam'
 import Footprint from './pages/Footprint'
 import NotFound from './pages/NotFound'
@@ -60,6 +61,7 @@ export default function App() {
           <Route path="/products/mechanization" element={<Mechanization />} />
           <Route path="/products/cowcomfort" element={<CowComfort />} />
           <Route path='/products/feed' element={<Feed />} />
+          <Route path='/products/poultry' element={<PoultryProducts />} />
           {Object.entries(LEGACY_REDIRECTS).map(([from, to]) => (
             <Route key={from} path={from} element={<Navigate to={to} replace />} />
           ))}

@@ -6,6 +6,7 @@ import cataloguePdf from '../assets/catalogue.pdf';
 import mechanizationImage from '../assets/web/nav-mechanization.webp';
 import feedImage from '../assets/web/nav-feed.webp';
 import cowComfortImage from '../assets/web/nav-cowcomfort.webp';
+import poultryImage from '../assets/web/nav-poultry.webp';
 import { useDialog } from './glz/useDialog';
 
 const PRODUCT_LINKS = [
@@ -27,6 +28,12 @@ const PRODUCT_LINKS = [
     description: 'Complete solutions for dairy parts, hygiene, teat health, and cow monitoring',
     image: cowComfortImage,
   },
+  {
+    to: '/products/poultry',
+    title: 'Poultry',
+    description: 'Feed premixes and additives for gut health, toxin control and flock performance',
+    image: poultryImage,
+  },
 ];
 
 const LINKS = [
@@ -46,8 +53,8 @@ function downloadCatalogue() {
   document.body.removeChild(link);
 }
 
-/* The theme of whatever is behind the bar: "dark" gets white text, "light" gets
-   dark text, and "mixed" (Contact on desktop: dark and white side by side)
+/* The theme of whatever is behind the bar: "dark" gets white text ("dark-photos"
+   also dims what is behind), "light" gets dark text, and "mixed" (Contact on desktop: dark and white side by side)
    gets dark text on a more opaque bar. Sections say which they are with
    data-navbar-theme. */
 function themeBehind(bar) {

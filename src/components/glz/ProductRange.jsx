@@ -64,8 +64,21 @@ function ProductCard({ product, onOpen }) {
   );
 }
 
+/* Titled paragraphs in the details window (Composition, Dose...) */
+function DetailSections({ sections }) {
+  return sections?.map(({ title, text }) => (
+    <section key={title} className="glz-modal__section">
+      <h3 className="glz-h4">{title}</h3>
+      {text.map((line) => (
+        <p key={line} className="glz-body">{line}</p>
+      ))}
+    </section>
+  ));
+}
+
 function ProductModal({ product, onClose }) {
   const ref = useRef(null);
+  const enquiryName = product.enquiryName ?? product.name;
   useDialog(true, onClose, { ref, returnFocusId: `product-${product.id}` });
 
   return createPortal(
@@ -96,12 +109,15 @@ function ProductModal({ product, onClose }) {
           </div>
           <div className="glz-modal__body" tabIndex={0}>
             <p className="glz-body">{product.fullDesc}</p>
-            <h3 className="glz-h4">Key Features</h3>
+            <DetailSections sections={product.details} />
+            <h3 className="glz-h4">{product.featuresTitle ?? 'Key Features'}</h3>
             <ul className="glz-modal__features">
               {product.features.map((feature) => (
                 <CheckItem key={feature}>{feature}</CheckItem>
               ))}
             </ul>
+            <DetailSections sections={product.usage} />
+            {product.note && <p className="glz-small glz-modal__note">{product.note}</p>}
             {product.brochure && (
               <a href={product.brochure} download className="glz-btn glz-btn--text" style={{ alignSelf: 'flex-start' }}>
                 <Download size={18} />
@@ -110,11 +126,11 @@ function ProductModal({ product, onClose }) {
             )}
           </div>
           <div className="glz-modal__footer">
-            <Link to={`/contact?subject=${encodeURIComponent(product.name)}`} className="glz-btn glz-btn--primary">
+            <Link to={`/contact?subject=${encodeURIComponent(enquiryName)}`} className="glz-btn glz-btn--primary">
               Enquire about this product
               <ArrowRight size={18} />
             </Link>
-            <a href={whatsappLink(product.name)} target="_blank" rel="noreferrer" className="glz-btn glz-btn--secondary">
+            <a href={whatsappLink(enquiryName)} target="_blank" rel="noreferrer" className="glz-btn glz-btn--secondary">
               <MessageCircle size={18} />
               WhatsApp
             </a>
@@ -126,7 +142,7 @@ function ProductModal({ product, onClose }) {
   );
 }
 
-/* Shared layout for Mechanization, Cow Comfort and Feed Additives.
+/* Shared layout for Mechanization, Cow Comfort, Feed Additives and Poultry.
    Page files keep their own data arrays and copy; this renders them.
    The open product lives in the URL (?product=4), so the browser's Back button
    closes it, Back from Contact returns to it, and a product can be shared. */
@@ -176,16 +192,18 @@ export default function ProductRangePage({ hero, stats, whyTitle, features, rang
     <div className="glz-page">
       <PageHero {...hero} stats={stats} />
 
-      <section className="glz-section glz-section--surface" data-navbar-theme="light">
-        <div className="glz-container">
-          <SectionHeader title={whyTitle} />
-          <div className="glz-feature-grid">
-            {features.map((f) => (
-              <FeatureCard key={f.title} icon={f.icon} title={f.title} description={f.description} />
-            ))}
+      {features && (
+        <section className="glz-section glz-section--surface" data-navbar-theme="light">
+          <div className="glz-container">
+            <SectionHeader title={whyTitle} />
+            <div className="glz-feature-grid">
+              {features.map((f) => (
+                <FeatureCard key={f.title} icon={f.icon} title={f.title} description={f.description} />
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       <section className="glz-section" data-navbar-theme="light">
         <div className="glz-container">

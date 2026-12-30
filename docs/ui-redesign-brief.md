@@ -157,6 +157,10 @@ Every control was clicked at 1440, 1024, 768 and 390 px. Website wording was not
 - Floating see-through bar with blur. It reads `data-navbar-theme` on the section behind it: white text on `dark`, dark text on `light`. New sections need that attribute.
 - Products opens a photo menu; phones get the same glass as a drop-down panel.
 
+**Poultry range**
+- `/products/poultry`: six products, text copied from the owner's write-up. Details windows can now show titled sections (`details`, `usage`, `note`).
+- Cards show the brochure page until pack photos arrive. The hero, menu and range pictures are cropped from the Z-TOX brochure.
+
 **Needs the owner**
 - EmailJS template ID and the Analytics ID are still placeholders.
 - Confirmed by the owner: operating since 2016, 25+ districts in total, WhatsApp 0303 8847336, landline 042-36448267. Twitter icon removed at the owner's request.

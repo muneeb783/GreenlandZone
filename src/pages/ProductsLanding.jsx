@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, ChevronRight, Wrench, Leaf, Download } from 'lucide-react';
+import { ArrowRight, Bird, ChevronRight, Wrench, Leaf, Download } from 'lucide-react';
 import { SEO, siteUrl } from '../components/SEO';
 import { PageHero } from '../components/glz/ui';
 import { CowIcon } from '../components/glz/icons';
@@ -7,9 +7,11 @@ import cataloguePdf from '../assets/catalogue.pdf';
 import balerImage from '../assets/web/baler.webp';
 import feedImage from '../assets/web/globalmpg.webp';
 import cowComfortImage from '../assets/web/hero-feed.webp';
+import poultryImage from '../assets/web/poultry-range.webp';
 import heroImage from '../assets/web/hero4.jpg';
 
-const categoryImages = { 1: balerImage, 2: feedImage, 3: cowComfortImage };
+const categoryImages = { 1: balerImage, 2: feedImage, 3: cowComfortImage, 4: poultryImage };
+const imageStyles = { 1: 'cutout', 2: 'cutout', 3: 'left', 4: 'right' };
 
 const ProductsLanding = () => {
   // Handle catalogue download
@@ -62,6 +64,19 @@ const ProductsLanding = () => {
           description: "Complete solutions for dairy parts, hygiene, teat health, and cow monitoring"
         }
       ]
+    },
+    {
+      id: 4,
+      title: "Poultry",
+      icon: Bird,
+      description: "Feed premixes and additives for gut health, toxin control and flock performance",
+      products: [
+        {
+          name: "Poultry",
+          path: "/products/poultry",
+          description: "Anticoccidial, gut health and toxin binder products for poultry feed"
+        }
+      ]
     }
   ];
 
@@ -97,7 +112,7 @@ const ProductsLanding = () => {
               // so the title is shown once with both descriptions under it.
               category.products.map((product) => (
                 <Link key={product.path} to={product.path} className="glz-card glz-solution glz-cat">
-                  <img className={`glz-solution__img glz-solution__img--${category.id === 3 ? 'left' : 'cutout'}`} src={categoryImages[category.id]} alt="" loading="lazy" />
+                  <img className={`glz-solution__img glz-solution__img--${imageStyles[category.id]}`} src={categoryImages[category.id]} alt="" loading="lazy" />
                   <div className="glz-solution__body">
                     <div className="glz-solution__head">
                       <span className="glz-icon-tile">

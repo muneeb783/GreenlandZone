@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Award, Check, Leaf, Lightbulb, Package, TrendingUp, Users, Wrench } from 'lucide-react';
+import { ArrowRight, Award, Bird, Check, Leaf, Lightbulb, Package, TrendingUp, Users, Wrench } from 'lucide-react';
 import { SEO, siteUrl } from '../components/SEO';
 import { SectionHeader } from '../components/glz/ui';
 import EnquiryForm from '../components/glz/EnquiryForm';
@@ -15,6 +15,7 @@ import farmVisitImage from '../assets/web/pic4.webp';
 import monitoringImage from '../assets/web/pic3.webp';
 import feedImage from '../assets/web/globalmpg.webp';
 import cowComfortImage from '../assets/web/hero-feed.webp';
+import poultryImage from '../assets/web/poultry-range.webp';
 
 export default function Home() {
   const [activeSlide, setActiveSlide] = useState(0);
@@ -72,6 +73,15 @@ export default function Home() {
       imageStyle: 'left',
       path: '/products/cowcomfort',
       features: ['Animal Comfort', 'Smart Monitoring', 'Hygiene Chemicals']
+    },
+    {
+      title: 'Poultry',
+      description: 'Feed premixes and additives for gut health, toxin control and flock performance',
+      icon: Bird,
+      image: poultryImage,
+      imageStyle: 'right',
+      path: '/products/poultry',
+      features: ['Anticoccidial', 'Gut Health', 'Toxin Binders']
     }
   ];
 
@@ -320,7 +330,7 @@ export default function Home() {
       </section>
 
       {/* Our Approach */}
-      <section className="glz-section glz-section--forest" data-navbar-theme="dark">
+      <section className="glz-section glz-section--forest" data-navbar-theme="dark-photos">
         <div className="glz-container">
           <div className="glz-approach__head">
             <h2 className="glz-h2">Our Approach to Creating Value</h2>
