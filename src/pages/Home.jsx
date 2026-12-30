@@ -83,7 +83,7 @@ export default function Home() {
 
   const pillars = [
     { icon: Package, title: 'Premium Products', description: 'World-class machinery and feed additives sourced globally' },
-    { icon: Users, title: 'Expert Services', description: '20 years of experience in farm consultancy and support' },
+    { icon: Users, title: 'Expert Services', description: 'Experience in farm consultancy and support since 2016' },
     { icon: Lightbulb, title: 'Smart Technology', description: 'IoT-based monitoring and data-driven farm management' }
   ];
 
@@ -139,7 +139,7 @@ export default function Home() {
     <div className="glz-page">
       <SEO
         title="Greenland Zone - From Grass to Glass"
-        description="Leading dairy farming solutions provider in Pakistan with 20 years of experience. Offering dairy machinery, agriculture equipment, feed additives, cow health monitoring, and farm consultancy services."
+        description="Leading dairy farming solutions provider in Pakistan since 2016. Offering dairy machinery, agriculture equipment, feed additives, cow health monitoring, and farm consultancy services."
         keywords="dairy farming Pakistan, agriculture machinery, dairy equipment, feed additives, farm consultancy, cow health, herd management, sustainable farming"
         url={siteUrl}
       />
@@ -209,7 +209,7 @@ export default function Home() {
             <div className="glz-intro__copy">
               <p className="glz-lead">
                 Every day at Greenland Zone, we strive for a better future of farmers
-                with our 20 years' rich and diverse experience in the Dairy and
+                with our rich and diverse experience since 2016 in the Dairy and
                 Agriculture sector in Pakistan. Greenland Zone always envisions to
                 bring positive impact and value in the life of farmers.
               </p>
@@ -291,7 +291,7 @@ export default function Home() {
             align="center"
             eyebrow="Our Journey"
             title="From Grass to Glass: Our Story"
-            subtitle="Two decades of dedication to transforming Pakistani agriculture through innovation, expertise, and sustainable solutions"
+            subtitle="Dedicated since 2016 to transforming Pakistani agriculture through innovation, expertise, and sustainable solutions"
           />
           <div className="glz-timeline">
             {timeline.map((item, index) => {

@@ -16,7 +16,7 @@ export default function Footer() {
             </span>
             <p className="glz-footer__tagline">From Grass to Glass</p>
             <p className="glz-footer__desc">
-              Empowering Pakistani farmers with 20 years of expertise in dairy,
+              Empowering Pakistani farmers since 2016 with expertise in dairy,
               agriculture, and livestock solutions.
             </p>
           </div>

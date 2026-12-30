@@ -178,7 +178,7 @@ const OurTeam = () => {
         stats={[
           { value: '500+', label: 'Projects Completed' },
           { value: '25+', label: 'Districts Covered' },
-          { value: '9', label: 'Years Experience' },
+          { value: '2016', label: 'Established' },
         ]}
       />
 

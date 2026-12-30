@@ -46,7 +46,7 @@ export default function AboutUs() {
     <div className="glz-page">
       <SEO
         title="About Us - Leadership Message"
-        description="Learn about Greenland Zone's leadership and vision for sustainable farming in Pakistan. From Grass to Glass - serving farmers with 20 years of expertise in dairy and agriculture."
+        description="Learn about Greenland Zone's leadership and vision for sustainable farming in Pakistan. From Grass to Glass - serving farmers since 2016 with expertise in dairy and agriculture."
         keywords="about Greenland Zone, dairy farming leadership, Pakistan agriculture, farm solutions, sustainable farming vision"
         url={siteUrl + '/about'}
       />

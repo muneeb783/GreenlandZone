@@ -156,5 +156,5 @@ Every control was clicked at 1440, 1024, 768 and 390 px. Website wording was not
 
 **Needs the owner**
 - EmailJS template ID and the Analytics ID are still placeholders.
-- Conflicting facts: 20 years / 9 years / founded 2016; 25+ / 98+ districts.
+- Confirmed by the owner: operating since 2016, 25+ districts in total. Still to confirm: the Nutrition card on Footprint says 35+ districts, more than that total.
 - Own photos for Digital Milk Meter, Peracetic Acid and Bucket Milking System.

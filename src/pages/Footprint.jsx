@@ -82,7 +82,7 @@ const Footprint = () => {
         stats={[
           { value: '525+', label: 'Total Locations' },
           { value: '445+', label: 'Farms Served' },
-          { value: '98+', label: 'Districts Covered' },
+          { value: '25+', label: 'Districts Covered' },
         ]}
       />
 
