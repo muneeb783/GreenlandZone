@@ -56,7 +56,7 @@ export default function Footer() {
                 55/5I-2km Sahiwal to Okara Toll Plaza,<br />
                 Main GT Road, Sahiwal
               </p>
-              <a className="glz-footer__contact" href={telHref('923009692667')}>
+              <a className="glz-footer__contact" href={telHref('+923009692667')}>
                 <Phone size={14} /> 92-300-969-2667
               </a>
             </div>
