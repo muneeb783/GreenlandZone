@@ -489,8 +489,8 @@ h1.glz-display, .glz-h2, .glz-h3 { text-wrap: balance; }
 /* ---------- Footer ---------- */
 .glz-footer { background: var(--glz-forest-800); color: var(--glz-white); font-family: var(--glz-font-body); padding: 72px 0 32px; }
 .glz-footer__grid { display: grid; grid-template-columns: 300px 180px minmax(0, 1fr) 206px; gap: 56px; }
-.glz-footer__plate { display: inline-flex; padding: 10px 16px; border-radius: var(--glz-radius-md); background: var(--glz-white); }
-.glz-footer__plate img { height: 70px; width: auto; display: block; }
+/* The negative margins cancel the empty border inside the logo file */
+.glz-footer__logo { display: block; width: 164px; height: 80px; margin: -9px 0 0 -13px; }
 .glz-footer__tagline { font-family: var(--glz-font-display); font-style: italic; font-weight: 600; font-size: 2.125rem; line-height: 1.18; color: var(--glz-green-400); margin: 16px 0; }
 .glz-footer__desc { font-size: 0.875rem; line-height: 1.55; color: rgba(255, 255, 255, 0.75); margin: 0; }
 .glz-footer__heading { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.13em; text-transform: uppercase; color: var(--glz-green-400); margin: 0 0 16px; }

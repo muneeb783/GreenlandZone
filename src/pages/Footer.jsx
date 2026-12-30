@@ -11,9 +11,7 @@ export default function Footer() {
         <div className="glz-footer__grid">
           {/* Brand */}
           <div>
-            <span className="glz-footer__plate">
-              <img src={logo} alt="Greenland Zone" />
-            </span>
+            <img className="glz-footer__logo" src={logo} alt="Greenland Zone" />
             <p className="glz-footer__tagline">From Grass to Glass</p>
             <p className="glz-footer__desc">
               Empowering Pakistani farmers since 2016 with expertise in dairy,
