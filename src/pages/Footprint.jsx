@@ -32,7 +32,7 @@ const Footprint = () => {
         "Shikarpur", "Khairpur", "Tando Allahyar", "Matiari", "Dadu"
       ],
       coverage: "200+",
-      stats: { farms: "180+", districts: "35+" }
+      stats: { farms: "180+", districts: "25+" }
     },
     {
       id: 3,
