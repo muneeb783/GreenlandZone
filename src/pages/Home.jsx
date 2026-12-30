@@ -10,6 +10,9 @@ import hero_3 from "../assets/web/hero3.jpg";
 import hero_4 from "../assets/web/hero4.jpg";
 import hero_5 from "../assets/web/hero5.jpg";
 import balerImage from '../assets/web/baler.webp';
+import milklineImage from '../assets/web/milkline.webp';
+import farmVisitImage from '../assets/web/pic4.webp';
+import monitoringImage from '../assets/web/pic3.webp';
 import feedImage from '../assets/web/globalmpg.webp';
 import cowComfortImage from '../assets/web/hero-feed.webp';
 
@@ -82,9 +85,9 @@ export default function Home() {
   ];
 
   const pillars = [
-    { icon: Package, title: 'Premium Products', description: 'World-class machinery and feed additives sourced globally' },
-    { icon: Users, title: 'Expert Services', description: 'Experience in farm consultancy and support since 2016' },
-    { icon: Lightbulb, title: 'Smart Technology', description: 'IoT-based monitoring and data-driven farm management' }
+    { icon: Package, title: 'Premium Products', description: 'World-class machinery and feed additives sourced globally', image: milklineImage, alt: 'Milking parlor fitted with clusters and milk lines' },
+    { icon: Users, title: 'Expert Services', description: 'Experience in farm consultancy and support since 2016', image: farmVisitImage, alt: 'Team members examining a cow on a farm' },
+    { icon: Lightbulb, title: 'Smart Technology', description: 'IoT-based monitoring and data-driven farm management', image: monitoringImage, alt: 'Team members going over a cow monitoring device' }
   ];
 
   // Auto-scroll: change slide every 5 seconds
@@ -318,37 +321,34 @@ export default function Home() {
 
       {/* Our Approach */}
       <section className="glz-section glz-section--forest" data-navbar-theme="dark">
-        <div className="glz-container glz-approach">
-          <div className="glz-approach__copy">
-            <h2 className="glz-h2" style={{ color: 'var(--glz-white)' }}>Our Approach to Creating Value</h2>
-            <p className="glz-lead" style={{ color: 'rgba(255,255,255,0.8)' }}>
+        <div className="glz-container">
+          <div className="glz-approach__head">
+            <h2 className="glz-h2">Our Approach to Creating Value</h2>
+            <p className="glz-lead">
               We believe that sustainable success comes from the perfect integration of
               quality products, expert services, and cutting-edge technology. This holistic
               approach enables us to create continuous shared value for Pakistani farmers.
             </p>
-            <div className="glz-pillars">
-              {pillars.map((pillar) => {
-                const IconComponent = pillar.icon;
-                const { title, description } = pillar;
-                return (
+          </div>
+          {/* Reads as a sum: products + services + technology = shared value */}
+          <div className="glz-approach">
+            {pillars.map((pillar) => {
+              const IconComponent = pillar.icon;
+              const { title, description, image, alt } = pillar;
+              return (
                 <div key={title} className="glz-pillar">
-                  <span className="glz-icon-tile glz-icon-tile--solid">
-                    <IconComponent size={22} />
-                  </span>
-                  <div>
-                    <div className="glz-pillar__title">{title}</div>
-                    <div className="glz-pillar__desc">{description}</div>
+                  <img className="glz-pillar__img" src={image} alt={alt} loading="lazy" />
+                  <div className="glz-pillar__body">
+                    <span className="glz-icon-tile glz-icon-tile--solid">
+                      <IconComponent size={22} />
+                    </span>
+                    <h3 className="glz-pillar__title">{title}</h3>
+                    <p className="glz-pillar__desc">{description}</p>
                   </div>
                 </div>
-                );
-              })}
-            </div>
-          </div>
-          <div className="glz-venn" aria-hidden="true">
-            <div className="glz-venn__circle glz-venn__circle--a">Premium Products</div>
-            <div className="glz-venn__circle glz-venn__circle--b">Expert Services</div>
-            <div className="glz-venn__circle glz-venn__circle--c">Smart Technology</div>
-            <div className="glz-venn__result">Continuous Shared Value</div>
+              );
+            })}
+            <p className="glz-approach__result">Continuous Shared Value</p>
           </div>
         </div>
       </section>
