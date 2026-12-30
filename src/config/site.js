@@ -1,6 +1,5 @@
 // Contact details shared by the nav, product modal and Contact page.
-// TODO(owner): confirm the WhatsApp number. This defaults to the hotline
-// listed on the Contact page (0303 8847336) in international format.
+// The WhatsApp number is the hotline (0303 8847336) in international format.
 export const WHATSAPP_NUMBER = '923038847336';
 
 export const whatsappLink = (text) =>

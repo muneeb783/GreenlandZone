@@ -1,4 +1,4 @@
-import { FaTwitter, FaFacebookF, FaYoutube, FaLinkedinIn } from 'react-icons/fa';
+import { FaFacebookF, FaYoutube, FaLinkedinIn } from 'react-icons/fa';
 import { Mail, Phone } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import logo from '../assets/logo.png';
@@ -66,9 +66,6 @@ export default function Footer() {
           <div>
             <p className="glz-footer__heading">Connect</p>
             <div className="glz-footer__social">
-              <a href="https://twitter.com" target="_blank" rel="noreferrer" aria-label="Twitter">
-                <FaTwitter size={18} />
-              </a>
               <a href="https://www.facebook.com/greenlandzone/" target="_blank" rel="noreferrer" aria-label="Facebook">
                 <FaFacebookF size={18} />
               </a>

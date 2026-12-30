@@ -100,7 +100,7 @@ Off-palette colors to remove: blue/orange gradient orbs (Home "Our Approach"), t
 **Rendering note.** Translucent colours (white at 6–85%) are stored as raw paints, not variable bindings. Bound paints with opacity rendered as solid in Figma.
 
 **Owner decisions (2026-11-26):**
-- New labels approved: "Get a Quote", "Enquire about this product", "WhatsApp", "All", "View", and the slide/lightbox counters. The WhatsApp number is still to be confirmed.
+- New labels approved: "Get a Quote", "Enquire about this product", "WhatsApp", "All", "View", and the slide/lightbox counters.
 - "Geographic Footprint" added to the footer Quick Links (links to `/footprint`).
 - "cSenseTM"/"eSenseTM" corrected to "cSense™"/"eSense™". Apply the same fix in `src/pages/CowComfort.jsx` when implementing.
 - No enquiry-type selector on the contact form for now.
@@ -136,7 +136,6 @@ The Figma designs are coded on this branch, which has not been deployed. The own
 - The contact form pre-fills Subject from `?subject=` when a visitor clicks "Enquire about this product".
 
 **Still open:**
-- Confirm the WhatsApp number. It defaults to the hotline 0303 8847336.
 - See "Needs the owner" below; the other items from this list were closed in the audit round.
 
 ## Click-through audit round
@@ -156,5 +155,5 @@ Every control was clicked at 1440, 1024, 768 and 390 px. Website wording was not
 
 **Needs the owner**
 - EmailJS template ID and the Analytics ID are still placeholders.
-- Confirmed by the owner: operating since 2016, 25+ districts in total.
+- Confirmed by the owner: operating since 2016, 25+ districts in total, WhatsApp 0303 8847336, landline 042-3644228267. Twitter icon removed at the owner's request.
 - Own photos for Digital Milk Meter, Peracetic Acid and Bucket Milking System.
