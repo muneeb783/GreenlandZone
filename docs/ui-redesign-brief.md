@@ -159,5 +159,5 @@ Every control was clicked at 1440, 1024, 768 and 390 px. Website wording was not
 
 **Needs the owner**
 - EmailJS template ID and the Analytics ID are still placeholders.
-- Confirmed by the owner: operating since 2016, 25+ districts in total, WhatsApp 0303 8847336, landline 042-3644228267. Twitter icon removed at the owner's request.
+- Confirmed by the owner: operating since 2016, 25+ districts in total, WhatsApp 0303 8847336, landline 042-36448267. Twitter icon removed at the owner's request.
 - Own photos for Digital Milk Meter, Peracetic Acid and Bucket Milking System.

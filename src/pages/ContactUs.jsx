@@ -24,7 +24,7 @@ export default function ContactUs() {
     {
       icon: Phone,
       label: 'Call Us',
-      lines: ['Landline: 042-3644228267', 'Hotline: 0303 8847336']
+      lines: ['Landline: 042-36448267', 'Hotline: 0303 8847336']
     },
     {
       icon: MapPin,
