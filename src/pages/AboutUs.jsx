@@ -35,9 +35,9 @@ export default function AboutUs() {
       society—drives my commitment to blend technology with tradition.
 
       I believe that every farmer deserves access to reliable, efficient, and modern solutions. As
-      agriculture evolves and the needs of farmers become more diverse, he works to ensure that Greenland Zone
+      agriculture evolves and the needs of farmers become more diverse, I work to ensure that Greenland Zone
       continues to bridge the gap between nature, innovation, and practicality. By focusing on quality,
-      efficiency, and user-friendly systems, he aims to empower farmers with tools that simplify their work
+      efficiency, and user-friendly systems, I aim to empower farmers with tools that simplify their work
       and enhance productivity.`
     }
   ];
