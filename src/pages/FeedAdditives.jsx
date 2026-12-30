@@ -46,10 +46,10 @@ const FeedAdditivesPage = () => {
   const products = [
     {
       id: 1,
-      name: "CYB-G Methionine 70%",
+      name: "GLZ Methionine 70%",
       category: "Amino Acids",
       shortDesc: "1st Limiting Amino Acid for optimal dairy nutrition and milk quality",
-      fullDesc: "CYB-G Methionine 70% is a premium rumen-protected methionine supplement designed to meet the critical amino acid requirements of high-producing dairy cows. With superior bypass rate and intestinal release, this product ensures optimal availability of methionine for milk protein synthesis and overall metabolic health. The advanced coating technology protects the amino acid from rumen degradation while ensuring maximum absorption in the small intestine.",
+      fullDesc: "GLZ Methionine 70% is a premium rumen-protected methionine supplement designed to meet the critical amino acid requirements of high-producing dairy cows. With superior bypass rate and intestinal release, this product ensures optimal availability of methionine for milk protein synthesis and overall metabolic health. The advanced coating technology protects the amino acid from rumen degradation while ensuring maximum absorption in the small intestine.",
       features: [
         "DL-Methionine content > 70% with superior purity",
         "Rumen Bypass Rate > 84% for maximum protection",
@@ -64,10 +64,10 @@ const FeedAdditivesPage = () => {
     },
     {
       id: 2,
-      name: "CYB-G Lysine 70%",
+      name: "GLZ Lysine 70%",
       category: "Amino Acids",
       shortDesc: "2nd Limiting Amino Acid for enhanced milk production and protein synthesis",
-      fullDesc: "CYB-G Lysine 70% delivers essential lysine nutrition with advanced rumen protection technology. As the second limiting amino acid in dairy rations, lysine plays a crucial role in milk production and protein synthesis. This premium product ensures optimal lysine availability to support high milk yields and superior milk protein content, maximizing the genetic potential of your dairy herd.",
+      fullDesc: "GLZ Lysine 70% delivers essential lysine nutrition with advanced rumen protection technology. As the second limiting amino acid in dairy rations, lysine plays a crucial role in milk production and protein synthesis. This premium product ensures optimal lysine availability to support high milk yields and superior milk protein content, maximizing the genetic potential of your dairy herd.",
       features: [
         "L-Lysine HCl content > 70% for maximum efficacy",
         "Rumen Bypass Rate > 86% with advanced coating",
@@ -82,10 +82,10 @@ const FeedAdditivesPage = () => {
     },
     {
       id: 3,
-      name: "CYB-G Choline 30%",
+      name: "GLZ Choline 30%",
       category: "Vitamins",
       shortDesc: "Essential nutrient for metabolic health and liver function support",
-      fullDesc: "CYB-G Choline 30% is a rumen-protected choline supplement specifically formulated to support metabolic health during the critical transition period. Choline plays a vital role in fat metabolism, liver health, and prevention of metabolic disorders. This advanced formulation ensures maximum bioavailability and effectiveness in reducing ketosis and maintaining optimal perinatal health in dairy cows.",
+      fullDesc: "GLZ Choline 30% is a rumen-protected choline supplement specifically formulated to support metabolic health during the critical transition period. Choline plays a vital role in fat metabolism, liver health, and prevention of metabolic disorders. This advanced formulation ensures maximum bioavailability and effectiveness in reducing ketosis and maintaining optimal perinatal health in dairy cows.",
       features: [
         "Choline Chloride content > 30% in protected form",
         "Bypass Rate > 84% for rumen protection",
@@ -100,10 +100,10 @@ const FeedAdditivesPage = () => {
     },
     {
       id: 4,
-      name: "CYB-G Niacin 50%",
+      name: "GLZ Niacin 50%",
       category: "Vitamins",
       shortDesc: "B-vitamin for energy metabolism and ketosis prevention",
-      fullDesc: "CYB-G Niacin 50% provides essential B-vitamin nutrition with superior rumen protection technology. Niacin (Vitamin B3) is critical for energy metabolism, helping to prevent ketosis and improve overall metabolic efficiency. This rumen-protected formulation ensures optimal delivery of niacin to the small intestine where it can be effectively absorbed and utilized for maximum benefit.",
+      fullDesc: "GLZ Niacin 50% provides essential B-vitamin nutrition with superior rumen protection technology. Niacin (Vitamin B3) is critical for energy metabolism, helping to prevent ketosis and improve overall metabolic efficiency. This rumen-protected formulation ensures optimal delivery of niacin to the small intestine where it can be effectively absorbed and utilized for maximum benefit.",
       features: [
         "Niacinamide content: 50% in protected form",
         "Rumen Bypass Rate: 86% for maximum protection",
