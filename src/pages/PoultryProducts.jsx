@@ -41,6 +41,7 @@ const products = [
     ],
     usage: [
       { title: "Dose", text: ["250 g of GLZ-CoccoShield per 1,000 kg of complete feed.", "Observe the withdrawal period on the approved label before slaughter."] },
+      { title: "Withdrawal Time", text: ["7 days"] },
       { title: "Packing", text: ["25 kg bag"] },
     ],
     note: "For animal feed use only. Use according to the approved product label. Contact our technical team for more information.",
@@ -68,6 +69,7 @@ const products = [
     ],
     usage: [
       { title: "Dose", text: ["Poultry: 125–250 g per tonne of feed."] },
+      { title: "Withdrawal Time", text: ["7 days for chickens"] },
       { title: "Packing", text: ["25 kg bag"] },
     ],
     note: "For animal feed use only. Use according to the approved product label. Contact our technical team for more information.",
@@ -95,6 +97,7 @@ const products = [
     ],
     usage: [
       { title: "Dose", text: ["Broilers, for weight gain: 50 g per tonne of feed.", "Broilers, for treatment: 100–250 g per tonne of feed, under veterinary advice."] },
+      { title: "Withdrawal Time", text: ["5 days for chickens"] },
       { title: "Packing", text: ["25 kg bag"] },
     ],
     note: "For animal feed use only. Use according to the approved product label. Contact our technical team for more information.",
