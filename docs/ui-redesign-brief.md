@@ -153,6 +153,10 @@ Every control was clicked at 1440, 1024, 768 and 390 px. Website wording was not
 **Look**
 - Squarer corners, no pill buttons, one 4:3 photo area on every product card, tighter spacing, stronger text contrast, self-hosted fonts.
 
+**Header (owner's choice, option B)**
+- Floating see-through bar with blur. It reads `data-navbar-theme` on the section behind it: white text on `dark`, dark text on `light`. New sections need that attribute.
+- Products opens a photo menu; phones get the same glass as a drop-down panel.
+
 **Needs the owner**
 - EmailJS template ID and the Analytics ID are still placeholders.
 - Confirmed by the owner: operating since 2016, 25+ districts in total, WhatsApp 0303 8847336, landline 042-3644228267. Twitter icon removed at the owner's request.

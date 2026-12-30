@@ -6,7 +6,7 @@ import { telHref } from '../config/site';
 
 export default function Footer() {
   return (
-    <footer className="glz-footer">
+    <footer className="glz-footer" data-navbar-theme="dark">
       <div className="glz-container">
         <div className="glz-footer__grid">
           {/* Brand */}

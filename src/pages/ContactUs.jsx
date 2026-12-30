@@ -74,8 +74,8 @@ export default function ContactUs() {
       />
 
 
-      <section className="glz-contact-split" data-navbar-theme="light">
-        <div className="glz-brand-panel">
+      <section className="glz-contact-split">
+        <div className="glz-brand-panel" data-navbar-theme="dark">
           <Eyebrow dark>Contact Us</Eyebrow>
           <h1 className="glz-greeting">
             <span className="glz-display glz-greeting__current" key={currentGreeting}>{greetings[currentGreeting]}</span>
@@ -112,7 +112,7 @@ export default function ContactUs() {
           </p>
         </div>
 
-        <div className="glz-form-panel">
+        <div className="glz-form-panel" data-navbar-theme="light">
           <div>
             <h2 className="glz-h2">Send a message</h2>
             <p className="glz-body" style={{ color: 'var(--glz-ink-500)', marginTop: 8 }}>We respond within 24 hours on business days.</p>
