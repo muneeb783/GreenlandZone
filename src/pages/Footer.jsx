@@ -81,7 +81,7 @@ export default function Footer() {
 
         <div className="glz-footer__bottom">
           <span>© {new Date().getFullYear()} Greenland Zone PVT LTD — All rights reserved</span>
-          <span>From Grass to Glass</span>
+          <Link to="/privacy">Privacy Policy</Link>
         </div>
       </div>
     </footer>

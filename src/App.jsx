@@ -20,6 +20,7 @@ import PoultryProducts from './pages/PoultryProducts'
 import OurTeam from './pages/OurTeam'
 import Footprint from './pages/Footprint'
 import NotFound from './pages/NotFound'
+import PrivacyPolicy from './pages/PrivacyPolicy'
 
 // Old product pages; every product on them now lives on one of the three ranges.
 const LEGACY_REDIRECTS = {
@@ -46,6 +47,7 @@ function Shell({ restore }) {
         <Route path='/team' element={<OurTeam />} />
         <Route path='/contact' element={<ContactUS />} />
         <Route path='/footprint' element={<Footprint />} />
+        <Route path='/privacy' element={<PrivacyPolicy />} />
         <Route path="/products" element={<ProductsLanding />} />
         {/* New consolidated product pages */}
         <Route path="/products/mechanization" element={<Mechanization />} />
