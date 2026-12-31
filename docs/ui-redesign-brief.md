@@ -171,5 +171,6 @@ Every control was clicked at 1440, 1024, 768 and 390 px. Website wording was not
 
 **Needs the owner**
 - Google Analytics is set up in `src/config/analytics.js`. Check it in Realtime after the first deploy.
+- Logo: the GLZ mark (`src/assets/logo.webp`), without its "From Grass To Glass" line, in the header and footer. The tab icon is its leaf.
 - Confirmed by the owner: legal name Green Land Zone PVT LTD, operating since 2016, 25+ districts in total, WhatsApp 0303 8847336, landline 042-36448267. Twitter icon removed at the owner's request.
 - Own photos for Digital Milk Meter, Peracetic Acid and Bucket Milking System.

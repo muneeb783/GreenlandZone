@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { ArrowRight, ChevronDown, Download, Menu, X } from 'lucide-react';
-import logo from '../assets/logo.png';
+import logo from '../assets/logo.webp';
 import cataloguePdf from '../assets/catalogue.pdf';
 import mechanizationImage from '../assets/web/nav-mechanization.webp';
 import feedImage from '../assets/web/nav-feed.webp';
