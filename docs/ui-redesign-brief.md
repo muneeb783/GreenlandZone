@@ -169,6 +169,10 @@ Every control was clicked at 1440, 1024, 768 and 390 px. Website wording was not
 **Privacy policy**
 - `/privacy`, linked from the footer. It lists what the site really collects and which services it uses. Update it, and its date, whenever a form field, tracking tool or outside service changes.
 
+**Sales representative finder (Contact page)**
+- `RepFinder.jsx`: type a district or town, see who covers it. People go in `src/config/reps.js`; districts and town names are in `src/config/districts.js`. An uncovered district shows the hotline. The list was empty when built: do not publish before the owner sends the real names.
+- Planned next: a chatbot that uses the same list.
+
 **Needs the owner**
 - Google Analytics is set up in `src/config/analytics.js`. Check it in Realtime after the first deploy.
 - Logo: the GLZ mark (`src/assets/logo.webp`), without its "From Grass To Glass" line, in the header and footer. The tab icon is its leaf.

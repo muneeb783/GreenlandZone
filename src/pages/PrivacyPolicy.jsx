@@ -36,6 +36,10 @@ const SECTIONS = [
           If you call, email or message us on WhatsApp, we also receive your phone number or email address and whatever
           you choose to tell us. Please do not send us passwords, bank or card details.
         </p>
+        <p>
+          When you use &quot;Find your sales representative&quot;, the place you choose stays in your browser. We only receive it if
+          you then message us.
+        </p>
       </>
     ),
   },
