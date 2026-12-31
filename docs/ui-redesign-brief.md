@@ -159,7 +159,7 @@ Every control was clicked at 1440, 1024, 768 and 390 px. Website wording was not
 
 **Poultry range**
 - `/products/poultry`: seven products, text copied from the owner's write-up. Details windows can now show titled sections (`details`, `usage`, `note`).
-- Globafix Plus and Z-TOX use the bag photos from the Feed Additives page. CoccoShield, Enra, Linco and Tributyrin use 3D bag mockups (`bag-glz-*.webp`) made for the site from the brochures' wording and logos. Replace them if the printed bags look different. GutGuard Double uses the picture the owner sent; the contact lines on that label are wrong, and its dose is not on the site because the write-up does not give one. The first bag pictures sent on 31 December had wrong strengths and were not used.
+- Globafix Plus and Z-TOX use the bag photos from the Feed Additives page. CoccoShield, Enra, Linco and Tributyrin use 3D bag mockups (`bag-glz-*.webp`) made for the site from the brochures' wording and logos. Replace them if the printed bags look different. GutGuard Double uses the picture the owner sent; the wrong contact lines on its label are blurred, and its dose is not on the site because the write-up does not give one. The first bag pictures sent on 31 December had wrong strengths and were not used.
 
 **Page transitions**
 - `usePageTransition.js` cross-fades pages with the browser's View Transitions, loads the next banner photo when a link is pointed at, and restores the scroll position on Back. A new page with a banner needs a line in its `HEROES` list.
