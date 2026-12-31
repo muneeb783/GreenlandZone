@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { SEO, siteUrl } from '../components/SEO';
 import { REPS } from '../config/reps';
-import { telHref } from '../config/site';
+import { ASSISTANT_NAME, telHref } from '../config/site';
 
 /* Describes what this site really does. If a form field, an outside service or
    a tracking tool is added or removed, change this page and the date too. */
@@ -44,7 +44,7 @@ const SECTIONS = [
           </p>
         )}
         <p>
-          Our chat assistant is an AI. The messages you type in it are sent to Cloudflare, which runs the AI model that
+          Our chat assistant, {ASSISTANT_NAME}, is an AI. The messages you type in it are sent to Cloudflare, which runs the AI model that
           writes the answer. We do not save them, and the chat is cleared when you close or reload the website. Please do
           not type personal or financial details in the chat.
         </p>

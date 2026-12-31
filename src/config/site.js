@@ -3,6 +3,9 @@
 export const WHATSAPP_NUMBER = '923038847336';
 export const HOTLINE = '0303 8847336';
 
+// The chat assistant's name, everywhere it appears
+export const ASSISTANT_NAME = 'Gilzy';
+
 export const whatsappLink = (text, number = WHATSAPP_NUMBER) =>
   `https://wa.me/${number}${text ? `?text=${encodeURIComponent(text)}` : ''}`;
 

@@ -172,7 +172,8 @@ Every control was clicked at 1440, 1024, 768 and 390 px. Website wording was not
 **Sales representative finder (Contact page)**
 - `RepFinder.jsx`: type a district or town, see who covers it. People go in `src/config/reps.js`; districts and town names are in `src/config/districts.js`. An uncovered district shows the hotline. The section stays hidden while that list is empty.
 
-**Chat assistant**
+**Chat assistant (Gilzy)**
+- The name is `ASSISTANT_NAME` in `src/config/site.js`; its picture is the logo leaf, `src/assets/web/leaf.webp`.
 - `ChatAssistant.jsx` (window), `functions/api/chat.js` (server), `server/assistant.js` (rules, knowledge, answer check). Open model Gemma 4 on Cloudflare Workers AI, free up to a daily allowance.
 - It knows only the website: `scripts/build-knowledge.mjs` collects product text and FAQs into `server/knowledge.json` on every build, plus the people in `reps.js`.
 - An answer with an amount that is not on the website for that product, a price, or an unknown phone number is not shown; the visitor gets the hotline instead.

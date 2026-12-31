@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { MessageCircle, MessagesSquare, Send, X } from 'lucide-react';
-import { HOTLINE, whatsappLink } from '../../config/site';
+import { MessageCircle, Send, X } from 'lucide-react';
+import leaf from '../../assets/web/leaf.webp';
+import { ASSISTANT_NAME, HOTLINE, whatsappLink } from '../../config/site';
 
-const GREETING = 'Assalam o Alaikum! Ask me about our products and services, in English, Urdu or Roman Urdu.';
+const GREETING = `Assalam o Alaikum! I'm ${ASSISTANT_NAME}, Greenland Zone's AI assistant. Ask me about our products and services, in English, Urdu or Roman Urdu.`;
 const SUGGESTIONS = ['Which toxin binders do you have?', 'Mujhe silage baler ke bare mein batayein', 'کیا آپ ملکنگ پارلر لگاتے ہیں؟'];
 const PROBLEMS = {
   unsure: `I am not certain about that answer, so I will not guess. Please ask our team on WhatsApp or call ${HOTLINE}.`,
@@ -18,6 +19,8 @@ function Answer({ text, onLink }) {
     i % 2 ? <Link key={i} to={part} dir="ltr" onClick={onLink}>{part}</Link> : part
   );
 }
+
+const Leaf = () => <span className="glz-chat__leaf" aria-hidden="true"><img src={leaf} alt="" /></span>;
 
 /* Floating chat button and window. It appears only where the server says the
    assistant is set up (see functions/api/chat.js). Messages live in this
@@ -88,13 +91,14 @@ export default function ChatAssistant() {
         <div
           className="glz-chat__window"
           role="dialog"
-          aria-label="Chat with the Greenland Zone assistant"
+          aria-label={`Chat with ${ASSISTANT_NAME}, the AI assistant`}
           onKeyDown={(e) => e.key === 'Escape' && close()}
         >
           <div className="glz-chat__head">
+            <Leaf />
             <div>
-              <h2 className="glz-chat__title">Ask Greenland Zone</h2>
-              <p className="glz-chat__sub">AI assistant</p>
+              <h2 className="glz-chat__title">{ASSISTANT_NAME}</h2>
+              <p className="glz-chat__sub">Greenland Zone&apos;s AI assistant</p>
             </div>
             <button type="button" className="glz-chat__close" onClick={close} aria-label="Close chat">
               <X size={20} />
@@ -165,17 +169,19 @@ export default function ChatAssistant() {
           </div>
         </div>
       )}
-      <button
-        ref={buttonRef}
-        type="button"
-        className={`glz-chat__button${open ? ' is-open' : ''}`}
-        onClick={() => (open ? close() : setOpen(true))}
-        aria-expanded={open}
-        aria-label={open ? 'Close chat' : 'Chat with us'}
-      >
-        {open ? <X size={24} /> : <MessagesSquare size={24} />}
-        {!open && <span>Chat with us</span>}
-      </button>
+      <div className={`glz-chat__dock${open ? ' is-open' : ''}`}>
+        <button
+          ref={buttonRef}
+          type="button"
+          className="glz-chat__button"
+          onClick={() => (open ? close() : setOpen(true))}
+          aria-expanded={open}
+          aria-label={open ? 'Close chat' : `Ask ${ASSISTANT_NAME}, our AI assistant`}
+        >
+          {open ? <X size={24} /> : <Leaf />}
+          {!open && <span className="glz-chat__label">Ask {ASSISTANT_NAME}</span>}
+        </button>
+      </div>
     </div>
   );
 }
