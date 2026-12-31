@@ -176,7 +176,7 @@ Every control was clicked at 1440, 1024, 768 and 390 px. Website wording was not
 - `ChatAssistant.jsx` (window), `functions/api/chat.js` (server), `server/assistant.js` (rules, knowledge, answer check). Open model Gemma 4 on Cloudflare Workers AI, free up to a daily allowance.
 - It knows only the website: `scripts/build-knowledge.mjs` collects product text and FAQs into `server/knowledge.json` on every build, plus the people in `reps.js`.
 - An answer with an amount that is not on the website for that product, a price, or an unknown phone number is not shown; the visitor gets the hotline instead.
-- Setup: Cloudflare Pages project > Settings > Bindings > Workers AI, variable name `AI`, for Preview and Production. Until then the button stays hidden, also on `npm run dev`.
+- Setup: Cloudflare Pages project > Settings > Bindings > Workers AI, variable name `AI`. Preview and Production have separate settings, so add it to both, then redeploy: existing builds do not pick it up. `/api/chat` shows `{"ready":true}` when it works. Until then the button stays hidden, also on `npm run dev`.
 
 **Needs the owner**
 - Google Analytics is set up in `src/config/analytics.js`. Check it in Realtime after the first deploy.
