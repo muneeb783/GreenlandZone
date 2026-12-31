@@ -197,7 +197,7 @@ const FeedAdditivesPage = () => {
       features: [
         "Palmitic acid (C16): 48% for optimal milk fat",
         "Lauric acid (C12): 0.2% for energy",
-        "Myristic acid (C14): 12% for health benefits",
+        "Myristic acid (C14): 1.2% for health benefits",
         "Calcium content: 9% for mineral support",
         "Natural mixture of palm oil and calcium salts",
         "Improves milk yield, Body Condition Score, and reproduction"
