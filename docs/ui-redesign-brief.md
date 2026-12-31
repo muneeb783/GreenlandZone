@@ -166,7 +166,10 @@ Every control was clicked at 1440, 1024, 768 and 390 px. Website wording was not
 - Visitors who ask for reduced motion get no animation.
 - On the dev server the tab title can lag after a page change (react-helmet-async, dev only). The production build is correct.
 
+**Privacy policy**
+- `/privacy`, linked from the footer. It lists what the site really collects and which services it uses. Update it, and its date, whenever a form field, tracking tool or outside service changes.
+
 **Needs the owner**
 - Google Analytics is set up in `src/config/analytics.js`. Check it in Realtime after the first deploy.
-- Confirmed by the owner: operating since 2016, 25+ districts in total, WhatsApp 0303 8847336, landline 042-36448267. Twitter icon removed at the owner's request.
+- Confirmed by the owner: legal name Green Land Zone PVT LTD, operating since 2016, 25+ districts in total, WhatsApp 0303 8847336, landline 042-36448267. Twitter icon removed at the owner's request.
 - Own photos for Digital Milk Meter, Peracetic Acid and Bucket Milking System.

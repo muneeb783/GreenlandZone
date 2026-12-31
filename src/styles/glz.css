@@ -229,6 +229,7 @@ h1.glz-display, .glz-h2, .glz-h3 { text-wrap: balance; }
     linear-gradient(90deg, rgba(28, 43, 30, 0.94) 0%, rgba(28, 43, 30, 0.72) 55%, rgba(28, 43, 30, 0.25) 100%);
 }
 .glz-hero--short { min-height: 480px; }
+.glz-hero--plain { min-height: 340px; }
 .glz-hero__inner { padding-top: calc(var(--glz-nav-h) + 64px); padding-bottom: 64px; }
 .glz-hero__content { max-width: 900px; display: flex; flex-direction: column; gap: 20px; }
 .glz-hero__title { color: var(--glz-white); }
@@ -520,6 +521,18 @@ h1.glz-display, .glz-h2, .glz-h3 { text-wrap: balance; }
 .glz-footer__social a:hover { background: var(--glz-green-700); color: var(--glz-white); }
 .glz-footer__rule { height: 1px; background: rgba(255, 255, 255, 0.12); margin: 48px 0 24px; }
 .glz-footer__bottom { display: flex; justify-content: space-between; gap: 16px; font-size: 0.8125rem; color: rgba(255, 255, 255, 0.7); }
+
+.glz-footer__bottom a { color: rgba(255, 255, 255, 0.85); text-decoration: underline; text-underline-offset: 3px; }
+.glz-footer__bottom a:hover { color: var(--glz-white); }
+
+/* ---------- Privacy policy ---------- */
+.glz-policy { max-width: 760px; display: flex; flex-direction: column; gap: 40px; font-size: 1.0625rem; line-height: 1.7; color: var(--glz-ink-600); }
+.glz-policy > section { display: flex; flex-direction: column; gap: 12px; }
+.glz-page .glz-policy ul { list-style: disc; padding-left: 22px; display: flex; flex-direction: column; gap: 6px; }
+.glz-policy li::marker { color: var(--glz-green-600); }
+.glz-policy strong { color: var(--glz-ink-900); font-weight: 600; }
+.glz-page .glz-policy a { color: var(--glz-green-700); text-decoration: underline; text-underline-offset: 3px; }
+.glz-page .glz-policy a:hover { color: var(--glz-green-800); }
 
 /* ---------- Filter bar ---------- */
 .glz-range { margin-top: 32px; scroll-margin-top: var(--glz-nav-h); }
@@ -1099,6 +1112,8 @@ a.glz-info__line:hover { color: var(--glz-green-400); }
   .glz-faq__answer { padding: 0 20px 24px; }
   .glz-footer__grid { grid-template-columns: 1fr; }
   .glz-footer__bottom { flex-direction: column; }
+  .glz-footer__bottom a { min-height: 44px; display: flex; align-items: center; }
+  .glz-hero--plain { min-height: 280px; }
   .glz-modal-root { padding: 0; }
   .glz-modal,
   .glz-modal:not(.glz-lightbox) { height: 100vh; height: 100dvh; border-radius: 0; }
