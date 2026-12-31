@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react';
+import { trackEnquiry } from '../../config/analytics';
 import { sendEnquiry } from '../../config/email';
 
 const FIELDS = [
@@ -47,6 +48,7 @@ export default function EnquiryForm({ labels, idPrefix, initialSubject = '', two
     setStatus('sending');
     try {
       await sendEnquiry(form);
+      trackEnquiry();
       setForm(EMPTY);
       setStatus('success');
     } catch (error) {

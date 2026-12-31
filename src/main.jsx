@@ -7,6 +7,9 @@ import './index.css'
 import App from './App.jsx'
 import 'bootstrap/dist/css/bootstrap-reboot.min.css';
 import './styles/glz.css';
+import { startAnalytics } from './config/analytics'
+
+startAnalytics()
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
