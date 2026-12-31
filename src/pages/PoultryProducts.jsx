@@ -1,11 +1,11 @@
 import { SEO, siteUrl } from '../components/SEO';
 import ProductRangePage from '../components/glz/ProductRange';
 import heroImg from '../assets/web/hero-poultry.webp';
-// Without a correct pack photo, a card shows the first page of the product's brochure
-import coccoshield from '../assets/web/poultry-glz-coccoshield.webp';
-import gutshieldEnra from '../assets/web/poultry-glz-gutshield-enra.webp';
-import gutshieldLinco from '../assets/web/poultry-glz-gutshield-linco.webp';
-import tributyrin from '../assets/web/poultry-glz-tributyrin.webp';
+// The four GLZ bags are 3D mockups with the brochures' exact wording; swap in real photos when available
+import coccoshield from '../assets/web/bag-glz-coccoshield.webp';
+import gutshieldEnra from '../assets/web/bag-glz-gutshield-enra.webp';
+import gutshieldLinco from '../assets/web/bag-glz-gutshield-linco.webp';
+import tributyrin from '../assets/web/bag-glz-tributyrin.webp';
 import globafix from '../assets/web/globafix.webp';
 import ztox from '../assets/web/ztox.webp';
 
