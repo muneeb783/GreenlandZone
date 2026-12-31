@@ -196,7 +196,7 @@ const FeedAdditivesPage = () => {
       fullDesc: "Greenstar 84% is a premium rumen bypass fat formulated from a natural blend of palm oil and calcium. Rich in palmitic acid (C16), this energy-dense supplement provides essential fatty acids while bypassing rumen fermentation. The optimal fatty acid profile supports increased milk yield, improved body condition score, and enhanced reproductive performance in high-producing dairy cows.",
       features: [
         "Palmitic acid (C16): 48% for optimal milk fat",
-        "Lauric acid (C12): 3% for energy",
+        "Lauric acid (C12): 0.2% for energy",
         "Myristic acid (C14): 12% for health benefits",
         "Calcium content: 9% for mineral support",
         "Natural mixture of palm oil and calcium salts",
