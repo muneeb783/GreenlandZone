@@ -1,7 +1,6 @@
-// Google Analytics 4. Paste the Measurement ID (G-...) from analytics.google.com
-// here. While it is empty, nothing loads. It also stays off on localhost, so
-// your own testing is not counted.
-const MEASUREMENT_ID = '';
+// Google Analytics 4: the Measurement ID from analytics.google.com. Empty it to
+// turn Analytics off. It stays off on localhost, so local testing is not counted.
+const MEASUREMENT_ID = 'G-J46X6EWT73';
 
 export function startAnalytics() {
   if (!MEASUREMENT_ID || !import.meta.env.PROD || window.location.hostname === 'localhost') return;

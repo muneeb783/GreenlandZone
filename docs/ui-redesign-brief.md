@@ -162,6 +162,6 @@ Every control was clicked at 1440, 1024, 768 and 390 px. Website wording was not
 - Cards show the brochure page until pack photos arrive. The hero, menu and range pictures are cropped from the Z-TOX brochure.
 
 **Needs the owner**
-- The Google Analytics Measurement ID goes in `src/config/analytics.js`. Analytics stays off until it is set.
+- Google Analytics is set up in `src/config/analytics.js`. Check it in Realtime after the first deploy.
 - Confirmed by the owner: operating since 2016, 25+ districts in total, WhatsApp 0303 8847336, landline 042-36448267. Twitter icon removed at the owner's request.
 - Own photos for Digital Milk Meter, Peracetic Acid and Bucket Milking System.
