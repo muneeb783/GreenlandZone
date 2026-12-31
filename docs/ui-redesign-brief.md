@@ -159,7 +159,7 @@ Every control was clicked at 1440, 1024, 768 and 390 px. Website wording was not
 
 **Poultry range**
 - `/products/poultry`: six products, text copied from the owner's write-up. Details windows can now show titled sections (`details`, `usage`, `note`).
-- Globafix Plus and Z-TOX use the bag photos from the Feed Additives page. The other four cards show the brochure page until correct pack photos arrive. The CoccoShield, Enra and Linco bag pictures sent on 31 December were not used: their labels contradict the brochures (different actives for CoccoShield, enramycin 6% against 4%, lincomycin 44% against 4.4%). The hero, menu and range pictures are cropped from the Z-TOX brochure.
+- Globafix Plus and Z-TOX use the bag photos from the Feed Additives page. CoccoShield, Enra, Linco and Tributyrin use 3D bag mockups (`bag-glz-*.webp`) made for the site from the brochures' wording and logos. Replace them if the printed bags look different. The first bag pictures sent on 31 December had wrong strengths and were not used.
 
 **Page transitions**
 - `usePageTransition.js` cross-fades pages with the browser's View Transitions, loads the next banner photo when a link is pointed at, and restores the scroll position on Back. A new page with a banner needs a line in its `HEROES` list.
