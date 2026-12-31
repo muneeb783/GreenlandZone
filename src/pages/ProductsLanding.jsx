@@ -8,7 +8,7 @@ import balerImage from '../assets/web/baler.webp';
 import feedImage from '../assets/web/globalmpg.webp';
 import cowComfortImage from '../assets/web/hero-feed.webp';
 import poultryImage from '../assets/web/poultry-range.webp';
-import heroImage from '../assets/web/hero4.jpg';
+import heroImage from '../assets/web/hero4.webp';
 
 const categoryImages = { 1: balerImage, 2: feedImage, 3: cowComfortImage, 4: poultryImage };
 const imageStyles = { 1: 'cutout', 2: 'cutout', 3: 'left', 4: 'right' };

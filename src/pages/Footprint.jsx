@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, MapPin, Wrench, Leaf, Droplet, Sparkles } from 'lucide-react';
 import { SEO, siteUrl } from '../components/SEO';
 import { PageHero, SectionHeader } from '../components/glz/ui';
-import heroImage from '../assets/web/hero5.jpg';
+import heroImage from '../assets/web/hero5.webp';
 
 const Footprint = () => {
   const serviceCategories = [

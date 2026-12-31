@@ -161,6 +161,11 @@ Every control was clicked at 1440, 1024, 768 and 390 px. Website wording was not
 - `/products/poultry`: six products, text copied from the owner's write-up. Details windows can now show titled sections (`details`, `usage`, `note`).
 - Cards show the brochure page until pack photos arrive. The hero, menu and range pictures are cropped from the Z-TOX brochure.
 
+**Page transitions**
+- `usePageTransition.js` cross-fades pages with the browser's View Transitions, loads the next banner photo when a link is pointed at, and restores the scroll position on Back. A new page with a banner needs a line in its `HEROES` list.
+- Visitors who ask for reduced motion get no animation.
+- On the dev server the tab title can lag after a page change (react-helmet-async, dev only). The production build is correct.
+
 **Needs the owner**
 - Google Analytics is set up in `src/config/analytics.js`. Check it in Realtime after the first deploy.
 - Confirmed by the owner: operating since 2016, 25+ districts in total, WhatsApp 0303 8847336, landline 042-36448267. Twitter icon removed at the owner's request.

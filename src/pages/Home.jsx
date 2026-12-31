@@ -6,9 +6,9 @@ import { SectionHeader } from '../components/glz/ui';
 import EnquiryForm from '../components/glz/EnquiryForm';
 import { CowIcon } from '../components/glz/icons';
 import hero_1 from "../assets/web/hero1.webp";
-import hero_3 from "../assets/web/hero3.jpg";
-import hero_4 from "../assets/web/hero4.jpg";
-import hero_5 from "../assets/web/hero5.jpg";
+import hero_3 from "../assets/web/hero3.webp";
+import hero_4 from "../assets/web/hero4.webp";
+import hero_5 from "../assets/web/hero5.webp";
 import balerImage from '../assets/web/baler.webp';
 import milklineImage from '../assets/web/milkline.webp';
 import farmVisitImage from '../assets/web/pic4.webp';
@@ -169,7 +169,7 @@ export default function Home() {
         ))}
         <div className="glz-container glz-home-hero__wrap">
           <div className="glz-home-hero__content">
-            <h1 className="glz-display glz-hero__title">
+            <h1 key={activeSlide} className="glz-display glz-hero__title">
               {heroContent[activeSlide].title}
               <span className="glz-hero__accent">{heroContent[activeSlide].subtitle}</span>
             </h1>

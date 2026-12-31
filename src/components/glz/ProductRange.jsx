@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { ArrowRight, Check, Download, MessageCircle, X } from 'lucide-react';
@@ -165,12 +165,9 @@ export default function ProductRangePage({ hero, stats, whyTitle, features, rang
   // Arriving with a product already open (shared link, Back from Contact):
   // put its card behind the dialog, so closing lands in the right place.
   const [arrivedAt] = useState(selected?.id);
-  useEffect(() => {
-    if (arrivedAt === undefined) return undefined;
-    const raf = requestAnimationFrame(() => {
-      document.getElementById(`product-${arrivedAt}`)?.closest('article').scrollIntoView({ block: 'center', behavior: 'instant' });
-    });
-    return () => cancelAnimationFrame(raf);
+  useLayoutEffect(() => {
+    if (arrivedAt === undefined) return;
+    document.getElementById(`product-${arrivedAt}`)?.closest('article').scrollIntoView({ block: 'center', behavior: 'instant' });
   }, [arrivedAt]);
 
   const categories = useMemo(() => {

@@ -1,9 +1,9 @@
 import './App.css'
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom'
-import { useEffect } from 'react'
 import { HelmetProvider } from './components/SEO'
+import { PageScroll, usePageTransition } from './components/glz/usePageTransition'
 
-// Disable browser scroll restoration globally so ScrollToTop controls it
+// Disable browser scroll restoration globally so PageScroll controls it
 if ('scrollRestoration' in window.history) {
   window.history.scrollRestoration = 'manual';
 }
@@ -32,43 +32,50 @@ const LEGACY_REDIRECTS = {
   '/products/monitoring': '/products/cowcomfort',
 }
 
-// ScrollToTop component to handle page navigation
-function ScrollToTop() {
+/* Everything below reads the location that is being shown, which trails the
+   address bar by the length of a page transition. */
+function Shell({ restore }) {
   const { pathname } = useLocation();
+  return (
+    <>
+      <PageScroll pathname={pathname} restore={restore} />
+      <GlobalNavBar />
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path='/about' element={<AboutUs />} />
+        <Route path='/team' element={<OurTeam />} />
+        <Route path='/contact' element={<ContactUS />} />
+        <Route path='/footprint' element={<Footprint />} />
+        <Route path="/products" element={<ProductsLanding />} />
+        {/* New consolidated product pages */}
+        <Route path="/products/mechanization" element={<Mechanization />} />
+        <Route path="/products/cowcomfort" element={<CowComfort />} />
+        <Route path='/products/feed' element={<Feed />} />
+        <Route path='/products/poultry' element={<PoultryProducts />} />
+        {Object.entries(LEGACY_REDIRECTS).map(([from, to]) => (
+          <Route key={from} path={from} element={<Navigate to={to} replace />} />
+        ))}
+        <Route path="*" element={<NotFound />} />
+      </Routes>
+      <Footer />
+    </>
+  );
+}
 
-  useEffect(() => {
-    // 'instant': the smooth scrolling in index.css is for anchors, not page changes
-    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
-  }, [pathname]);
-
-  return null;
+function TransitioningApp() {
+  const { shown, restore } = usePageTransition();
+  return (
+    <Routes location={shown}>
+      <Route path="*" element={<Shell restore={restore} />} />
+    </Routes>
+  );
 }
 
 export default function App() {
   return (
     <HelmetProvider>
       <BrowserRouter>
-        <ScrollToTop />
-        <GlobalNavBar />
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path='/about' element={<AboutUs />} />
-          <Route path='/team' element={<OurTeam />} />
-          <Route path='/contact' element={<ContactUS />} />
-          <Route path='/footprint' element={<Footprint />} />
-          <Route path="/products" element={<ProductsLanding />} />
-          {/* New consolidated product pages */}
-          <Route path="/products/mechanization" element={<Mechanization />} />
-          <Route path="/products/cowcomfort" element={<CowComfort />} />
-          <Route path='/products/feed' element={<Feed />} />
-          <Route path='/products/poultry' element={<PoultryProducts />} />
-          {Object.entries(LEGACY_REDIRECTS).map(([from, to]) => (
-            <Route key={from} path={from} element={<Navigate to={to} replace />} />
-          ))}
-          <Route path="*" element={<NotFound />} />
-        </Routes>
-
-        <Footer />
+        <TransitioningApp />
       </BrowserRouter>
     </HelmetProvider>
   )

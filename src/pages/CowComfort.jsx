@@ -1,7 +1,7 @@
 import { Award, Users, TrendingUp, Sparkles } from 'lucide-react';
 import { SEO, siteUrl } from '../components/SEO';
 import ProductRangePage from '../components/glz/ProductRange';
-import heroImg from '../assets/web/hero3.jpg';
+import heroImg from '../assets/web/hero3.webp';
 // Dairy Parts images
 import feeder from '../assets/web/feeder.webp';
 import brush from '../assets/web/cleaning_brush.webp';

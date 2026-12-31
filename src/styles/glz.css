@@ -959,6 +959,28 @@ a.glz-info__line:hover { color: var(--glz-green-400); }
   .glz-solution__body { justify-content: center; }
 }
 
+/* ---------- Page transitions ---------- */
+/* The whole view cross-fades (see usePageTransition.js). The header is in the
+   same place on both pages, so it holds still while the content changes. */
+::view-transition-old(root),
+::view-transition-new(root) { animation-duration: 0.32s; animation-timing-function: var(--glz-ease); }
+
+/* The banner text then settles into place, one line after another */
+@keyframes glz-rise { from { opacity: 0; transform: translateY(18px); } }
+.glz-hero__content > *,
+.glz-home-hero__content > *,
+.glz-brand-panel > *,
+.glz-form-panel > * { animation: glz-rise 0.55s cubic-bezier(0.22, 1, 0.36, 1) backwards; }
+:is(.glz-hero__content, .glz-home-hero__content, .glz-brand-panel, .glz-form-panel) > :nth-child(2) { animation-delay: 0.06s; }
+:is(.glz-hero__content, .glz-home-hero__content, .glz-brand-panel, .glz-form-panel) > :nth-child(3) { animation-delay: 0.12s; }
+:is(.glz-hero__content, .glz-home-hero__content, .glz-brand-panel, .glz-form-panel) > :nth-child(n + 4) { animation-delay: 0.18s; }
+
+/* Browsers without View Transitions fade the new page in instead */
+@supports not (view-transition-name: none) {
+  .glz-page { animation: glz-fade 0.32s var(--glz-ease); }
+  @keyframes glz-fade { from { opacity: 0; } }
+}
+
 /* ---------- Responsive ---------- */
 @media (max-width: 1199px) {
   .glz-nav__link { padding-left: 12px; padding-right: 12px; }
