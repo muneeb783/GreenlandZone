@@ -169,6 +169,15 @@ Every control was clicked at 1440, 1024, 768 and 390 px. Website wording was not
 **Privacy policy**
 - `/privacy`, linked from the footer. It lists what the site really collects and which services it uses. Update it, and its date, whenever a form field, tracking tool or outside service changes.
 
+**Sales representative finder (Contact page)**
+- `RepFinder.jsx`: type a district or town, see who covers it. People go in `src/config/reps.js`; districts and town names are in `src/config/districts.js`. An uncovered district shows the hotline. The section stays hidden while that list is empty.
+
+**Chat assistant**
+- `ChatAssistant.jsx` (window), `functions/api/chat.js` (server), `server/assistant.js` (rules, knowledge, answer check). Open model Gemma 4 on Cloudflare Workers AI, free up to a daily allowance.
+- It knows only the website: `scripts/build-knowledge.mjs` collects product text and FAQs into `server/knowledge.json` on every build, plus the people in `reps.js`.
+- An answer with an amount that is not on the website for that product, a price, or an unknown phone number is not shown; the visitor gets the hotline instead.
+- Setup: Cloudflare Pages project > Settings > Bindings > Workers AI, variable name `AI`. Preview and Production have separate settings, so add it to both, then redeploy: existing builds do not pick it up. `/api/chat` shows `{"ready":true}` when it works. Until then the button stays hidden, also on `npm run dev`.
+
 **Needs the owner**
 - Google Analytics is set up in `src/config/analytics.js`. Check it in Realtime after the first deploy.
 - Logo: the GLZ mark (`src/assets/logo.webp`), without its "From Grass To Glass" line, in the header and footer. The tab icon is its leaf.

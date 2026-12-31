@@ -30,4 +30,5 @@ export default [
       ],
     },
   },
+  { files: ['scripts/**', 'functions/**', 'server/**'], languageOptions: { globals: { ...globals.node, ...globals.worker } } },
 ]

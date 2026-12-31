@@ -4,6 +4,8 @@ import { Factory, MapPin, MessageCircle, Minus, Phone, Plus } from 'lucide-react
 import { SEO, siteUrl } from '../components/SEO';
 import { Eyebrow, SectionHeader } from '../components/glz/ui';
 import EnquiryForm from '../components/glz/EnquiryForm';
+import RepFinder from '../components/glz/RepFinder';
+import { REPS } from '../config/reps';
 import { telHref, whatsappLink } from '../config/site';
 
 const greetings = ["Let's talk.", "Get in touch.", "Contact us."];
@@ -125,6 +127,9 @@ export default function ContactUs() {
           />
         </div>
       </section>
+
+      {/* Appears once there are people in reps.js */}
+      {REPS.length > 0 && <RepFinder />}
 
       <section className="glz-section glz-section--surface" data-navbar-theme="light">
         <div className="glz-container">

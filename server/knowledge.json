@@ -1,0 +1,270 @@
+{
+ "ranges": [
+  {
+   "range": "Mechanization",
+   "path": "/products/mechanization",
+   "products": [
+    {
+     "name": "Forage Harvester For Grass",
+     "text": "Forage Harvester For Grass (Harvesting): High-performance grass harvesting equipment for all grass types. Cuts all kinds of grasses (Lucern, Rai grass, Rhodes grass, Jodal); Adjustable chop size for optimal feed quality; High-capacity cutting system for faster harvesting; Compatible with 40 HP tractor; Durable steel construction for long service life; Easy maintenance and blade replacement."
+    },
+    {
+     "name": "Drum Mower",
+     "text": "Drum Mower (Cutting): Efficient drum-type grass cutting solution for clean, precise cuts. Ideal for cutting Barseem, Lucern, and Rhodes grass; Drum-type cutting system for clean, precise cuts; Minimal crop loss and maximum yield; Compatible with 40 HP tractor; Adjustable cutting height; Weather-resistant durable construction."
+    },
+    {
+     "name": "Single Row Forage Harvester",
+     "text": "Single Row Forage Harvester (Harvesting): Efficient single-row harvesting solution for targeted crop collection. Designed for single-row field harvesting; Adjustable chop size for customized output; High-efficiency cutting and chopping system; Requires 40 HP tractor for operation; Easy to attach and detach from tractor; Low maintenance requirements."
+    },
+    {
+     "name": "SS Silage Baler and Wrapper",
+     "text": "SS Silage Baler and Wrapper (Baling): Fully automated baling and wrapping system for premium silage production. Fully automatic operation with ABB motors and Siemens PLC system; Inverter-equipped wrapping table for smooth operation; Minimized film breakdown and consistent wrapping quality; Adjustable baler chamber for flexible bale sizing; Produces bales from 60kg to 100kg; Significantly reduces labor requirements; Digital control interface for precision operation; High-quality airtight wrapping for superior fermentation."
+    },
+    {
+     "name": "Single Bucket Single Cluster (SBSC)",
+     "text": "Single Bucket Single Cluster (SBSC) (Milking Systems): Compact and efficient single-cluster milking solution. Electronic pulsator for optimal milking rhythm; Oil-type vacuum pump with two years warranty; 30 Kg stainless steel bucket with cut-off system; Can milk 16-20 animals per hour; Compact footprint for smaller operations; Durable construction for long service life."
+    },
+    {
+     "name": "Single Bucket Double Cluster (SBDC)",
+     "text": "Single Bucket Double Cluster (SBDC) (Milking Systems): High-capacity mobile system for increased productivity. Dual cluster design - milk 2 cows simultaneously; Can milk 8 animals at one time total; Mobile design - move to your desired milking location; Pumps milk directly to chiller after milking; Easy to operate and maintain; Efficient workflow optimization."
+    },
+    {
+     "name": "Double Bucket Double Cluster (DBDC)",
+     "text": "Double Bucket Double Cluster (DBDC) (Milking Systems): Maximum capacity mobile milking solution for large herds. Dual electronic pulsators for synchronized milking; Oil-type vacuum pump with two years warranty; Two 30 Kg stainless steel buckets with cut-off systems; Can milk 16-20 animals per hour; Maximum flexibility with mobile design; Premium build quality for demanding operations."
+    },
+    {
+     "name": "Bucket Milking System",
+     "text": "Bucket Milking System (Milking Systems): Efficient group milking system for flexible farm operations. Electronic pulsator for gentle, consistent milking; Oil-type vacuum pump with two years warranty; 40 Kg stainless steel bucket with automatic cut-off system; Can milk 16-20 animals per hour; Mobile design for flexible positioning; Easy to clean and maintain."
+    },
+    {
+     "name": "Milkline",
+     "text": "Milkline (Milking Systems): Efficient mobile milking system for flexible farm operations. Electronic pulsator for gentle, consistent milking; Durable oil-type vacuum pump with a two-year warranty; 40 kg stainless steel bucket with automatic cut-off system; Milks 16–20 animals per hour; Mobile design for flexible positioning; Easy to clean and maintain."
+    },
+    {
+     "name": "Herringbone Milking Parlor",
+     "text": "Herringbone Milking Parlor (Milking Parlors): Professional parlor design with integrated herd management. Complete parlor with herd management system; Individual cow identification and tracking; Ensures fast and hygienic milking; Optimized cow flow design; Real-time milk monitoring per cow; Professional installation and training included."
+    },
+    {
+     "name": "Fast Exit Milking Parlor",
+     "text": "Fast Exit Milking Parlor (Milking Parlors): Advanced parlor with rapid turnover and health monitoring. Complete parlor with advanced herd management system; Heat detection for optimized breeding; Rumination monitoring for health insights; Comprehensive health management alerts; Rapid cow turnover design; Integration with farm management software; Automated data logging and reporting."
+    },
+    {
+     "name": "GEA Spare Parts",
+     "text": "GEA Spare Parts (Machinery Parts): Genuine OEM spare parts for GEA dairy machinery. 100% genuine OEM GEA parts - guaranteed authenticity; Manufactured to exact factory specifications; Complete compatibility with all GEA machinery models; Extensive inventory for quick availability; Manufacturer warranty on all parts; Expert technical support and installation guidance; Reduces equipment downtime significantly; Maintains optimal machine performance and longevity."
+    }
+   ]
+  },
+  {
+   "range": "Cow Comfort & Udder Health",
+   "path": "/products/cowcomfort",
+   "products": [
+    {
+     "name": "Dairy Shed Fans",
+     "text": "Dairy Shed Fans (Climate Control): High-efficiency cooling systems for optimal cow comfort. Energy efficient operation; Reduces heat stress by up to 40%; Improves milk production 15-20%; Variable speed control; Weatherproof construction; Low maintenance design."
+    },
+    {
+     "name": "Milk Feeder Bucket",
+     "text": "Milk Feeder Bucket (Feeding): Durable milk feeding bucket designed for efficient calf feeding. Food-grade, BPA-free construction; Ensures even feed distribution; Reduces wastage and spillage; Easy storage, handling and cleaning; Graduated measurement markings; UV-resistant for outdoor use."
+    },
+    {
+     "name": "Cleaning Brush Set",
+     "text": "Cleaning Brush Set (Hygiene): Professional-grade cleaning equipment for dairy equipment maintenance. Durable and food-safe bristles; Ensures complete cleanliness; Ergonomic non-slip handles; Suitable for all bucket types; Heat-resistant up to 80°C; Easy to sanitize and store."
+    },
+    {
+     "name": "Milk Collector Jar",
+     "text": "Milk Collector Jar (Milking): Precision milk collection and measurement system. Durable and hygienic food-grade construction; Accurate graduated measurement scale; Clear visibility for easy reading; Delivers measured quantity via flow meter nozzle; Easy-clean smooth interior; Compatible with standard milking systems."
+    },
+    {
+     "name": "Electronic Pulsator",
+     "text": "Electronic Pulsator (Milking): Advanced electronic pulsation system for gentle, efficient milking. Precise digital control of pulsation rate; Programmable pulsation ratios (60:40, 65:35, 70:30); Improves udder health and milking efficiency; LED display for easy monitoring; Low maintenance and highly durable; Energy-efficient operation."
+    },
+    {
+     "name": "Pneumatic Pulsator",
+     "text": "Pneumatic Pulsator (Milking): Reliable air-driven pulsation system for consistent milking. Reliable air-driven pulsation for gentle milking; Simple mechanical design, minimal maintenance; Compatible with most vacuum systems; Adjustable pulsation rate; Proven durability in harsh environments; No electrical components to fail."
+    },
+    {
+     "name": "Milk Line Tubing",
+     "text": "Milk Line Tubing (Accessories): Premium food-grade tubing for safe milk transport. Food-grade, FDA-approved material; Flexible and highly durable; Resistant to milk fats and cleaning chemicals; Easy to clean and replace; Various diameter options available; Smooth interior prevents bacterial buildup."
+    },
+    {
+     "name": "Z-Tag Identification System",
+     "text": "Z-Tag Identification System (Management): Advanced cattle identification and herd management solution. Long-lasting and weather resistant construction; Highly visible number printing; Easy application with tag applicator; Helps track health, breeding, and production; Tamper-resistant design; Available in multiple colors for categorization."
+    },
+    {
+     "name": "Digital Milk Meter",
+     "text": "Digital Milk Meter (Monitoring): Accurate digital measurement system for individual cow milk yield. Highly accurate digital measurement of milk quantity; Real-time yield monitoring per cow; Helps monitor cow productivity and health; Easy integration with milking and management systems; Data logging capabilities; Battery or line-powered options."
+    },
+    {
+     "name": "Cleaning Alkaline CIP",
+     "text": "Cleaning Alkaline CIP (CIP Cleaning): Industrial-grade alkaline cleaning solution for complete system hygiene. Peracetic Acid content < 5% for safe yet effective cleaning; Designed for cleaning & hygiene of milking machines and cooling tanks; Powerful degreasing action removes stubborn residues; Effective on pipes, brushes, and all dairy contact surfaces; Prevents biofilm formation and bacterial growth; Compatible with all standard CIP systems."
+    },
+    {
+     "name": "Cleaning Acidic CIP",
+     "text": "Cleaning Acidic CIP (CIP Cleaning): Acidic cleaning solution for mineral deposits and milk stone removal. Designed for cleaning of milking machines and milk containers; Effectively removes milk stone and hard water deposits; Prevents bacterial growth and biofilm formation; Safe for all surfaces in contact with milk; Neutralizes alkaline residues from previous cleaning; Extends equipment life by preventing scale buildup."
+    },
+    {
+     "name": "Acid Per Acetic (Peracetic Acid)",
+     "text": "Acid Per Acetic (Peracetic Acid) (Disinfectant): Fast-acting disinfectant solution for pre-milking cluster cleaning. Powerful disinfectant for milking cluster sanitization; Used to clean clusters just before moving to the next animal; Rapid antimicrobial action - kills 99.9% of pathogens; Safe for equipment with no corrosive effects; Prevents cross-contamination between animals; No harmful residues - safe for milk quality."
+    },
+    {
+     "name": "Pre Dip Teat Foam",
+     "text": "Pre Dip Teat Foam (Pre-Milking Care): Premium pre-milking foam for optimal teat hygiene and preparation. Available in acetic acid based & iodine based formulations; Enriched with provitamin B5 for skin health and regeneration; Contains glycerine & lanolin for deep moisturization; Softens the udder skin and maintains hydration during milking; Gentle foam application reduces stress on teats; Prepares teats for clean, efficient milking."
+    },
+    {
+     "name": "Post Dip Solution",
+     "text": "Post Dip Solution (Post-Milking Protection): Advanced post-milking solution with thin waxy barrier protection. Contains same active properties & ingredients as premium Herbafilm; Does not create a peelable film for easier management; Creates a thin waxy barrier on teat skin for immediate protection; Barrier comes off easily when wiped before next milking; Effective antibacterial protection between milkings; Gentle on teat skin while providing robust defense."
+    },
+    {
+     "name": "Post Dip Film (Herbafilm)",
+     "text": "Post Dip Film (Herbafilm) (Post-Milking Protection): Premium film-forming post-dip with fly repellent and skin conditioning. Post-dip antibacterial protection seals teat orifice between milkings; Integrated fly repellent reduces pest stress and contamination risk; Enriched with glycerine and lanolin to prevent irritation; Contains premium skin softeners for optimal teat condition; Moisturizing cosmetic properties maintain udder health; Film barrier provides extended protection period."
+    },
+    {
+     "name": "Pre Dip Solution/Spray",
+     "text": "Pre Dip Solution/Spray (Pre-Milking Protection): Ready-to-use iodine-based disinfectant with barrier protection. Ready to use post-milking disinfectant - no mixing required; Kills bacteria that causes mastitis with 5.5% active iodine; Enriched with glycerine and lanolin to prevent irritation; Protects integrity of teat tissue and promotes healing; Dries on teat surface to create lasting protective barrier; Available in both dip and convenient spray application."
+    },
+    {
+     "name": "Cow Monitoring System (cSense™ Flex Neck Tag)",
+     "text": "Cow Monitoring System (cSense™ Flex Neck Tag) (Monitoring): Advanced neck-mounted monitoring system for comprehensive cow health tracking. Best-in-class heat detection accuracy (95%+); Real-time health monitoring and alerts; Rumination and eating behavior tracking; Based on proven SCR technology; Weatherproof and durable construction; Long battery life with easy replacement."
+    },
+    {
+     "name": "RFID Z-Tag (eSense™ Flex Ear Tag)",
+     "text": "RFID Z-Tag (eSense™ Flex Ear Tag) (Ear Tag): The most advanced ear tag monitoring system available on the market. Most advanced ear tag technology available; Superior heat detection capability; Comprehensive health insight monitoring; Lightweight and comfortable for cows; Easy application and management; Seamless integration with farm systems."
+    },
+    {
+     "name": "RFID Tag (eSense™ Flex - Alternative)",
+     "text": "RFID Tag (eSense™ Flex - Alternative) (Ear Tag): The most advanced ear tag monitoring system available on the market. Most advanced ear tag technology available; Superior heat detection capability; Comprehensive health insight monitoring; Lightweight and comfortable for cows; Easy application and management; Seamless integration with farm systems."
+    },
+    {
+     "name": "SenseHub System",
+     "text": "SenseHub System (Data Platform): Central hub for actionable farm management insights and data analytics. Real-time data analytics and insights; Actionable alerts for heat, health, and nutrition; Individual and group monitoring capabilities; Mobile and desktop access; Historical data tracking and reports; Integration with farm management software."
+    }
+   ]
+  },
+  {
+   "range": "Feed Additives (dairy)",
+   "path": "/products/feed",
+   "products": [
+    {
+     "name": "GLZ Methionine 70%",
+     "text": "GLZ Methionine 70% (Amino Acids): 1st Limiting Amino Acid for optimal dairy nutrition and milk quality. DL-Methionine content > 70% with superior purity; Rumen Bypass Rate > 84% for maximum protection; Intestinal Release Rate > 97% ensuring optimal absorption; Improves milk quality, especially milk protein percentage; Enhances reproductive efficiency and fertility; Supports optimal metabolic function and health."
+    },
+    {
+     "name": "GLZ Lysine 70%",
+     "text": "GLZ Lysine 70% (Amino Acids): 2nd Limiting Amino Acid for enhanced milk production and protein synthesis. L-Lysine HCl content > 70% for maximum efficacy; Rumen Bypass Rate > 86% with advanced coating; Intestinal Release Rate > 93% for optimal absorption; Enhances lysine availability to meet production requirements; Significantly improves milk yield and output; Increases milk protein rate and quality."
+    },
+    {
+     "name": "GLZ Choline 30%",
+     "text": "GLZ Choline 30% (Vitamins): Essential nutrient for metabolic health and liver function support. Choline Chloride content > 30% in protected form; Bypass Rate > 84% for rumen protection; Intestinal Release Rate > 99% ensuring complete absorption; Effectively reduces ketosis and maintains perinatal health; Helps in significant reduction of NEFA and BHBA levels; Reduces fatty liver syndrome and extends dairy cow lifespan."
+    },
+    {
+     "name": "GLZ Niacin 50%",
+     "text": "GLZ Niacin 50% (Vitamins): B-vitamin for energy metabolism and ketosis prevention. Niacinamide content: 50% in protected form; Rumen Bypass Rate: 86% for maximum protection; Intestinal Release Rate: 97% ensuring optimal absorption; Effectively prevents ketone disease in dairy cows; Significantly increases milk yield and production; Improves reproductive performance and fertility."
+    },
+    {
+     "name": "Global MPG",
+     "text": "Global MPG (Energy): Powder form energy booster for transition period support. Monopropyleneglycol: 31% for energy provision; Glycerol: 10% as glucose precursor; Calcium Propionate: 4% for additional energy; Niacin: 0.6% for metabolic support; Synergistic association of glucose precursors and liver protectors; Significantly lowers energy deficit during transition period."
+    },
+    {
+     "name": "Glycostar",
+     "text": "Glycostar (Energy): Liquid form energy booster with comprehensive metabolic support. Monopropyleneglycol: 40% for rapid energy; Glycerol content > 14% as energy source; Contains Isomaltose for sustained energy release; Includes Sodium propionates, Niacin, Methionine, and Lysine; Effectively prevents ketosis and metabolic disorders; Reduces heat stress and vaccination stress impacts."
+    },
+    {
+     "name": "Z-Tox",
+     "text": "Z-Tox (Toxin Binder): Clay-based toxin binder with selective mycotoxin adsorption. 3rd Generation Clinoptilolite technology; Selective adsorption for mycotoxins, preserving nutrients; Significantly lowers cases of mastitis; Improves reproductive performance and fertility; Enhances overall cow health and well-being; Does not bind essential vitamins and minerals."
+    },
+    {
+     "name": "Globafix Plus",
+     "text": "Globafix Plus (Toxin Binder): Yeast-based toxin binder with broad-spectrum mycotoxin binding. 35% Yeast cell wall with superior binding capacity; Contains 22.5% Beta-Glucans for immune support; Includes 12.5% MOS for gut health; Binds Aflatoxins, Zearalenone, Fumonisin, Ochratoxin; Effective against T-2 and H-2 Toxins; Helps reduce mastitis, lameness, and repeat breeding issues."
+    },
+    {
+     "name": "Greenstar 84%",
+     "text": "Greenstar 84% (Bypass Fat): Rumen bypass fat 84% for energy supplementation and milk production. Palmitic acid (C16): 48% for optimal milk fat; Lauric acid (C12): 0.2% for energy; Myristic acid (C14): 1.2% for health benefits; Calcium content: 9% for mineral support; Natural mixture of palm oil and calcium salts; Improves milk yield, Body Condition Score, and reproduction."
+    },
+    {
+     "name": "Greenstar 99%",
+     "text": "Greenstar 99% (Bypass Fat): Premium rumen bypass fat 99% for maximum milk fat percentage. Available in 85% Palmitic acid formulation; Also available in 90% Palmitic acid variant; Specifically formulated to improve milk fat percentage; Premium quality bypass fat for high-producing cows; Ultra-high purity for maximum effectiveness; Ideal for enhancing milk quality and composition."
+    },
+    {
+     "name": "Biotin 2%",
+     "text": "Biotin 2% (Vitamins): Essential vitamin for hoof health and integrity. Biotin composition: 20mg per gram (2%); Premium white crystalline powder form; Crucial role in hoof health and horn quality; Maintains hoof integrity and structure; Significantly reduces lameness incidence; Increases productivity through better mobility."
+    },
+    {
+     "name": "Vitamin C",
+     "text": "Vitamin C (Vitamins): Powerful antioxidant and stress reducer for dairy cattle. 99% Pure L-Ascorbic acid in crystalline powder form; Reduces heat stress and protects from oxidative damage; Assists liver cells in detoxifying mycotoxins and heavy metals; Supports immune system function and health; Recommended dosage: 10g per cow per day; For calves: 1g per calf per day."
+    },
+    {
+     "name": "Green Super Plus",
+     "text": "Green Super Plus (Premix): Premium mineral-vitamin premix for high-producing dairy cows. Contains balanced organic and inorganic minerals; Stimulates optimal growth rate and weight gain; Significantly improves milk production and quality; Enhances reproductive performance and fertility; Specifically formulated for 25-35 liter producers; Complete nutritional support for high-yielding cows."
+    },
+    {
+     "name": "Green Premix",
+     "text": "Green Premix (Premix): Complete mineral-vitamin premix for standard production levels. Contains Ca, Mg, Na, Cl, and Soda bicarbonate; Includes trace minerals: Co, Cu, I, Fe, Mn, Se, Zn; Fortified with Vitamins A, D, E, Niacin, and Biotin; Ideal for animals with 20-25 liter milk production; Suitable for heifers and dry cows; Complete nutritional support for all production stages."
+    },
+    {
+     "name": "DeMet Cr (Chromium Methionine)",
+     "text": "DeMet Cr (Chromium Methionine) (Organic Minerals): The 'Stress Shield' for high-producing dairy cows. Chromium Methionine (Cr) content ≥ 0.1%; Acts as a 'Stress Shield' for high-producing cows; Improves insulin sensitivity and glucose metabolism; Enhances performance during transition and heat stress; Recommended Dosage: 3.6 - 4.8g/head/day; Low moisture content (≤ 5%) for stability."
+    },
+    {
+     "name": "Ultra Autolysed Yeast",
+     "text": "Ultra Autolysed Yeast (Yeast Culture): Bioengineered yeast rich in nucleotides for gut health. Crude Protein ≥ 42% and Amino Acid Nitrogen ≥ 2%; Improves beneficial bacteria via prebiotic activity; Increases intestinal villi height and density; Balances immune function and antioxidant activity; Rich in nucleotides, peptides, and polypeptides; Dose Rate: 7 to 10gm/cow/day."
+    },
+    {
+     "name": "Ultra Live Yeast",
+     "text": "Ultra Live Yeast (Probiotics): 99% pure active yeast for rumen fermentation optimization. Pure active yeast product with 99% purity; Maintains anaerobic environment of the rumen; Promotes roughage fermentation and reduces acidosis; Increases feed intake and dry matter intake; Improves milk yield and total solids production; Dose Rate (Lactation): 3-5 grams per head per day."
+    },
+    {
+     "name": "Organic Trace Minerals",
+     "text": "Organic Trace Minerals (Minerals): Chelated mineral blend for reproductive and hoof health. Complex blend of Zinc, Manganese, Copper, and Selenium; Improves reproductive performance via endocrine modulation; Organic Zinc enhances hoof tissue integrity and hardness; Organic Manganese boosts antioxidant defense mechanisms; Copper stimulates growth hormone secretion pathways; Dose Rate: 5-7 grams/head/day."
+    }
+   ]
+  },
+  {
+   "range": "Poultry",
+   "path": "/products/poultry",
+   "products": [
+    {
+     "name": "GLZ-CoccoShield",
+     "text": "GLZ-CoccoShield (Anticoccidial): Anticoccidial feed premix for healthy poultry and better performance. Helps control coccidiosis; Broad-spectrum protection against Eimeria species; Supports intestinal health; Supports feed efficiency and growth performance; Helps reduce production losses; Helps maintain flock productivity. Composition: A premix combining two established anticoccidials: maduramicin ammonium 1.5% (an ionophore) and nicarbazin 16% (a synthetic compound). Mode of Action: The two actives work in complementary ways. Maduramicin disturbs the ion balance of the parasite, while nicarbazin interrupts its development inside the host's intestinal cells. Together they provide broad-spectrum activity against Eimeria. Function in Poultry: GLZ-CoccoShield helps protect the intestine from coccidial challenge, supporting the gut's ability to digest and absorb nutrients. Dose: 250 g of GLZ-CoccoShield per 1,000 kg of complete feed. Observe the withdrawal period on the approved label before slaughter. Withdrawal Time: 7 days Packing: 25 kg bag"
+    },
+    {
+     "name": "GLZ-Gutshield Enra",
+     "text": "GLZ-Gutshield Enra (Gut Health): Feed premix for gut health and performance. Helps control Gram-positive bacteria; Supports a healthy intestinal environment; Supports nutrient absorption; Supports growth performance and feed conversion. Composition: A premix containing 4% enramycin, an antibiotic produced by a Streptomyces microorganism, blended with a carrier for mixing into feed. Mode of Action: Enramycin interferes with cell-wall formation in susceptible Gram-positive bacteria, such as Clostridium species, limiting their growth in the gut. Function in Poultry: It helps maintain the bacterial balance of the intestine, supporting nutrient absorption and feed utilisation. Dose: Poultry: 125–250 g per tonne of feed. Withdrawal Time: 7 days for chickens Packing: 25 kg bag"
+    },
+    {
+     "name": "GLZ-Gutshield Linco",
+     "text": "GLZ-Gutshield Linco (Gut Health): Feed premix for gut health in broilers. Helps control necrotic enteritis; Active against Gram-positive bacteria; Supports a healthy gut environment; Supports feed utilisation and growth performance. Composition: A premix containing 4.4% lincomycin hydrochloride, an antibiotic of the lincosamide group, for mixing into feed. Mode of Action: Lincomycin blocks protein synthesis in susceptible bacteria, mainly Gram-positive species, preventing them from multiplying. Function in Poultry: It helps control Clostridium perfringens, the cause of necrotic enteritis, helping to protect the intestinal lining and nutrient absorption. Dose: Broilers, for weight gain: 50 g per tonne of feed. Broilers, for treatment: 100–250 g per tonne of feed, under veterinary advice. Withdrawal Time: 5 days for chickens Packing: 25 kg bag"
+    },
+    {
+     "name": "GLZ-Tributyrin",
+     "text": "GLZ-Tributyrin (Gut Health): Butyrate source for a healthier gut. Supports gut integrity and intestinal health; Supports nutrient absorption; Supports a balanced gut microbiota; Supports growth and feed conversion; Mild odor and easy to mix into feed. Composition: Tributyrin 60% (glyceryl tributyrate): one glycerol molecule carrying three butyric acid molecules. Mode of Action: Digestive enzymes (lipases) release butyrate in the intestine, where it can be used by the cells of the gut lining. Function in Poultry: Butyrate is an energy source for intestinal cells. It supports villus development, gut barrier function and a balanced microbiota. Dose: 0.5–1 kg per tonne of feed. Packing: 25 kg bag"
+    },
+    {
+     "name": "GutGuard Double (GGD)",
+     "text": "GutGuard Double (GGD) (Gut Health): Advanced Gut Health Support. Supports intestinal health and gut barrier integrity; Promotes digestive stability and nutrient utilization; Supports normal stool consistency; Helps maintain a balanced intestinal environment; Supports overall digestive performance and production efficiency. Its dual-action formulation combines the adsorption properties of sodium humate with the butyrate-releasing benefits of tributyrin, helping maintain intestinal barrier integrity, gut microbial balance and normal digestive function. Composition: Sodium Humate + Tributyrin Applications: Poultry, swine, ruminants and aquaculture."
+    },
+    {
+     "name": "Globafix Plus",
+     "text": "Globafix Plus (Toxin Binder): Triple-action toxin binder for poultry feed. Broad-spectrum toxin binding; Supports gut barrier integrity; Supports immune function; Helps protect growth performance and feed efficiency under toxin challenge. Composition: Yeast cell wall 35% (including beta-glucans 22.5% and mannan oligosaccharides 12.7%), bentonite more than 8%, and sepiolitic clay with pyrolysed carbon more than 57%. Mode of Action: Clay and pyrolysed carbon adsorb toxins in the gut, while yeast cell wall adds further binding and immune support. Bound toxins pass out in the droppings, reducing absorption. Function in Poultry: It helps limit the birds' exposure to mycotoxins and bacterial endotoxins, supporting gut barrier integrity and natural defenses. Dose: 0.5–1.5 kg per tonne of feed, depending on the level of mycotoxin contamination. Packing: 25 kg bag"
+    },
+    {
+     "name": "Z-TOX",
+     "text": "Z-TOX (Toxin Binder): Natural mycotoxin binder for poultry. Helps bind mycotoxins, particularly aflatoxin; Supports gut health and immunity; Supports growth and feed conversion; Supports egg production and quality; Helps maintain feed quality during storage. Composition: Clinoptilolite 100%, a natural aluminosilicate mineral (zeolite). Mode of Action: Its porous, honeycomb-like structure and high cation exchange capacity trap mycotoxins, particularly aflatoxin, in the gut. The mineral is not absorbed and leaves in the droppings. Function in Poultry: It helps reduce toxin absorption in broilers, layers, breeders and chicks, supporting health and performance. Dose: 0.5–1.5 kg per tonne of feed, mixed evenly. Packing: 25 kg bag"
+    }
+   ]
+  }
+ ],
+ "faqs": [
+  {
+   "question": "What types of dairy equipment do you offer?",
+   "answer": "We offer a comprehensive range of dairy farming operation management solutions including farm environment, animal performance, and feeding efficiency enhancers. We provide cooling systems, milking parlors, feeding equipment, and hygiene products to enhance farm productivity and animal welfare."
+  },
+  {
+   "question": "Do you provide installation and support?",
+   "answer": "Yes, we provide full installation services for all dairy operation equipment. Our team also offers ongoing technical support and periodic maintenance to ensure your mechanization meets excellence always."
+  },
+  {
+   "question": "Can I get a customized solution for my farm?",
+   "answer": "Absolutely. We specialize in creating tailored solutions that fit the unique needs and scale of your dairy farm. Contact us for a free consultation and quote."
+  }
+ ]
+}
