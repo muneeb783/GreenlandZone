@@ -1,13 +1,13 @@
 import { SEO, siteUrl } from '../components/SEO';
 import ProductRangePage from '../components/glz/ProductRange';
 import heroImg from '../assets/web/hero-poultry.webp';
-// No pack photos yet: each card shows the first page of the product's brochure
+// Without a correct pack photo, a card shows the first page of the product's brochure
 import coccoshield from '../assets/web/poultry-glz-coccoshield.webp';
 import gutshieldEnra from '../assets/web/poultry-glz-gutshield-enra.webp';
 import gutshieldLinco from '../assets/web/poultry-glz-gutshield-linco.webp';
 import tributyrin from '../assets/web/poultry-glz-tributyrin.webp';
-import globafix from '../assets/web/poultry-globafix-plus.webp';
-import ztox from '../assets/web/poultry-z-tox.webp';
+import globafix from '../assets/web/globafix.webp';
+import ztox from '../assets/web/ztox.webp';
 
 // Brochure PDFs
 import coccoshieldPDF from '../assets/GLZ-CoccoShield.pdf';
