@@ -64,11 +64,11 @@ function ProductCard({ product, onOpen }) {
   );
 }
 
-/* Titled paragraphs in the details window (Composition, Dose...) */
+/* Paragraphs in the details window, titled (Composition, Dose...) or not */
 function DetailSections({ sections }) {
   return sections?.map(({ title, text }) => (
-    <section key={title} className="glz-modal__section">
-      <h3 className="glz-h4">{title}</h3>
+    <section key={title ?? text[0]} className="glz-modal__section">
+      {title && <h3 className="glz-h4">{title}</h3>}
       {text.map((line) => (
         <p key={line} className="glz-body">{line}</p>
       ))}
