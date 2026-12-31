@@ -1,9 +1,10 @@
 // Google Analytics 4: the Measurement ID from analytics.google.com. Empty it to
-// turn Analytics off. It stays off on localhost, so local testing is not counted.
+// turn Analytics off. Only the real site counts, not localhost or preview copies.
 const MEASUREMENT_ID = 'G-J46X6EWT73';
+const LIVE_HOSTS = ['greenlandzone.com', 'www.greenlandzone.com'];
 
 export function startAnalytics() {
-  if (!MEASUREMENT_ID || !import.meta.env.PROD || window.location.hostname === 'localhost') return;
+  if (!MEASUREMENT_ID || !LIVE_HOSTS.includes(window.location.hostname)) return;
   window.dataLayer = window.dataLayer || [];
   window.gtag = function gtag() {
     window.dataLayer.push(arguments); // gtag.js needs the arguments object, not an array
