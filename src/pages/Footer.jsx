@@ -1,7 +1,7 @@
 import { FaFacebookF, FaYoutube, FaLinkedinIn } from 'react-icons/fa';
 import { Mail, Phone } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import logo from '../assets/logo.png';
+import logo from '../assets/logo.webp';
 import { telHref } from '../config/site';
 
 export default function Footer() {
