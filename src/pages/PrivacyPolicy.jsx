@@ -40,6 +40,11 @@ const SECTIONS = [
           When you use &quot;Find your sales representative&quot;, the place you choose stays in your browser. We only receive it if
           you then message us.
         </p>
+        <p>
+          Our chat assistant is an AI. The messages you type in it are sent to Cloudflare, which runs the AI model that
+          writes the answer. We do not save them, and the chat is cleared when you close or reload the website. Please do
+          not type personal or financial details in the chat.
+        </p>
       </>
     ),
   },
@@ -84,7 +89,7 @@ const SECTIONS = [
         <ul>
           <li><strong>EmailJS</strong> delivers messages from our website forms to our email inbox. <A href="https://www.emailjs.com/legal/privacy-policy/">EmailJS privacy policy</A></li>
           <li><strong>Google</strong> provides our website statistics (Google Analytics), the map on our Contact page and email services. <A href="https://policies.google.com/privacy">Google privacy policy</A></li>
-          <li><strong>Cloudflare</strong> hosts and protects this website. <A href="https://www.cloudflare.com/privacypolicy/">Cloudflare privacy policy</A></li>
+          <li><strong>Cloudflare</strong> hosts and protects this website, and runs the AI model behind our chat assistant. <A href="https://www.cloudflare.com/privacypolicy/">Cloudflare privacy policy</A></li>
           <li><strong>Unsplash</strong> supplies a photo on our home page. <A href="https://unsplash.com/privacy">Unsplash privacy policy</A></li>
         </ul>
         <p>

@@ -1,6 +1,7 @@
 import './App.css'
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom'
 import { HelmetProvider } from './components/SEO'
+import ChatAssistant from './components/glz/ChatAssistant'
 import { PageScroll, usePageTransition } from './components/glz/usePageTransition'
 
 // Disable browser scroll restoration globally so PageScroll controls it
@@ -60,6 +61,7 @@ function Shell({ restore }) {
         <Route path="*" element={<NotFound />} />
       </Routes>
       <Footer />
+      <ChatAssistant />
     </>
   );
 }
