@@ -16,7 +16,7 @@ const SECTIONS = [
     title: 'Who we are',
     body: (
       <p>
-        This website, greenlandzone.com, is run by Greenland Zone PVT LTD (&quot;Greenland Zone&quot;, &quot;we&quot;, &quot;us&quot;), a supplier
+        This website, greenlandzone.com, is run by Green Land Zone PVT LTD (&quot;Greenland Zone&quot;, &quot;we&quot;, &quot;us&quot;), a supplier
         of dairy equipment and feed additives in Pakistan. This policy explains what information we collect when you
         use the website and what we do with it.
       </p>

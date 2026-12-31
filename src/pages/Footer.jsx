@@ -80,7 +80,7 @@ export default function Footer() {
         <div className="glz-footer__rule" />
 
         <div className="glz-footer__bottom">
-          <span>© {new Date().getFullYear()} Greenland Zone PVT LTD — All rights reserved</span>
+          <span>© {new Date().getFullYear()} Green Land Zone PVT LTD — All rights reserved</span>
           <Link to="/privacy">Privacy Policy</Link>
         </div>
       </div>
