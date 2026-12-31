@@ -6,6 +6,7 @@ import coccoshield from '../assets/web/bag-glz-coccoshield.webp';
 import gutshieldEnra from '../assets/web/bag-glz-gutshield-enra.webp';
 import gutshieldLinco from '../assets/web/bag-glz-gutshield-linco.webp';
 import tributyrin from '../assets/web/bag-glz-tributyrin.webp';
+import gutguard from '../assets/web/bag-gutguard-double.webp';
 import globafix from '../assets/web/globafix.webp';
 import ztox from '../assets/web/ztox.webp';
 
@@ -133,6 +134,30 @@ const products = [
     brochure: tributyrinPDF,
   },
   {
+    id: 7,
+    name: "GutGuard Double (GGD)",
+    category: "Gut Health",
+    tag: "Dual-action",
+    shortDesc: "Advanced Gut Health Support",
+    fullDesc: "GutGuard Double is a functional feed additive combining sodium humate and tributyrin to support intestinal health, digestive stability and nutrient utilization in poultry, livestock and aquaculture.",
+    details: [
+      { text: ["Its dual-action formulation combines the adsorption properties of sodium humate with the butyrate-releasing benefits of tributyrin, helping maintain intestinal barrier integrity, gut microbial balance and normal digestive function."] },
+      { title: "Composition", text: ["Sodium Humate + Tributyrin"] },
+    ],
+    featuresTitle: "Key Benefits",
+    features: [
+      "Supports intestinal health and gut barrier integrity",
+      "Promotes digestive stability and nutrient utilization",
+      "Supports normal stool consistency",
+      "Helps maintain a balanced intestinal environment",
+      "Supports overall digestive performance and production efficiency",
+    ],
+    usage: [
+      { title: "Applications", text: ["Poultry, swine, ruminants and aquaculture."] },
+    ],
+    image: gutguard,
+  },
+  {
     id: 5,
     name: "Globafix Plus",
     enquiryName: "Globafix Plus (Poultry)", // the dairy range has one too
@@ -196,7 +221,7 @@ export default function PoultryProducts() {
     <>
       <SEO
         title="Poultry - Feed Premixes and Additives"
-        description="Poultry feed premixes and additives from Greenland Zone: GLZ-CoccoShield, GLZ-Gutshield Enra, GLZ-Gutshield Linco, GLZ-Tributyrin, Globafix Plus and Z-TOX."
+        description="Poultry feed premixes and additives from Greenland Zone: GLZ-CoccoShield, GLZ-Gutshield Enra, GLZ-Gutshield Linco, GLZ-Tributyrin, GutGuard Double, Globafix Plus and Z-TOX."
         keywords="poultry feed additives, anticoccidial premix, gut health, toxin binder, tributyrin, enramycin, lincomycin, poultry Pakistan"
         url={siteUrl + '/products/poultry'}
       />
