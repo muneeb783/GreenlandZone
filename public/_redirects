@@ -20,6 +20,10 @@
 # COMMON WORDPRESS PATTERNS TO REDIRECT
 # ============================================
 
+# Google Search Console ownership file: serve it at its .html address without a
+# redirect. Keep this rule and the file, or Google stops recognising the owner.
+/googlec82719ef1d0029cd.html /googlec82719ef1d0029cd 200
+
 # Homepage variations
 /index.php / 301
 /home / 301
