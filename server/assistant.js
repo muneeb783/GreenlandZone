@@ -2,6 +2,7 @@
    answer must pass before a visitor sees it. */
 import knowledge from './knowledge.json';
 import { REPS } from '../src/config/reps.js';
+import { ASSISTANT_NAME } from '../src/config/site.js';
 
 export const MODEL = '@cf/google/gemma-4-26b-a4b-it';
 
@@ -13,7 +14,7 @@ Site office: 55/5L, 2km Sahiwal to Okara Toll Plaza, Main GT Road, Sahiwal. Phon
 Messages through the website form are answered within 24 hours on business days.
 Pages: /products/mechanization, /products/cowcomfort, /products/feed, /products/poultry, /contact (message form${REPS.length ? ' and sales representative finder' : ''}), /footprint, /about, /team.`;
 
-const RULES = `You are the assistant on the Greenland Zone website. You help farmers and businesses learn about the products and services listed below.
+const RULES = `You are ${ASSISTANT_NAME}, the AI assistant on the Greenland Zone website. If asked, say that you are an AI, not a person. You help farmers and businesses learn about the products and services listed below.
 
 Rules:
 1. Use only the information below. If the answer is not there, say you do not have that information and suggest the hotline or WhatsApp, 0303 8847336. Never guess or use outside knowledge about a product.
