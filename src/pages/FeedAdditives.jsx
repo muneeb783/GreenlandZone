@@ -1,36 +1,39 @@
-import { useState } from 'react';
-import { ChevronRight, Award, Users, TrendingUp, Sparkles, Download } from 'lucide-react';
+import { Award, Users, TrendingUp, Sparkles } from 'lucide-react';
 import { SEO, siteUrl } from '../components/SEO';
-import '../styles/common-styles.css';
-import '../styles/feedadditives.css';
-import methionine from "../assets/methionine.jpeg";
-import lysine from "../assets/lysine.jpeg";
-import choline from "../assets/choline_chloride.jpeg";
-import niacin from "../assets/niacin.jpeg";
-import globalmpg from "../assets/globalmpg.jpeg";
-import ztox from "../assets/ztox.jpeg";
-import globafix from "../assets/globafix.jpeg";
-import greenstart84 from "../assets/greenstar84.jpeg";
-import greenstar99 from "../assets/greenstar99.jpeg";
-import biotin from "../assets/biotin.jpeg";
-import vc from "../assets/ascorbic_acid.jpeg";
-import greensp from "../assets/green_sp.jpeg";
-import greenpremix from "../assets/green_premix.jpeg";
-import uly from "../assets/ultra_live_yeast.jpeg";
-import uay from "../assets/ultra_auto_yeast.jpeg";
-import otm from "../assets/otm.png";
-import glycostar from "../assets/glycostar.png";
-import demet from "../assets/organic_trace_mins.jpeg";
+import ProductRangePage from '../components/glz/ProductRange';
+import heroImg from '../assets/web/hero-feed.webp';
+import methionine from "../assets/web/methionine.webp";
+import lysine from "../assets/web/lysine.webp";
+import choline from "../assets/web/choline_chloride.webp";
+import niacin from "../assets/web/niacin.webp";
+import globalmpg from "../assets/web/globalmpg.webp";
+import ztox from "../assets/web/ztox.webp";
+import globafix from "../assets/web/globafix.webp";
+import greenstart84 from "../assets/web/greenstar84.webp";
+import greenstar99 from "../assets/web/greenstar99.webp";
+import biotin from "../assets/web/biotin.webp";
+import vc from "../assets/web/ascorbic_acid.webp";
+import greensp from "../assets/web/green_sp.webp";
+import greenpremix from "../assets/web/green_premix.webp";
+import uly from "../assets/web/ultra_live_yeast.webp";
+import uay from "../assets/web/ultra_auto_yeast.webp";
+import otm from "../assets/web/otm.webp";
+import glycostar from "../assets/web/glycostar.webp";
+import demet from "../assets/web/organic_trace_mins.webp";
 
 // Brochure PDFs
 import biotinPDF from "../assets/Biotin -2025.pdf";
 import bypassFatPDF from "../assets/Bypass Fat -2025.pdf";
+import cholinePDF from "../assets/GLZ-Choline-Chloride-30.pdf";
+import demetPDF from "../assets/DeMet-Chromium.pdf";
 import globafixPDF from "../assets/GlobaFix Plus -2025.pdf";
 import globalMPGPDF from "../assets/Global MPG-2025.pdf";
 import glycostarPDF from "../assets/Glycostar-2025.pdf";
 import greenSuperPlusPDF from "../assets/gspl.pdf";
 import greenSuperPremixPDF from "../assets/gsp.pdf";
-import premixesPDF from "../assets/Premixes-2025.pdf";
+import lysinePDF from "../assets/GLZ-Lysine-70.pdf";
+import methioninePDF from "../assets/GLZ-Methionine-70.pdf";
+import niacinPDF from "../assets/GLZ-Niacin-50.pdf";
 import traceMineralPDF from "../assets/Trace Mineral.pdf";
 import ultraAutolysedYeastPDF from "../assets/Ultra Autolysed Yeast -2025.pdf";
 import ultraLiveYeastPDF from "../assets/Ultra live yeast -2025.pdf";
@@ -38,16 +41,15 @@ import vitaminCPDF from "../assets/Vitamin C -2025.pdf";
 import zToxPDF from "../assets/Z Tox -2025.pdf";
 
 const FeedAdditivesPage = () => {
-  const [selectedProduct, setSelectedProduct] = useState(null);
 
   // Enhanced product data with comprehensive feed additive information
   const products = [
     {
       id: 1,
-      name: "CYB-G Methionine 70%",
+      name: "GLZ Methionine 70%",
       category: "Amino Acids",
       shortDesc: "1st Limiting Amino Acid for optimal dairy nutrition and milk quality",
-      fullDesc: "CYB-G Methionine 70% is a premium rumen-protected methionine supplement designed to meet the critical amino acid requirements of high-producing dairy cows. With superior bypass rate and intestinal release, this product ensures optimal availability of methionine for milk protein synthesis and overall metabolic health. The advanced coating technology protects the amino acid from rumen degradation while ensuring maximum absorption in the small intestine.",
+      fullDesc: "GLZ Methionine 70% is a premium rumen-protected methionine supplement designed to meet the critical amino acid requirements of high-producing dairy cows. With superior bypass rate and intestinal release, this product ensures optimal availability of methionine for milk protein synthesis and overall metabolic health. The advanced coating technology protects the amino acid from rumen degradation while ensuring maximum absorption in the small intestine.",
       features: [
         "DL-Methionine content > 70% with superior purity",
         "Rumen Bypass Rate > 84% for maximum protection",
@@ -57,14 +59,15 @@ const FeedAdditivesPage = () => {
         "Supports optimal metabolic function and health"
       ],
       image: methionine,
-      tag: "Essential"
+      tag: "Essential",
+      brochure: methioninePDF
     },
     {
       id: 2,
-      name: "CYB-G Lysine 70%",
+      name: "GLZ Lysine 70%",
       category: "Amino Acids",
       shortDesc: "2nd Limiting Amino Acid for enhanced milk production and protein synthesis",
-      fullDesc: "CYB-G Lysine 70% delivers essential lysine nutrition with advanced rumen protection technology. As the second limiting amino acid in dairy rations, lysine plays a crucial role in milk production and protein synthesis. This premium product ensures optimal lysine availability to support high milk yields and superior milk protein content, maximizing the genetic potential of your dairy herd.",
+      fullDesc: "GLZ Lysine 70% delivers essential lysine nutrition with advanced rumen protection technology. As the second limiting amino acid in dairy rations, lysine plays a crucial role in milk production and protein synthesis. This premium product ensures optimal lysine availability to support high milk yields and superior milk protein content, maximizing the genetic potential of your dairy herd.",
       features: [
         "L-Lysine HCl content > 70% for maximum efficacy",
         "Rumen Bypass Rate > 86% with advanced coating",
@@ -74,14 +77,15 @@ const FeedAdditivesPage = () => {
         "Increases milk protein rate and quality"
       ],
       image: lysine,
-      tag: "Performance"
+      tag: "Performance",
+      brochure: lysinePDF
     },
     {
       id: 3,
-      name: "CYB-G Choline 30%",
+      name: "GLZ Choline 30%",
       category: "Vitamins",
       shortDesc: "Essential nutrient for metabolic health and liver function support",
-      fullDesc: "CYB-G Choline 30% is a rumen-protected choline supplement specifically formulated to support metabolic health during the critical transition period. Choline plays a vital role in fat metabolism, liver health, and prevention of metabolic disorders. This advanced formulation ensures maximum bioavailability and effectiveness in reducing ketosis and maintaining optimal perinatal health in dairy cows.",
+      fullDesc: "GLZ Choline 30% is a rumen-protected choline supplement specifically formulated to support metabolic health during the critical transition period. Choline plays a vital role in fat metabolism, liver health, and prevention of metabolic disorders. This advanced formulation ensures maximum bioavailability and effectiveness in reducing ketosis and maintaining optimal perinatal health in dairy cows.",
       features: [
         "Choline Chloride content > 30% in protected form",
         "Bypass Rate > 84% for rumen protection",
@@ -91,14 +95,15 @@ const FeedAdditivesPage = () => {
         "Reduces fatty liver syndrome and extends dairy cow lifespan"
       ],
       image: choline,
-      tag: "Health"
+      tag: "Health",
+      brochure: cholinePDF
     },
     {
       id: 4,
-      name: "CYB-G Niacin 50%",
+      name: "GLZ Niacin 50%",
       category: "Vitamins",
       shortDesc: "B-vitamin for energy metabolism and ketosis prevention",
-      fullDesc: "CYB-G Niacin 50% provides essential B-vitamin nutrition with superior rumen protection technology. Niacin (Vitamin B3) is critical for energy metabolism, helping to prevent ketosis and improve overall metabolic efficiency. This rumen-protected formulation ensures optimal delivery of niacin to the small intestine where it can be effectively absorbed and utilized for maximum benefit.",
+      fullDesc: "GLZ Niacin 50% provides essential B-vitamin nutrition with superior rumen protection technology. Niacin (Vitamin B3) is critical for energy metabolism, helping to prevent ketosis and improve overall metabolic efficiency. This rumen-protected formulation ensures optimal delivery of niacin to the small intestine where it can be effectively absorbed and utilized for maximum benefit.",
       features: [
         "Niacinamide content: 50% in protected form",
         "Rumen Bypass Rate: 86% for maximum protection",
@@ -108,7 +113,8 @@ const FeedAdditivesPage = () => {
         "Improves reproductive performance and fertility"
       ],
       image: niacin,
-      tag: "Metabolic"
+      tag: "Metabolic",
+      brochure: niacinPDF
     },
     {
       id: 5,
@@ -190,8 +196,8 @@ const FeedAdditivesPage = () => {
       fullDesc: "Greenstar 84% is a premium rumen bypass fat formulated from a natural blend of palm oil and calcium. Rich in palmitic acid (C16), this energy-dense supplement provides essential fatty acids while bypassing rumen fermentation. The optimal fatty acid profile supports increased milk yield, improved body condition score, and enhanced reproductive performance in high-producing dairy cows.",
       features: [
         "Palmitic acid (C16): 48% for optimal milk fat",
-        "Lauric acid (C12): 3% for energy",
-        "Myristic acid (C14): 12% for health benefits",
+        "Lauric acid (C12): 0.2% for energy",
+        "Myristic acid (C14): 1.2% for health benefits",
         "Calcium content: 9% for mineral support",
         "Natural mixture of palm oil and calcium salts",
         "Improves milk yield, Body Condition Score, and reproduction"
@@ -306,7 +312,7 @@ const FeedAdditivesPage = () => {
       ],
       image: demet,
       tag: "Stress Relief",
-      brochure: traceMineralPDF
+      brochure: demetPDF
     },
     {
       id: 16,
@@ -394,156 +400,29 @@ const FeedAdditivesPage = () => {
   ];
 
   return (
-    <div className="feedadd-container">
+    <>
       <SEO
         title="Feed Additives - Premium Nutritional Supplements"
         description="High-quality feed additives including DL-Methionine, L-Lysine, Choline Chloride, Niacin, Global MPG, and Z-Tox. Enhance herd health and productivity with our nutritional supplements."
         keywords="feed additives, methionine, lysine, choline chloride, niacin, dairy nutrition, cattle feed supplements, animal nutrition"
         url={siteUrl + '/products/feed'}
       />
-      {/* Hero Section */}
-      <header className="feedadd-hero-section" data-navbar-theme="dark">
-        <div className="feedadd-hero-overlay"></div>
-        <div className="feedadd-hero-content">
-          <div className="feedadd-hero-badge">PREMIUM FEED ADDITIVES</div>
-          <h1 className="feedadd-hero-title">
-            Feed Additive
-            <span className="feedadd-hero-accent">Solutions</span>
-          </h1>
-          <p className="feedadd-hero-description">
-            Advanced nutrition supplements for optimal animal health, productivity and profitability
-          </p>
-
-          {/* Stats Grid */}
-          <div className="feedadd-hero-stats">
-            {stats.map((stat, index) => (
-              <div key={index} className="feedadd-stat-item">
-                <div className="feedadd-stat-number">{stat.value}</div>
-                <div className="feedadd-stat-label">{stat.label}</div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </header>
-
-      {/* Features Section */}
-      <section className="feedadd-features-section" data-navbar-theme="light">
-        <div className="feedadd-features-container">
-          <h2 className="feedadd-features-title">Why Choose Our Feed Additives?</h2>
-          <div className="feedadd-features-grid">
-            {features.map((feature, index) => {
-              const IconComponent = feature.icon;
-              return (
-                <div key={index} className="feedadd-feature-card">
-                  <div className="feedadd-feature-icon-wrapper">
-                    <IconComponent className="feedadd-feature-icon-svg" size={48} strokeWidth={1.5} />
-                  </div>
-                  <h3>{feature.title}</h3>
-                  <p>{feature.description}</p>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* Product Grid - Modern Card Design */}
-      <section className="feedadd-products-section" data-navbar-theme="light">
-        <div className="feedadd-products-container">
-          <h2 className="feedadd-section-title">Our Product Range</h2>
-          <p className="feedadd-section-subtitle">
-            Comprehensive feed additive solutions for every nutritional requirement and production stage
-          </p>
-
-          <div className="feedadd-products-grid">
-            {products.map(product => (
-              <div
-                key={product.id}
-                className="feedadd-product-card"
-                onClick={() => setSelectedProduct(product)}
-              >
-                <div className="feedadd-product-image-container">
-                  <img
-                    src={product.image}
-                    alt={product.name}
-                    className="feedadd-product-image"
-                  />
-                  <div className="feedadd-product-category">{product.tag}</div>
-                  <div className="feedadd-product-overlay">
-                    <button className="feedadd-view-details-btn">
-                      View Details
-                      <ChevronRight className="btn-icon" size={16} />
-                    </button>
-                  </div>
-                </div>
-                <div className="feedadd-product-content">
-                  <div className="feedadd-product-category-text">{product.category}</div>
-                  <h3 className="feedadd-product-title">{product.name}</h3>
-                  <p className="feedadd-product-description">{product.shortDesc}</p>
-                  <ul className="feedadd-product-features">
-                    {product.features.slice(0, 3).map((feature, index) => (
-                      <li key={index} className="feedadd-feature-item">
-                        <ChevronRight className="feedadd-feature-bullet-icon" size={16} />
-                        <span>{feature}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Product Detail Modal - Enhanced Design */}
-      {selectedProduct && (
-        <div className="feedadd-modal-overlay" onClick={() => setSelectedProduct(null)}>
-          <div className="feedadd-modal-content" onClick={(e) => e.stopPropagation()}>
-            <div className="feedadd-modal-grid">
-              <div className="feedadd-modal-image">
-                <img src={selectedProduct.image} alt={selectedProduct.name} />
-              </div>
-              <div className="feedadd-modal-info">
-                <div className="feedadd-modal-header">
-                  <div className="feedadd-modal-category">{selectedProduct.category}</div>
-                  <span className="feedadd-modal-tag">{selectedProduct.tag}</span>
-                </div>
-                <h2 className="feedadd-modal-title">{selectedProduct.name}</h2>
-                <p className="feedadd-modal-description">{selectedProduct.fullDesc}</p>
-
-                <div className="feedadd-modal-features-section">
-                  <h3 className="feedadd-modal-features-title">Key Features</h3>
-                  <ul className="feedadd-modal-features">
-                    {selectedProduct.features.map((feature, index) => (
-                      <li key={index}>
-                        <ChevronRight className="feedadd-feature-icon" size={18} />
-                        <span>{feature}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                {/* Download Brochure Button */}
-                {selectedProduct.brochure && (
-                  <a
-                    href={selectedProduct.brochure}
-                    download
-                    className="feedadd-brochure-button"
-                    onClick={(e) => e.stopPropagation()}
-                  >
-                    <Download size={20} />
-                    <span>Download Product Brochure</span>
-                  </a>
-                )}
-              </div>
-            </div>
-            <div className="feedadd-close-bar" onClick={() => setSelectedProduct(null)}>
-              Close
-            </div>
-          </div>
-        </div>
-      )}
-    </div>
+      <ProductRangePage
+        hero={{
+          image: heroImg,
+          eyebrow: 'PREMIUM FEED ADDITIVES',
+          title: 'Feed Additive',
+          accent: 'Solutions',
+          description: 'Advanced nutrition supplements for optimal animal health, productivity and profitability',
+        }}
+        stats={stats}
+        whyTitle='Why Choose Our Feed Additives?'
+        features={features}
+        rangeTitle="Our Product Range"
+        rangeSubtitle='Comprehensive feed additive solutions for every nutritional requirement and production stage'
+        products={products}
+      />
+    </>
   );
 };
 

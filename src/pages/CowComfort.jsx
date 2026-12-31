@@ -1,34 +1,31 @@
-import { useState } from 'react';
-import { ChevronRight, Award, Users, TrendingUp, Sparkles } from 'lucide-react';
+import { Award, Users, TrendingUp, Sparkles } from 'lucide-react';
 import { SEO, siteUrl } from '../components/SEO';
-import '../styles/common-styles.css';
-import '../styles/dairy-page-layout.css';
+import ProductRangePage from '../components/glz/ProductRange';
+import heroImg from '../assets/web/hero3.webp';
 // Dairy Parts images
-import feeder from '../assets/feeder.JPG';
-import brush from '../assets/cleaning_brush.JPG';
-import collector from '../assets/Collector.JPG';
-import fanImage from '../assets/fan.JPG';
-import ePulsator from '../assets/ePulsator.JPG';
-import nPulsator from '../assets/nPulsator.JPG';
-import tubing from '../assets/tubing.JPG';
-import zTag from '../assets/zTag.JPG';
+import feeder from '../assets/web/feeder.webp';
+import brush from '../assets/web/cleaning_brush.webp';
+import collector from '../assets/web/Collector.webp';
+import fanImage from '../assets/web/fan.webp';
+import ePulsator from '../assets/web/ePulsator.webp';
+import nPulsator from '../assets/web/nPulsator.webp';
+import tubing from '../assets/web/tubing.webp';
+import zTag from '../assets/web/zTag.webp';
 // Milk Hygiene images
-import acid from "../assets/acid.png";
-import alkali from "../assets/alkali.png";
+import acid from "../assets/web/acid.webp";
+import alkali from "../assets/web/alkali.webp";
 // Teat Health images
-import iodip from "../assets/iodip.png";
-import herbafilm from "../assets/herbafilm.png";
-import iofilm from "../assets/iofilm.png";
-import iobar from "../assets/iobar.png";
+import iodip from "../assets/web/iodip.webp";
+import herbafilm from "../assets/web/herbafilm.webp";
+import iofilm from "../assets/web/iofilm.webp";
+import iobar from "../assets/web/iobar.webp";
 // Cow Monitoring images
-import s1 from "../assets/s1.jpeg";
-import s2 from "../assets/s2.jpeg";
-import s3 from "../assets/s3.jpeg";
-import rfid from "../assets/rfid.jpeg";
-import rfid2 from "../assets/rfid2.jpeg";
+import s2 from "../assets/web/s2.webp";
+import s3 from "../assets/web/s3.webp";
+import rfid from "../assets/web/rfid.webp";
+import rfid2 from "../assets/web/rfid2.webp";
 
 const CowComfort = () => {
-  const [selectedProduct, setSelectedProduct] = useState(null);
 
   const products = [
     // From Dairy Parts & Accessories (10 products)
@@ -47,6 +44,7 @@ const CowComfort = () => {
         "Low maintenance design"
       ],
       image: fanImage,
+      fit: 'backdrop',
       tag: "Climate"
     },
     {
@@ -64,6 +62,7 @@ const CowComfort = () => {
         "UV-resistant for outdoor use"
       ],
       image: feeder,
+      fit: 'backdrop',
       tag: "Essential"
     },
     {
@@ -81,6 +80,7 @@ const CowComfort = () => {
         "Easy to sanitize and store"
       ],
       image: brush,
+      fit: 'backdrop',
       tag: "Hygiene"
     },
     {
@@ -98,6 +98,7 @@ const CowComfort = () => {
         "Compatible with standard milking systems"
       ],
       image: collector,
+      fit: 'backdrop',
       tag: "Precision"
     },
     {
@@ -115,6 +116,7 @@ const CowComfort = () => {
         "Energy-efficient operation"
       ],
       image: ePulsator,
+      fit: 'cover',
       tag: "Technology"
     },
     {
@@ -132,6 +134,7 @@ const CowComfort = () => {
         "No electrical components to fail"
       ],
       image: nPulsator,
+      fit: 'cover',
       tag: "Reliable"
     },
     {
@@ -149,6 +152,7 @@ const CowComfort = () => {
         "Smooth interior prevents bacterial buildup"
       ],
       image: tubing,
+      fit: 'cover',
       tag: "Quality"
     },
     {
@@ -166,6 +170,7 @@ const CowComfort = () => {
         "Available in multiple colors for categorization"
       ],
       image: zTag,
+      fit: 'cover',
       tag: "Management"
     },
     {
@@ -309,10 +314,10 @@ const CowComfort = () => {
     // From SenseTime Cow Monitoring (4 products)
     {
       id: 17,
-      name: "Cow Monitoring System (cSenseTM Flex Neck Tag)",
+      name: "Cow Monitoring System (cSense™ Flex Neck Tag)",
       category: "Monitoring",
       shortDesc: "Advanced neck-mounted monitoring system for comprehensive cow health tracking",
-      fullDesc: "The cSenseTM Flex neck tag is based on the proven SCR neck tag technology already in use on thousands of farms worldwide. This advanced system delivers precise monitoring of heat detection, health status, and rumination patterns. The comfortable, durable design ensures accurate data collection while maintaining cow comfort throughout lactation.",
+      fullDesc: "The cSense™ Flex neck tag is based on the proven SCR neck tag technology already in use on thousands of farms worldwide. This advanced system delivers precise monitoring of heat detection, health status, and rumination patterns. The comfortable, durable design ensures accurate data collection while maintaining cow comfort throughout lactation.",
       features: [
         "Best-in-class heat detection accuracy (95%+)",
         "Real-time health monitoring and alerts",
@@ -322,14 +327,15 @@ const CowComfort = () => {
         "Long battery life with easy replacement"
       ],
       image: s2,
+      fit: 'backdrop',
       tag: "Neck Tag"
     },
     {
       id: 18,
-      name: "RFID Z-Tag (eSenseTM Flex Ear Tag)",
+      name: "RFID Z-Tag (eSense™ Flex Ear Tag)",
       category: "Ear Tag",
       shortDesc: "The most advanced ear tag monitoring system available on the market",
-      fullDesc: "The eSenseTM Flex ear tag represents the newest breakthrough in cow monitoring technology. As the most advanced ear tag on the market, it provides comprehensive health insights, heat detection, and activity monitoring in a compact, lightweight design. Perfect for farmers who prefer ear tag systems or mixed-use operations.",
+      fullDesc: "The eSense™ Flex ear tag represents the newest breakthrough in cow monitoring technology. As the most advanced ear tag on the market, it provides comprehensive health insights, heat detection, and activity monitoring in a compact, lightweight design. Perfect for farmers who prefer ear tag systems or mixed-use operations.",
       features: [
         "Most advanced ear tag technology available",
         "Superior heat detection capability",
@@ -343,10 +349,10 @@ const CowComfort = () => {
     },
     {
       id: 19,
-      name: "RFID Tag (eSenseTM Flex - Alternative)",
+      name: "RFID Tag (eSense™ Flex - Alternative)",
       category: "Ear Tag",
       shortDesc: "The most advanced ear tag monitoring system available on the market",
-      fullDesc: "The eSenseTM Flex ear tag represents the newest breakthrough in cow monitoring technology. As the most advanced ear tag on the market, it provides comprehensive health insights, heat detection, and activity monitoring in a compact, lightweight design. Perfect for farmers who prefer ear tag systems or mixed-use operations.",
+      fullDesc: "The eSense™ Flex ear tag represents the newest breakthrough in cow monitoring technology. As the most advanced ear tag on the market, it provides comprehensive health insights, heat detection, and activity monitoring in a compact, lightweight design. Perfect for farmers who prefer ear tag systems or mixed-use operations.",
       features: [
         "Most advanced ear tag technology available",
         "Superior heat detection capability",
@@ -407,143 +413,29 @@ const CowComfort = () => {
   ];
 
   return (
-    <div className="dairy-container">
+    <>
       <SEO
         title="Cow Comfort & Udder Health - Complete Care Solutions"
         description="Comprehensive cow comfort and udder health solutions including dairy parts, hygiene products, teat health care, and smart cow monitoring systems. Complete range of products for optimal animal welfare and milk quality."
         keywords="cow comfort, udder health, dairy parts, milk hygiene, teat health, cow monitoring, dairy accessories, milking equipment, farm hygiene, animal welfare"
         url={siteUrl + '/products/cowcomfort'}
       />
-      {/* Hero Section */}
-      <header className="dairy-hero-section" data-navbar-theme="dark">
-        <div className="dairy-hero-overlay"></div>
-        <div className="dairy-hero-content">
-          <div className="dairy-hero-badge">COMPLETE COW CARE SOLUTIONS</div>
-          <h1 className="dairy-hero-title">
-            Cow Comfort &
-            <span className="dairy-hero-accent">Udder Health</span>
-          </h1>
-          <p className="dairy-hero-description">
-            Complete range of dairy parts, hygiene solutions, teat health products, and smart monitoring systems
-          </p>
-
-          {/* Stats Grid */}
-          <div className="dairy-hero-stats">
-            {stats.map((stat, index) => (
-              <div key={index} className="dairy-stat-item">
-                <div className="dairy-stat-number">{stat.value}</div>
-                <div className="dairy-stat-label">{stat.label}</div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </header>
-
-      {/* Features Section */}
-      <section className="dairy-features-section" data-navbar-theme="light">
-        <div className="dairy-features-container">
-          <h2 className="dairy-features-title">Why Choose Our Cow Comfort Solutions?</h2>
-          <div className="dairy-features-grid">
-            {features.map((feature, index) => {
-              const IconComponent = feature.icon;
-              return (
-                <div key={index} className="dairy-feature-card">
-                  <div className="dairy-feature-icon-wrapper">
-                    <IconComponent className="dairy-feature-icon-svg" size={48} strokeWidth={1.5} />
-                  </div>
-                  <h3>{feature.title}</h3>
-                  <p>{feature.description}</p>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* Product Grid - Modern Card Design */}
-      <section className="dairy-products-section" data-navbar-theme="light">
-        <div className="dairy-products-container">
-          <h2 className="dairy-section-title">Our Product Range</h2>
-          <p className="dairy-section-subtitle">
-            Complete solutions for cow comfort, udder health, hygiene, and monitoring
-          </p>
-
-          <div className="dairy-products-grid">
-            {products.map(product => (
-              <div
-                key={product.id}
-                className="dairy-product-card"
-                onClick={() => setSelectedProduct(product)}
-              >
-                <div className="dairy-product-image-container">
-                  <img
-                    src={product.image}
-                    alt={product.name}
-                    className="dairy-product-image"
-                  />
-                  <div className="dairy-product-category">{product.tag}</div>
-                  <div className="dairy-product-overlay">
-                    <button className="dairy-view-details-btn">
-                      View Details
-                      <ChevronRight className="btn-icon" size={16} />
-                    </button>
-                  </div>
-                </div>
-                <div className="dairy-product-content">
-                  <div className="dairy-product-category-text">{product.category}</div>
-                  <h3 className="dairy-product-title">{product.name}</h3>
-                  <p className="dairy-product-description">{product.shortDesc}</p>
-                  <ul className="dairy-product-features">
-                    {product.features.slice(0, 3).map((feature, index) => (
-                      <li key={index} className="dairy-feature-item">
-                        <ChevronRight className="dairy-feature-bullet-icon" size={16} />
-                        <span>{feature}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Product Detail Modal - Enhanced Design */}
-      {selectedProduct && (
-        <div className="dairy-modal-overlay" onClick={() => setSelectedProduct(null)}>
-          <div className="dairy-modal-content" onClick={(e) => e.stopPropagation()}>
-            <div className="dairy-modal-grid">
-              <div className="dairy-modal-image">
-                <img src={selectedProduct.image} alt={selectedProduct.name} />
-              </div>
-              <div className="dairy-modal-info">
-                <div className="dairy-modal-header">
-                  <div className="dairy-modal-category">{selectedProduct.category}</div>
-                  <span className="dairy-modal-tag">{selectedProduct.tag}</span>
-                </div>
-                <h2 className="dairy-modal-title">{selectedProduct.name}</h2>
-                <p className="dairy-modal-description">{selectedProduct.fullDesc}</p>
-
-                <div className="dairy-modal-features-section">
-                  <h3 className="dairy-modal-features-title">Key Features</h3>
-                  <ul className="dairy-modal-features">
-                    {selectedProduct.features.map((feature, index) => (
-                      <li key={index}>
-                        <ChevronRight className="dairy-feature-icon" size={18} />
-                        <span>{feature}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-            </div>
-            <div className="dairy-close-bar" onClick={() => setSelectedProduct(null)}>
-              Close
-            </div>
-          </div>
-        </div>
-      )}
-    </div>
+      <ProductRangePage
+        hero={{
+          image: heroImg,
+          eyebrow: 'COMPLETE COW CARE SOLUTIONS',
+          title: 'Cow Comfort &',
+          accent: 'Udder Health',
+          description: 'Complete range of dairy parts, hygiene solutions, teat health products, and smart monitoring systems',
+        }}
+        stats={stats}
+        whyTitle='Why Choose Our Cow Comfort Solutions?'
+        features={features}
+        rangeTitle="Our Product Range"
+        rangeSubtitle='Complete solutions for cow comfort, udder health, hygiene, and monitoring'
+        products={products}
+      />
+    </>
   );
 };
 

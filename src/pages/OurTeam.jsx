@@ -1,25 +1,27 @@
-import { useState } from 'react';
-import { X, MapPin, Calendar } from 'lucide-react';
+import { useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
+import { X, MapPin, Calendar, Plus, ArrowLeft, ArrowRight, ImageOff } from 'lucide-react';
 import { SEO, siteUrl } from '../components/SEO';
-import '../styles/ourteam.css';
-import pic1 from "../assets/pic1.png";
-import pic2 from "../assets/pic2.png";
-import pic3 from "../assets/pic3.png";
-import pic4 from "../assets/pic4.png";
-import pic5 from "../assets/pic5.png";
-import pic6 from "../assets/pic6.png";
-import pic7 from "../assets/pic7.png";
-import pic8 from "../assets/pic8.png";
-import pic9 from "../assets/pic9.png";
-import pic10 from "../assets/gc2.png";
-import pic11 from "../assets/gc1.png";
-import dairyExpo1 from "../assets/dairy-expo-2026-team-celebration.jpeg";
-import dairyExpo2 from "../assets/dairy-expo-2026-glz-booth.jpeg";
-import dairyExpo3 from "../assets/dairy-expo-2026-industry-leaders.jpeg";
-import dairyExpo4 from "../assets/dairy-expo-2026-grand-entrance.jpeg";
+import { PageHero, SectionHeader } from '../components/glz/ui';
+import { useDialog } from '../components/glz/useDialog';
+import pic1 from "../assets/web/pic1.webp";
+import pic2 from "../assets/web/pic2.webp";
+import pic3 from "../assets/web/pic3.webp";
+import pic4 from "../assets/web/pic4.webp";
+import pic5 from "../assets/web/pic5.webp";
+import pic6 from "../assets/web/pic6.webp";
+import pic7 from "../assets/web/pic7.webp";
+import pic8 from "../assets/web/pic8.webp";
+import pic9 from "../assets/web/pic9.webp";
+import pic10 from "../assets/web/gc2.webp";
+import pic11 from "../assets/web/gc1.webp";
+import dairyExpo1 from "../assets/web/dairy-expo-2026-team-celebration.webp";
+import dairyExpo2 from "../assets/web/dairy-expo-2026-glz-booth.webp";
+import dairyExpo3 from "../assets/web/dairy-expo-2026-industry-leaders.webp";
+import dairyExpo4 from "../assets/web/dairy-expo-2026-grand-entrance.webp";
 
 const OurTeam = () => {
-  const [selectedImage, setSelectedImage] = useState(null);
+  const [selectedIndex, setSelectedIndex] = useState(null);
 
   // Gallery items with images, location, description, and date
   const galleryItems = [
@@ -145,8 +147,21 @@ const OurTeam = () => {
     }
   ];
 
+  const dialogRef = useRef(null);
+  const close = () => setSelectedIndex(null);
+  const step = (dir) =>
+    setSelectedIndex((i) => (i === null ? i : (i + dir + galleryItems.length) % galleryItems.length));
+  useDialog(selectedIndex !== null, close, {
+    ref: dialogRef,
+    onKey: (e) => {
+      if (e.key === 'ArrowRight') step(1);
+      if (e.key === 'ArrowLeft') step(-1);
+    },
+  });
+  const selected = selectedIndex === null ? null : galleryItems[selectedIndex];
+
   return (
-    <div className="ourteam-container">
+    <div className="glz-page">
       <SEO
         title="Our Team - Field Operations & Projects"
         description="See Greenland Zone in action across Pakistan. Our team delivers and installs dairy farming solutions at farms nationwide. View our project gallery and field operations."
@@ -154,118 +169,103 @@ const OurTeam = () => {
         url={siteUrl + '/team'}
       />
 
-      {/* Hero Section */}
-      <section className="ourteam-hero" data-navbar-theme="dark">
-        <div className="ourteam-hero-overlay"></div>
-        <div className="ourteam-hero-content">
-          <div className="ourteam-hero-badge">OUR PRESENCE</div>
-          <h1 className="ourteam-hero-title">
-            Our Team in
-            <span className="ourteam-hero-accent">Action</span>
-          </h1>
-          <p className="ourteam-hero-description">
-            From installation to training, our dedicated team brings excellence to dairy farms across Pakistan
-          </p>
-          <div className="ourteam-hero-stats">
-            <div className="ourteam-stat-item">
-              <div className="ourteam-stat-number">500+</div>
-              <div className="ourteam-stat-label">Projects Completed</div>
-            </div>
-            <div className="ourteam-stat-divider"></div>
-            <div className="ourteam-stat-item">
-              <div className="ourteam-stat-number">25+</div>
-              <div className="ourteam-stat-label">Districts Covered</div>
-            </div>
-            <div className="ourteam-stat-divider"></div>
-            <div className="ourteam-stat-item">
-              <div className="ourteam-stat-number">9</div>
-              <div className="ourteam-stat-label">Years Experience</div>
-            </div>
-          </div>
-        </div>
-      </section>
+      <PageHero
+        image={dairyExpo2}
+        eyebrow="OUR PRESENCE"
+        title="Our Team in"
+        accent="Action"
+        description="From installation to training, our dedicated team brings excellence to dairy farms across Pakistan"
+        stats={[
+          { value: '500+', label: 'Projects Completed' },
+          { value: '25+', label: 'Districts Covered' },
+          { value: '2016', label: 'Established' },
+        ]}
+      />
 
-      {/* Introduction Section */}
-      <section className="ourteam-intro-section" data-navbar-theme="light">
-        <div className="ourteam-intro-container">
-          <h2 className="ourteam-section-title">Excellence in Every Installation</h2>
-          <p className="ourteam-section-description">
-            Our skilled team of technicians, engineers, and consultants work tirelessly across Pakistan
-            to deliver world-class dairy farming solutions. From the initial consultation to final installation
-            and ongoing support, we ensure every project meets the highest standards of quality and efficiency.
-          </p>
-        </div>
-      </section>
-
-      {/* Gallery Section */}
-      <section className="ourteam-gallery-section" data-navbar-theme="light">
-        <div className="ourteam-gallery-container">
-          <div className="ourteam-gallery-grid">
-            {galleryItems.map((item) => (
-              <div
+      <section className="glz-section" data-navbar-theme="light">
+        <div className="glz-container">
+          <SectionHeader
+            title="Excellence in Every Installation"
+            subtitle="Our skilled team of technicians, engineers, and consultants work tirelessly across Pakistan to deliver world-class dairy farming solutions. From the initial consultation to final installation and ongoing support, we ensure every project meets the highest standards of quality and efficiency."
+          />
+          <div className="glz-gallery">
+            {galleryItems.map((item, index) => (
+              <button
                 key={item.id}
-                className="ourteam-gallery-card"
-                onClick={() => setSelectedImage(item)}
+                type="button"
+                className="glz-tile"
+                aria-haspopup="dialog"
+                onClick={() => setSelectedIndex(index)}
               >
-                <div className="ourteam-gallery-image-wrapper">
-                  <img
-                    src={item.image}
-                    alt={item.title}
-                    className="ourteam-gallery-image"
-                  />
-                  <div className="ourteam-gallery-overlay">
-                    <div className="ourteam-gallery-overlay-content">
-                      <h3 className="ourteam-gallery-title">{item.title}</h3>
-                      <div className="ourteam-gallery-meta">
-                        <span className="ourteam-gallery-location">
-                          <MapPin size={14} />
-                          {item.location}
-                        </span>
-                        <span className="ourteam-gallery-date">
-                          <Calendar size={14} />
-                          {item.date}
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
+                <GalleryImage src={item.image} alt={item.title} />
+                <span className="glz-tile__view" aria-hidden="true">View <Plus size={14} /></span>
+                <span className="glz-tile__caption">
+                  <span className="glz-tile__title">{item.title}</span>
+                  <span className="glz-tile__meta">
+                    <span><MapPin size={14} />{item.location}</span>
+                    <span><Calendar size={14} />{item.date}</span>
+                  </span>
+                </span>
+              </button>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Modal */}
-      {selectedImage && (
-        <div className="ourteam-modal-overlay" onClick={() => setSelectedImage(null)}>
-          <div className="ourteam-modal-content" onClick={(e) => e.stopPropagation()}>
-            <button className="ourteam-modal-close" onClick={() => setSelectedImage(null)}>
-              <X size={24} />
-            </button>
-            <div className="ourteam-modal-grid">
-              <div className="ourteam-modal-image-section">
-                <img src={selectedImage.image} alt={selectedImage.title} />
+      {selected && createPortal(
+        <div className="glz-modal-root" onClick={close}>
+          <div
+            ref={dialogRef}
+            className="glz-modal glz-lightbox"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="glz-gallery-title"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <GalleryImage key={selected.id} src={selected.image} alt={selected.title} className="glz-lightbox__img" />
+            <div className="glz-lightbox__info">
+              <div className="glz-lightbox__top">
+                <span className="glz-label" style={{ color: 'var(--glz-ink-500)' }}>
+                  {selectedIndex + 1} / {galleryItems.length}
+                </span>
+                <button type="button" data-autofocus className="glz-modal__close" onClick={close} aria-label="Close">
+                  <X size={20} />
+                </button>
               </div>
-              <div className="ourteam-modal-info-section">
-                <h2 className="ourteam-modal-title">{selectedImage.title}</h2>
-                <div className="ourteam-modal-meta">
-                  <div className="ourteam-modal-meta-item">
-                    <MapPin size={18} />
-                    <span>{selectedImage.location}</span>
-                  </div>
-                  <div className="ourteam-modal-meta-item">
-                    <Calendar size={18} />
-                    <span>{selectedImage.date}</span>
-                  </div>
-                </div>
-                <p className="ourteam-modal-description">{selectedImage.description}</p>
+              <h2 id="glz-gallery-title" className="glz-h3">{selected.title}</h2>
+              <div className="glz-lightbox__meta">
+                <span><MapPin size={18} />{selected.location}</span>
+                <span><Calendar size={18} />{selected.date}</span>
+              </div>
+              <p className="glz-body">{selected.description}</p>
+              <div className="glz-lightbox__nav">
+                <button type="button" className="glz-round-btn" onClick={() => step(-1)} aria-label="Previous">
+                  <ArrowLeft size={20} />
+                </button>
+                <button type="button" className="glz-round-btn" onClick={() => step(1)} aria-label="Next">
+                  <ArrowRight size={20} />
+                </button>
               </div>
             </div>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
     </div>
   );
 };
+
+// Shows a neutral placeholder if a photo fails to load.
+function GalleryImage({ src, alt, className }) {
+  const [failed, setFailed] = useState(false);
+  if (failed) {
+    return (
+      <span className={`glz-img-fallback${className ? ` ${className}` : ''}`} role="img" aria-label={alt}>
+        <ImageOff size={32} />
+      </span>
+    );
+  }
+  return <img src={src} alt={alt} className={className} loading="lazy" onError={() => setFailed(true)} />;
+}
 
 export default OurTeam;

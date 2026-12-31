@@ -1,9 +1,9 @@
 import './App.css'
-import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom'
-import { useEffect } from 'react'
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom'
 import { HelmetProvider } from './components/SEO'
+import { PageScroll, usePageTransition } from './components/glz/usePageTransition'
 
-// Disable browser scroll restoration globally so ScrollToTop controls it
+// Disable browser scroll restoration globally so PageScroll controls it
 if ('scrollRestoration' in window.history) {
   window.history.scrollRestoration = 'manual';
 }
@@ -15,58 +15,67 @@ import ContactUS from './pages/ContactUs'
 import ProductsLanding from './pages/ProductsLanding'
 import Mechanization from './pages/Mechanization'
 import CowComfort from './pages/CowComfort'
-import DairySols from './pages/DairyFarmingSol'
-import DairyParts from './pages/DairyParts'
-import Forage from './pages/ForageSol'
-import Milking from './pages/Milking'
-import Hygiene from './pages/MilkHygiene'
-import Teat from './pages/TeatHealthSol'
-import Monitoring from './pages/CowMonitSol'
 import Feed from "./pages/FeedAdditives"
+import PoultryProducts from './pages/PoultryProducts'
 import OurTeam from './pages/OurTeam'
 import Footprint from './pages/Footprint'
+import NotFound from './pages/NotFound'
 
-// ScrollToTop component to handle page navigation
-function ScrollToTop() {
+// Old product pages; every product on them now lives on one of the three ranges.
+const LEGACY_REDIRECTS = {
+  '/products/dairy': '/products/cowcomfort',
+  '/products/parts': '/products/cowcomfort',
+  '/products/forage': '/products/mechanization',
+  '/products/milking': '/products/mechanization',
+  '/products/hygiene': '/products/cowcomfort',
+  '/products/teat': '/products/cowcomfort',
+  '/products/monitoring': '/products/cowcomfort',
+}
+
+/* Everything below reads the location that is being shown, which trails the
+   address bar by the length of a page transition. */
+function Shell({ restore }) {
   const { pathname } = useLocation();
+  return (
+    <>
+      <PageScroll pathname={pathname} restore={restore} />
+      <GlobalNavBar />
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path='/about' element={<AboutUs />} />
+        <Route path='/team' element={<OurTeam />} />
+        <Route path='/contact' element={<ContactUS />} />
+        <Route path='/footprint' element={<Footprint />} />
+        <Route path="/products" element={<ProductsLanding />} />
+        {/* New consolidated product pages */}
+        <Route path="/products/mechanization" element={<Mechanization />} />
+        <Route path="/products/cowcomfort" element={<CowComfort />} />
+        <Route path='/products/feed' element={<Feed />} />
+        <Route path='/products/poultry' element={<PoultryProducts />} />
+        {Object.entries(LEGACY_REDIRECTS).map(([from, to]) => (
+          <Route key={from} path={from} element={<Navigate to={to} replace />} />
+        ))}
+        <Route path="*" element={<NotFound />} />
+      </Routes>
+      <Footer />
+    </>
+  );
+}
 
-  useEffect(() => {
-    window.scrollTo(0, 0);
-    document.documentElement.scrollTop = 0;
-    document.body.scrollTop = 0;
-  }, [pathname]);
-
-  return null;
+function TransitioningApp() {
+  const { shown, restore } = usePageTransition();
+  return (
+    <Routes location={shown}>
+      <Route path="*" element={<Shell restore={restore} />} />
+    </Routes>
+  );
 }
 
 export default function App() {
   return (
     <HelmetProvider>
       <BrowserRouter>
-        <ScrollToTop />
-        <GlobalNavBar />
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path='/about' element={<AboutUs />} />
-          <Route path='/team' element={<OurTeam />} />
-          <Route path='/contact' element={<ContactUS />} />
-          <Route path='/footprint' element={<Footprint />} />
-          <Route path="/products" element={<ProductsLanding />} />
-          {/* New consolidated product pages */}
-          <Route path="/products/mechanization" element={<Mechanization />} />
-          <Route path="/products/cowcomfort" element={<CowComfort />} />
-          <Route path='/products/feed' element={<Feed />} />
-          {/* Old routes kept for backward compatibility */}
-          <Route path="/products/dairy"       element={<DairySols />} />
-          <Route path="/products/parts"     element={<DairyParts />} />
-          <Route path="/products/forage"      element={<Forage />} />
-          <Route path="/products/milking"     element={<Milking />} />
-          <Route path="/products/hygiene"     element={<Hygiene />} />
-          <Route path="/products/teat"        element={<Teat />} />
-          <Route path="/products/monitoring"  element={<Monitoring />} />
-        </Routes>
-
-        <Footer />
+        <TransitioningApp />
       </BrowserRouter>
     </HelmetProvider>
   )

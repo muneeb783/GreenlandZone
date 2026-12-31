@@ -1,86 +1,89 @@
-import { FaTwitter, FaFacebookF, FaYoutube, FaLinkedinIn } from 'react-icons/fa';
+import { FaFacebookF, FaYoutube, FaLinkedinIn } from 'react-icons/fa';
+import { Mail, Phone } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import logo from '../assets/logo.png';
-import '../styles/footer.css';
+import { telHref } from '../config/site';
 
 export default function Footer() {
   return (
-    <div className="footer-section">
-      <div className="footer-inner">
-        <div className="footer-grid">
-
+    <footer className="glz-footer" data-navbar-theme="dark">
+      <div className="glz-container">
+        <div className="glz-footer__grid">
           {/* Brand */}
-          <div className="footer-brand">
-            <img src={logo} alt="Greenland Zone" />
-            <p className="footer-tagline">From Grass to Glass</p>
-            <p className="footer-brand-desc">
-              Empowering Pakistani farmers with 20 years of expertise in dairy,
+          <div>
+            <img className="glz-footer__logo" src={logo} alt="Greenland Zone" />
+            <p className="glz-footer__tagline">From Grass to Glass</p>
+            <p className="glz-footer__desc">
+              Empowering Pakistani farmers since 2016 with expertise in dairy,
               agriculture, and livestock solutions.
             </p>
           </div>
 
           {/* Quick Links */}
           <div>
-            <p className="footer-heading">Quick Links</p>
-            <ul className="footer-links">
+            <p className="glz-footer__heading">Quick Links</p>
+            <ul className="glz-footer__links">
               <li><Link to="/">Home</Link></li>
               <li><Link to="/about">About Us</Link></li>
               <li><Link to="/team">Our Team</Link></li>
               <li><Link to="/products">Products</Link></li>
               <li><Link to="/contact">Contact</Link></li>
+              <li><Link to="/footprint">Geographic Footprint</Link></li>
             </ul>
           </div>
 
           {/* Offices */}
           <div>
-            <p className="footer-heading">Our Offices</p>
-            <div className="footer-office">
-              <p className="footer-office-label">Head Office</p>
+            <p className="glz-footer__heading">Our Offices</p>
+            <div className="glz-footer__office">
+              <p className="glz-footer__office-label">Head Office</p>
               <p>
                 Ghaznavi Block Plot #29, Commercial Area,<br />
-                Bahria Town, Lahore<br />
-                <a href="tel:03458432667">0345-8432667</a><br />
-                <a href="mailto:info@greenlandzone.com">info@greenlandzone.com</a>
+                Bahria Town, Lahore
               </p>
+              <a className="glz-footer__contact" href={telHref('03458432667')}>
+                <Phone size={14} /> 0345-8432667
+              </a>
+              <a className="glz-footer__contact" href="mailto:info@greenlandzone.com">
+                <Mail size={14} /> info@greenlandzone.com
+              </a>
             </div>
-            <div className="footer-office">
-              <p className="footer-office-label">Site Office</p>
+            <div className="glz-footer__office">
+              <p className="glz-footer__office-label">Site Office</p>
               <p>
                 55/5I-2km Sahiwal to Okara Toll Plaza,<br />
-                Main GT Road, Sahiwal<br />
-                <a href="tel:923009692667">92-300-969-2667</a>
+                Main GT Road, Sahiwal
               </p>
+              <a className="glz-footer__contact" href={telHref('+923009692667')}>
+                <Phone size={14} /> 92-300-969-2667
+              </a>
             </div>
           </div>
 
           {/* Social */}
-          <div className="footer-social">
-            <p className="footer-heading">Connect</p>
-            <div className="social-buttons">
-              <a href="https://twitter.com" target="_blank" rel="noreferrer" className="social-btn twitter" aria-label="Twitter">
-                <FaTwitter size={18} />
-              </a>
-              <a href="https://www.facebook.com/greenlandzone/" target="_blank" rel="noreferrer" className="social-btn facebook" aria-label="Facebook">
+          <div>
+            <p className="glz-footer__heading">Connect</p>
+            <div className="glz-footer__social">
+              <a href="https://www.facebook.com/greenlandzone/" target="_blank" rel="noreferrer" aria-label="Facebook">
                 <FaFacebookF size={18} />
               </a>
-              <a href="https://www.youtube.com/@greenlandzone/videos" target="_blank" rel="noreferrer" className="social-btn youtube" aria-label="YouTube">
+              <a href="https://www.youtube.com/@greenlandzone/videos" target="_blank" rel="noreferrer" aria-label="YouTube">
                 <FaYoutube size={18} />
               </a>
-              <a href="https://www.linkedin.com/company/greenland-zone/?originalSubdomain=pk" target="_blank" rel="noreferrer" className="social-btn linkedin" aria-label="LinkedIn">
+              <a href="https://www.linkedin.com/company/greenland-zone/?originalSubdomain=pk" target="_blank" rel="noreferrer" aria-label="LinkedIn">
                 <FaLinkedinIn size={18} />
               </a>
             </div>
           </div>
-
         </div>
 
-        <hr className="footer-divider" />
+        <div className="glz-footer__rule" />
 
-        <div className="footer-bottom">
-          <span className="footer-copyright">© 2025 Greenland Zone PVT LTD — All rights reserved</span>
-          <span className="footer-bottom-tagline">From Grass to Glass</span>
+        <div className="glz-footer__bottom">
+          <span>© {new Date().getFullYear()} Greenland Zone PVT LTD — All rights reserved</span>
+          <span>From Grass to Glass</span>
         </div>
       </div>
-    </div>
+    </footer>
   );
 }

@@ -42,14 +42,23 @@
 /our-products /products 301
 
 # Specific product redirects (customize based on your WordPress URL structure)
-/dairy-farming-solutions /products/dairy 301
+/dairy-farming-solutions /products/cowcomfort 301
 /feed-additives-products /products/feed 301
-/milking-equipment /products/milking 301
-/forage-solutions /products/forage 301
-/dairy-parts-accessories /products/parts 301
-/milk-hygiene-products /products/hygiene 301
-/teat-health-solutions /products/teat 301
-/cow-monitoring-system /products/monitoring 301
+/milking-equipment /products/mechanization 301
+/forage-solutions /products/mechanization 301
+/dairy-parts-accessories /products/cowcomfort 301
+/milk-hygiene-products /products/cowcomfort 301
+/teat-health-solutions /products/cowcomfort 301
+/cow-monitoring-system /products/cowcomfort 301
+
+# Old product pages, merged into the three ranges
+/products/dairy /products/cowcomfort 301
+/products/parts /products/cowcomfort 301
+/products/forage /products/mechanization 301
+/products/milking /products/mechanization 301
+/products/hygiene /products/cowcomfort 301
+/products/teat /products/cowcomfort 301
+/products/monitoring /products/cowcomfort 301
 
 # ============================================
 # WORDPRESS SYSTEM PAGES (typically redirect to home)

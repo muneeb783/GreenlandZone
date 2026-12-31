@@ -1,22 +1,20 @@
-import { useState } from 'react';
-import { ChevronRight, Award, Users, TrendingUp, Sparkles } from 'lucide-react';
+import { Award, Users, TrendingUp, Sparkles } from 'lucide-react';
 import { SEO, siteUrl } from '../components/SEO';
-import '../styles/common-styles.css';
-import '../styles/dairy-page-layout.css';
-import harvester from "../assets/Grass_Harvester.png";
-import drum from "../assets/drum_mover.png";
-import srfh from "../assets/SRFH.png";
-import baler from "../assets/baler.png";
-import dbdc from "../assets/dbdc.JPG";
-import sbsc from "../assets/sbsc.JPG";
-import sbdc from "../assets/sbdc.JPG";
-import milkline from "../assets/milkline.png";
-import hmp from "../assets/hmp.png";
-import femp from "../assets/femp.png";
-import parts from "../assets/parts.png";
+import ProductRangePage from '../components/glz/ProductRange';
+import heroImg from '../assets/web/hero1.webp';
+import harvester from "../assets/web/Grass_Harvester.webp";
+import drum from "../assets/web/drum_mover.webp";
+import srfh from "../assets/web/SRFH.webp";
+import baler from "../assets/web/baler.webp";
+import dbdc from "../assets/web/dbdc.webp";
+import sbsc from "../assets/web/sbsc.webp";
+import sbdc from "../assets/web/sbdc.webp";
+import milkline from "../assets/web/milkline.webp";
+import hmp from "../assets/web/hmp.webp";
+import femp from "../assets/web/femp.webp";
+import parts from "../assets/web/parts.webp";
 
 const Mechanization = () => {
-  const [selectedProduct, setSelectedProduct] = useState(null);
 
   const products = [
     // From Forage and Silage Making (4 products)
@@ -106,6 +104,7 @@ const Mechanization = () => {
         "Durable construction for long service life"
       ],
       image: sbsc,
+      fit: 'backdrop',
       tag: "Efficient"
     },
     {
@@ -123,6 +122,7 @@ const Mechanization = () => {
         "Efficient workflow optimization"
       ],
       image: sbdc,
+      fit: 'cover',
       tag: "Productive"
     },
     {
@@ -140,6 +140,7 @@ const Mechanization = () => {
         "Premium build quality for demanding operations"
       ],
       image: dbdc,
+      fit: 'backdrop',
       tag: "High-Capacity"
     },
     {
@@ -157,6 +158,7 @@ const Mechanization = () => {
         "Easy to clean and maintain"
       ],
       image: milkline, // TODO: replace with a dedicated bucket milking machine image
+      fit: 'cover',
       tag: "Mobile"
     },
     {
@@ -174,6 +176,7 @@ const Mechanization = () => {
         "Easy to clean and maintain"
       ],
       image: milkline,
+      fit: 'cover',
       tag: "Mobile"
     },
     {
@@ -191,6 +194,7 @@ const Mechanization = () => {
         "Professional installation and training included"
       ],
       image: hmp,
+      fit: 'cover',
       tag: "Professional"
     },
     {
@@ -209,18 +213,19 @@ const Mechanization = () => {
         "Automated data logging and reporting"
       ],
       image: femp,
+      fit: 'cover',
       tag: "Advanced"
     },
     {
       id: 12,
-      name: "Gea Spare Parts",
+      name: "GEA Spare Parts",
       category: "Machinery Parts",
-      shortDesc: "Genuine OEM spare parts for Gia dairy machinery",
-      fullDesc: "Maintain peak performance of your Gia dairy equipment with our comprehensive range of genuine OEM spare parts. Each component is manufactured to exact factory specifications, ensuring perfect compatibility and reliable operation. Our extensive inventory ensures quick availability when you need it most.",
+      shortDesc: "Genuine OEM spare parts for GEA dairy machinery",
+      fullDesc: "Maintain peak performance of your GEA dairy equipment with our comprehensive range of genuine OEM spare parts. Each component is manufactured to exact factory specifications, ensuring perfect compatibility and reliable operation. Our extensive inventory ensures quick availability when you need it most.",
       features: [
-        "100% genuine OEM Gia parts - guaranteed authenticity",
+        "100% genuine OEM GEA parts - guaranteed authenticity",
         "Manufactured to exact factory specifications",
-        "Complete compatibility with all Gia machinery models",
+        "Complete compatibility with all GEA machinery models",
         "Extensive inventory for quick availability",
         "Manufacturer warranty on all parts",
         "Expert technical support and installation guidance",
@@ -228,6 +233,7 @@ const Mechanization = () => {
         "Maintains optimal machine performance and longevity"
       ],
       image: parts,
+      fit: 'cover',
       tag: "Parts"
     }
   ];
@@ -262,143 +268,29 @@ const Mechanization = () => {
   ];
 
   return (
-    <div className="dairy-container">
+    <>
       <SEO
         title="Mechanization - Dairy Equipment & Machinery Solutions"
         description="Complete range of dairy farming mechanization equipment including milking systems, forage harvesters, silage making equipment, and climate control solutions. Advanced machinery for modern dairy operations."
         keywords="dairy mechanization, milking equipment, forage harvester, silage baler, dairy farm machinery, milking parlor, climate control, dairy automation"
         url={siteUrl + '/products/mechanization'}
       />
-      {/* Hero Section */}
-      <header className="dairy-hero-section" data-navbar-theme="dark">
-        <div className="dairy-hero-overlay"></div>
-        <div className="dairy-hero-content">
-          <div className="dairy-hero-badge">COMPLETE MECHANIZATION SOLUTIONS</div>
-          <h1 className="dairy-hero-title">
-            Dairy Farming
-            <span className="dairy-hero-accent">Mechanization</span>
-          </h1>
-          <p className="dairy-hero-description">
-            Complete range of equipment from climate control to milking parlors - everything for modern dairy operations
-          </p>
-
-          {/* Stats Grid */}
-          <div className="dairy-hero-stats">
-            {stats.map((stat, index) => (
-              <div key={index} className="dairy-stat-item">
-                <div className="dairy-stat-number">{stat.value}</div>
-                <div className="dairy-stat-label">{stat.label}</div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </header>
-
-      {/* Features Section */}
-      <section className="dairy-features-section" data-navbar-theme="light">
-        <div className="dairy-features-container">
-          <h2 className="dairy-features-title">Why Choose Our Mechanization Solutions?</h2>
-          <div className="dairy-features-grid">
-            {features.map((feature, index) => {
-              const IconComponent = feature.icon;
-              return (
-                <div key={index} className="dairy-feature-card">
-                  <div className="dairy-feature-icon-wrapper">
-                    <IconComponent className="dairy-feature-icon-svg" size={48} strokeWidth={1.5} />
-                  </div>
-                  <h3>{feature.title}</h3>
-                  <p>{feature.description}</p>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* Product Grid - Modern Card Design */}
-      <section className="dairy-products-section" data-navbar-theme="light">
-        <div className="dairy-products-container">
-          <h2 className="dairy-section-title">Our Product Range</h2>
-          <p className="dairy-section-subtitle">
-            Comprehensive mechanization equipment for every aspect of your dairy farming operation
-          </p>
-
-          <div className="dairy-products-grid">
-            {products.map(product => (
-              <div
-                key={product.id}
-                className="dairy-product-card"
-                onClick={() => setSelectedProduct(product)}
-              >
-                <div className="dairy-product-image-container">
-                  <img
-                    src={product.image}
-                    alt={product.name}
-                    className="dairy-product-image"
-                  />
-                  <div className="dairy-product-category">{product.tag}</div>
-                  <div className="dairy-product-overlay">
-                    <button className="dairy-view-details-btn">
-                      View Details
-                      <ChevronRight className="btn-icon" size={16} />
-                    </button>
-                  </div>
-                </div>
-                <div className="dairy-product-content">
-                  <div className="dairy-product-category-text">{product.category}</div>
-                  <h3 className="dairy-product-title">{product.name}</h3>
-                  <p className="dairy-product-description">{product.shortDesc}</p>
-                  <ul className="dairy-product-features">
-                    {product.features.slice(0, 3).map((feature, index) => (
-                      <li key={index} className="dairy-feature-item">
-                        <ChevronRight className="dairy-feature-bullet-icon" size={16} />
-                        <span>{feature}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Product Detail Modal - Enhanced Design */}
-      {selectedProduct && (
-        <div className="dairy-modal-overlay" onClick={() => setSelectedProduct(null)}>
-          <div className="dairy-modal-content" onClick={(e) => e.stopPropagation()}>
-            <div className="dairy-modal-grid">
-              <div className="dairy-modal-image">
-                <img src={selectedProduct.image} alt={selectedProduct.name} />
-              </div>
-              <div className="dairy-modal-info">
-                <div className="dairy-modal-header">
-                  <div className="dairy-modal-category">{selectedProduct.category}</div>
-                  <span className="dairy-modal-tag">{selectedProduct.tag}</span>
-                </div>
-                <h2 className="dairy-modal-title">{selectedProduct.name}</h2>
-                <p className="dairy-modal-description">{selectedProduct.fullDesc}</p>
-
-                <div className="dairy-modal-features-section">
-                  <h3 className="dairy-modal-features-title">Key Features</h3>
-                  <ul className="dairy-modal-features">
-                    {selectedProduct.features.map((feature, index) => (
-                      <li key={index}>
-                        <ChevronRight className="dairy-feature-icon" size={18} />
-                        <span>{feature}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-            </div>
-            <div className="dairy-close-bar" onClick={() => setSelectedProduct(null)}>
-              Close
-            </div>
-          </div>
-        </div>
-      )}
-    </div>
+      <ProductRangePage
+        hero={{
+          image: heroImg,
+          eyebrow: 'COMPLETE MECHANIZATION SOLUTIONS',
+          title: 'Dairy Farming',
+          accent: 'Mechanization',
+          description: 'Complete range of equipment from climate control to milking parlors - everything for modern dairy operations',
+        }}
+        stats={stats}
+        whyTitle='Why Choose Our Mechanization Solutions?'
+        features={features}
+        rangeTitle="Our Product Range"
+        rangeSubtitle='Comprehensive mechanization equipment for every aspect of your dairy farming operation'
+        products={products}
+      />
+    </>
   );
 };
 
