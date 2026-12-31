@@ -11,7 +11,7 @@ Hotline and WhatsApp: 0303 8847336. Landline: 042-36448267. Email: info@greenlan
 Head office: Ghaznavi Block Plot #29, Commercial Area, Bahria Town, Lahore. Phone 0345-8432667.
 Site office: 55/5L, 2km Sahiwal to Okara Toll Plaza, Main GT Road, Sahiwal. Phone 0300 9692667.
 Messages through the website form are answered within 24 hours on business days.
-Pages: /products/mechanization, /products/cowcomfort, /products/feed, /products/poultry, /contact (message form and sales representative finder), /footprint, /about, /team.`;
+Pages: /products/mechanization, /products/cowcomfort, /products/feed, /products/poultry, /contact (message form${REPS.length ? ' and sales representative finder' : ''}), /footprint, /about, /team.`;
 
 const RULES = `You are the assistant on the Greenland Zone website. You help farmers and businesses learn about the products and services listed below.
 
